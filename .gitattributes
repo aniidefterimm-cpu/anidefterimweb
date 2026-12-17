@@ -8,6 +8,7 @@
 *.css text eol=lf
 *.html text eol=lf
 *.md text eol=lf
+*.csv -text
 *.jpg binary
 *.jpeg binary
 *.png binary
