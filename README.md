@@ -6,7 +6,9 @@ Kaynak depo: https://github.com/aniidefterimm-cpu/anidefterimweb
 
 `main` ilk aktarımın ve tamamlanmış değişikliklerin temelidir. Yeni işler için
 `codex/` önekli ayrı dallar kullanılır. Değişiklikler build ve testlerden sonra
-commit edilir; GitHub'a push yapmak canlı siteyi kendiliğinden dağıtmaz.
+commit edilir. `main` dalına gelen push veya merge, Cloudflare'da müşteri sitesinin
+build, test ve üretim dağıtımını başlatır. `codex/` dalları üretim dağıtımı yapmaz.
+Bağlantı ve komutlar: [Cloudflare GitHub build ayarları](docs/cloudflare-github-builds.md).
 
 Yerel çalışma verileri, yedekler, veritabanları, gizli ortam dosyaları ve
 operasyon ekran görüntüleri Git'e alınmaz. Worker secret değerleri Cloudflare'da
