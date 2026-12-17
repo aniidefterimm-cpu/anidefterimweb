@@ -1,0 +1,6 @@
+export const infoRoutes={
+ '/on-bilgilendirme':'on-bilgilendirme',
+ '/ani-defteri':'ani-defteri','/mektup-gonder':'mektup-gonder','/mail-club':'mail-club',
+ '/bilgi':'bilgi','/hakkimizda':'hakkimizda','/iletisim':'iletisim','/kargo-ve-teslimat':'kargo-ve-teslimat','/iade-ve-degisim':'iade-ve-degisim','/sikca-sorulan-sorular':'sikca-sorulan-sorular','/fotograf-kalite-kilavuzu':'fotograf-kalite-kilavuzu','/atolyemiz':'atolyemiz','/hediye-rehberi':'hediye-rehberi','/kurumsal-siparis':'kurumsal-siparis','/surdurulebilirlik':'surdurulebilirlik','/gizlilik':'gizlilik','/kvkk':'kvkk','/cerez-politikasi':'cerez-politikasi','/uyelik-kosullari':'uyelik-kosullari','/mesafeli-satis-sozlesmesi':'mesafeli-satis-sozlesmesi','/guvenli-alisveris':'guvenli-alisveris','/kariyer':'kariyer','/basinda-biz':'basinda-biz'
+};
+export const infoAliases={'/yardim':'/bilgi','/sss':'/sikca-sorulan-sorular','/iletisim-destek':'/iletisim','/kargo':'/kargo-ve-teslimat','/teslimat':'/kargo-ve-teslimat','/iade':'/iade-ve-degisim','/iade-degisim':'/iade-ve-degisim','/fotograf-kalitesi':'/fotograf-kalite-kilavuzu','/gizlilik-politikasi':'/gizlilik','/kvkk-aydinlatma-metni':'/kvkk','/cerezler':'/cerez-politikasi','/kullanim-kosullari':'/uyelik-kosullari','/mesafeli-satis':'/mesafeli-satis-sozlesmesi'};

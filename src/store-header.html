@@ -1,0 +1,80 @@
+<header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-[0_2px_15px_-3px_rgba(0,0,0,0.07)] border-b border-border-warm store-header" data-store-header="">
+<!--store-announcement-start--><div class="store-announcement-bar"><div class="store-announcement-inner"><span>🚚 1.000 TL ve üzeri kargo bedava!</span></div></div><!--store-announcement-end-->
+<!-- Main Navigation Bar -->
+<div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4 lg:gap-8 store-header-row">
+<!-- Brand Logo -->
+<a class="flex items-center gap-2.5 shrink-0 group" href="/">
+<img class="store-brand-logo" src="/assets/brand-logo.jpg" alt="Anı Defterim logosu" width="64" height="64" decoding="async">
+<div class="flex flex-col">
+<span class="font-extrabold text-xl tracking-tight text-on-surface leading-none font-headline">Anı Defterim</span>
+<span class="text-[10px] font-semibold text-primary uppercase tracking-widest mt-0.5">Hatıra &amp; Baskı Stüdyosu</span>
+</div>
+</a>
+<!-- Prominent Search Bar (Sosyopix Centered UX) -->
+<div class="flex-1 max-w-2xl hidden md:block" data-store-search="">
+<form class="relative w-full" data-search="">
+<input class="w-full bg-surface-container-low border border-border-warm text-sm rounded-full pl-11 pr-24 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary focus:bg-white transition-all text-on-surface placeholder:text-on-surface-variant/60" placeholder="Ürün, kategori veya anı defteri ara... (Örn: Keten defter, retro baskı)" type="text" data-search-input="" aria-label="Ürün ara" id="store-search-input">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant/60 text-[20px]" style="font-size:20px">search</span>
+<button class="absolute right-1.5 top-1/2 -translate-y-1/2 bg-primary hover:bg-primary-container text-white px-4 py-1.5 rounded-full text-xs font-semibold transition-all shadow-sm" type="submit" data-search-button="">
+            Bul
+          </button>
+</form>
+</div>
+<!-- Quick Actions (Account, Favorites, Cart) -->
+<div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+<!-- Search icon mobile -->
+<button class="md:hidden p-2 text-on-surface hover:text-primary transition-colors" data-toggle-search="" aria-label="Aramayı aç" aria-expanded="false" aria-controls="store-search-input">
+<span class="material-symbols-outlined text-[24px]" style="font-size:24px">search</span>
+</button>
+<!-- Sipariş Takip Link (Desktop) -->
+<a class="hidden xl:flex items-center gap-1.5 text-xs font-semibold text-on-surface-variant hover:text-primary px-2.5 py-2 rounded-lg hover:bg-surface-container-low transition-colors" href="/hesabim">
+<span class="material-symbols-outlined text-[20px] text-primary" style="font-size:20px">local_shipping</span>
+<span>Sipariş Takibi</span>
+</a>
+<!-- Favorilerim -->
+<a class="relative flex items-center justify-center p-2.5 text-on-surface hover:text-primary rounded-xl hover:bg-surface-container-low transition-colors group" href="/urunler?favorites=1" title="Favorilerim" aria-label="Favorilerim">
+<span class="material-symbols-outlined text-[24px] text-on-surface-variant group-hover:text-primary transition-colors" style="font-size:24px">favorite</span>
+<span class="absolute top-1 right-1 w-4 h-4 bg-primary text-white text-[10px] font-bold rounded-full flex items-center justify-center" data-favorite-count="">0</span>
+</a>
+<!-- Hesabım: hover, keyboard and touch disclosure -->
+<details class="store-account" data-account-menu>
+<summary aria-controls="store-account-panel" aria-expanded="false" aria-label="Hesabım menüsü">
+<span class="material-symbols-outlined" aria-hidden="true">person</span>
+<span class="store-account-label"><small>Merhaba,</small><strong data-account-name>Hesabım</strong></span>
+<span class="material-symbols-outlined store-account-chevron" aria-hidden="true">expand_more</span>
+</summary>
+<div class="store-account-panel" id="store-account-panel">
+<p>Hesabım</p>
+<div class="store-account-auth" data-account-guest><a href="/giris">Giriş Yap</a><a href="/kayit">Üye Ol</a></div>
+<a href="/hesabim" data-account-link><span class="material-symbols-outlined" aria-hidden="true">person</span>Hesabım</a>
+<a href="/hesabim#order-list"><span class="material-symbols-outlined" aria-hidden="true">local_shipping</span>Siparişlerim</a>
+<a href="/urunler?favorites=1"><span class="material-symbols-outlined" aria-hidden="true">favorite</span>Favorilerim</a>
+<a href="/hesabim#draft-list"><span class="material-symbols-outlined" aria-hidden="true">edit_note</span>Atölye Taslaklarım</a>
+<button type="button" data-logout data-account-member hidden><span class="material-symbols-outlined" aria-hidden="true">logout</span>Çıkış Yap</button>
+</div>
+</details>
+<!-- Sepetim (With count and preview) -->
+<a class="flex items-center gap-2 bg-primary hover:bg-primary-container text-white px-3.5 py-2.5 rounded-xl text-xs font-bold shadow-md shadow-primary/20 transition-all" href="/sepet" data-cart-link="" aria-label="Sepetim">
+<div class="relative">
+<span class="material-symbols-outlined text-[20px]" style="font-size:20px">shopping_bag</span>
+<span class="absolute -top-1.5 -right-1.5 w-4 h-4 bg-white text-primary text-[10px] font-extrabold rounded-full flex items-center justify-center shadow-sm" data-cart-count="">0</span>
+</div>
+<span class="hidden sm:inline">Sepetim</span>
+<span class="hidden lg:inline bg-black/15 px-1.5 py-0.5 rounded text-[11px] font-bold" data-cart-total="">₺0,00</span>
+</a>
+</div>
+</div>
+<!-- Sub-navigation with Emoji Tags (Sosyopix Exact Best Practice) -->
+<div class="border-t border-border-warm/60 bg-white">
+<div class="max-w-7xl mx-auto px-4 sm:px-6">
+<nav class="store-category-nav" aria-label="Ürün kategorileri">
+<a href="/urunler"><span class="store-category-emoji" aria-hidden="true">🛒</span><span>Tüm Ürünler</span></a>
+<a href="/mail-club"><span class="store-category-emoji" aria-hidden="true">💌</span><span>Mail Kulüp</span></a>
+<a href="/fotograf-baski"><span class="store-category-emoji" aria-hidden="true">📸</span><span>Foto Baskı</span></a>
+<a href="/urunler?category=An%C4%B1%20Defteri"><span class="store-category-emoji" aria-hidden="true">📖</span><span>Anı Defterleri</span></a>
+<a href="/urunler?category=Sticker%20%26%20Washi"><span class="store-category-emoji" aria-hidden="true">🏷️</span><span>Sticker &amp; Washi Tape</span></a>
+<a href="/mektup-atolyesi"><span class="store-category-emoji" aria-hidden="true">✉️</span><span>Mektup Atölyesi</span></a>
+</nav>
+</div>
+</div>
+</header>

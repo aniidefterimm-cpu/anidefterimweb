@@ -1,0 +1,17 @@
+PRAGMA foreign_keys = ON;
+CREATE TABLE users (id TEXT PRIMARY KEY, email TEXT NOT NULL UNIQUE COLLATE NOCASE, name TEXT NOT NULL, password TEXT NOT NULL, role TEXT NOT NULL DEFAULT 'customer' CHECK(role IN ('customer','admin')), phone TEXT NOT NULL DEFAULT '', created_at INTEGER NOT NULL);
+CREATE TABLE sessions (id TEXT PRIMARY KEY, user_id TEXT REFERENCES users(id) ON DELETE CASCADE, expires_at INTEGER NOT NULL);
+CREATE INDEX session_expiry ON sessions(expires_at);
+CREATE TABLE rate_limits (id TEXT PRIMARY KEY, hits INTEGER NOT NULL, expires_at INTEGER NOT NULL);
+CREATE TABLE products (id TEXT PRIMARY KEY, slug TEXT NOT NULL UNIQUE, title TEXT NOT NULL, category TEXT NOT NULL, price INTEGER NOT NULL CHECK(price>0), stock INTEGER NOT NULL DEFAULT 0 CHECK(stock>=0), image TEXT NOT NULL DEFAULT '', active INTEGER NOT NULL DEFAULT 1, description TEXT NOT NULL DEFAULT '');
+CREATE TABLE carts (id TEXT PRIMARY KEY, user_id TEXT REFERENCES users(id), created_at INTEGER NOT NULL);
+CREATE TABLE cart_items (id TEXT PRIMARY KEY, cart_id TEXT NOT NULL REFERENCES carts(id) ON DELETE CASCADE, product_id TEXT NOT NULL REFERENCES products(id), quantity INTEGER NOT NULL CHECK(quantity BETWEEN 1 AND 100), customization TEXT NOT NULL DEFAULT '{}');
+CREATE TABLE photos (id TEXT PRIMARY KEY, owner_id TEXT NOT NULL, object_key TEXT NOT NULL UNIQUE, name TEXT NOT NULL, content_type TEXT NOT NULL, size INTEGER NOT NULL, created_at INTEGER NOT NULL);
+CREATE TABLE drafts (id TEXT PRIMARY KEY, owner_id TEXT NOT NULL, content TEXT NOT NULL, updated_at INTEGER NOT NULL);
+CREATE TABLE orders (id TEXT PRIMARY KEY, user_id TEXT REFERENCES users(id), cart_id TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','paid','printing','packing','shipped','delivered','cancelled','expired')), subtotal INTEGER NOT NULL, discount INTEGER NOT NULL, shipping INTEGER NOT NULL, total INTEGER NOT NULL, customer TEXT NOT NULL, coupon TEXT NOT NULL DEFAULT '', idempotency_key TEXT NOT NULL UNIQUE, provider_product_id TEXT UNIQUE, provider_order_id TEXT UNIQUE, checkout_url TEXT, tracking_number TEXT NOT NULL DEFAULT '', created_at INTEGER NOT NULL, expires_at INTEGER NOT NULL);
+CREATE TABLE order_items (id TEXT PRIMARY KEY, order_id TEXT NOT NULL REFERENCES orders(id), product_id TEXT NOT NULL REFERENCES products(id), title TEXT NOT NULL, quantity INTEGER NOT NULL CHECK(quantity>0), unit_price INTEGER NOT NULL, customization TEXT NOT NULL);
+CREATE TRIGGER reserve_stock BEFORE INSERT ON order_items BEGIN UPDATE products SET stock=stock-NEW.quantity WHERE id=NEW.product_id; END;
+CREATE TRIGGER restore_stock AFTER UPDATE OF status ON orders WHEN NEW.status IN ('cancelled','expired') AND OLD.status NOT IN ('cancelled','expired') BEGIN UPDATE products SET stock=stock+COALESCE((SELECT SUM(quantity) FROM order_items WHERE order_id=NEW.id AND product_id=products.id),0) WHERE id IN (SELECT product_id FROM order_items WHERE order_id=NEW.id); END;
+CREATE TABLE newsletter (email TEXT PRIMARY KEY COLLATE NOCASE, created_at INTEGER NOT NULL);
+CREATE TABLE settings (key TEXT PRIMARY KEY,value TEXT NOT NULL);
+CREATE TABLE audit_log (id TEXT PRIMARY KEY, actor TEXT NOT NULL, action TEXT NOT NULL, target TEXT NOT NULL, created_at INTEGER NOT NULL);

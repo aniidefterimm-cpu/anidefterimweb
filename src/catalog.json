@@ -1,0 +1,82 @@
+[
+  {
+    "id": "p1",
+    "slug": "urun-1",
+    "title": "Klasik Bej Keten Hatıra Defteri (İsim Baskılı)",
+    "category": "Anı Defteri",
+    "price": 36000,
+    "stock": 0,
+    "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuAWT-9aK7R-A1PWITp7VdtslZeNeCNphSaiNHMNLu0Yqp_aS__Am7qJuIdyME7PvnPO5qiQuTMmWVMDePJGM8CJtJ1Bkk1obIjYO_1ed-WRsVfYtwbEHruPaPtBnyibTrepEoX0c_LHaHRKTBmzPsc3uWv8jxM3AS51rflmXEFDBCrH-CPUxj-tupqlk4Ae-pKaHYPnC_f_7oT2HAarfqYthivpF1-guGHB40IaCZR6",
+    "description": "Klasik Bej Keten Hatıra Defteri (İsim Baskılı)"
+  },
+  {
+    "id": "p2",
+    "slug": "urun-2",
+    "title": "Retro Polaroid Tarzı Fotoğraf Paketi (35'li Kutu)",
+    "category": "Fotoğraf Baskısı",
+    "price": 16500,
+    "stock": 0,
+    "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuCl8jM3SXEnIUYbdpGeeWmXxrH5ncYBIZYpJjADHTvAn5qOUDcDbhcoB3GCxN7kIRH0GKNk1MklpBo-U2YgeM3sK1MVyhL5M9__0Ymb7CjPc8c6C-WlErU-6zQjaDObO_N_IUSV-xIs-XtkVcKcA8nqHdCEP9fpOf42tit2WS0AzEf4XU25JZ69mfWPeDmQjk_omdXMmE3jIHq1zMDTgIMCVRSDLlnwiiVaV2Z_HeJz",
+    "description": "Retro Polaroid Tarzı Fotoğraf Paketi (35'li Kutu)"
+  },
+  {
+    "id": "p3",
+    "slug": "urun-3",
+    "title": "Özel Pirinç Mühürlü Vintage Mektup & Zarf Seti",
+    "category": "Mektup Atölyesi",
+    "price": 34000,
+    "stock": 0,
+    "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuCUxEC-pIAuJhbHFiCpE1g2W9ZWpNikDntj0l-XW2DSNXGNzQCddmNDX2GK8-jmXN4Sjfdg6luRwte_JRYLaQVxLhBaOtCt4WMpyGzyIvQhdDHBB1nA65QTwKvCJDbDl1S22L7vWfynHrKxG3VV31v6JMKVkWKEtXAFxD0M0LyZcn21ewJJQjtH8gy63_C-tBUKofGcGwv14bPdMlGLRjBkM8bBYVi4dhDrmT0LXp3S",
+    "description": "Özel Pirinç Mühürlü Vintage Mektup & Zarf Seti"
+  },
+  {
+    "id": "p4",
+    "slug": "urun-4",
+    "title": "Botanik & Vintage Pul Sticker Seti (Mat Şeffaf)",
+    "category": "Sticker & Washi",
+    "price": 10200,
+    "stock": 0,
+    "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuCiDZp2S1va04pX6HXjbFrfwaRMqOFXuYn6SWrZQzw6Uy0FZqbrvdj2e_ntdbNJaKpBC4RTXULHNDgl09fraY8gtedqAWZyb27HyPLBwLo4RKKHOuOVFlo187hCCgGfofj449ICMEvfIiUSuE3qChhxaRzedGw3vEcBwWuZrrJ3BK9Qqv0d2u7VyAEsgF70Xifq4LapvQeWFIXnYgbFfVUaNOmZGDSesqkSULrWY_HG",
+    "description": "Botanik & Vintage Pul Sticker Seti (Mat Şeffaf)"
+  },
+  {
+    "id": "p5",
+    "slug": "urun-5",
+    "title": "Adaçayı Yeşili Keten Fotoğraf & Anı Albümü",
+    "category": "Anı Defteri",
+    "price": 58000,
+    "stock": 0,
+    "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuBpk8LNFd4IAqBphJpTqnOZeWXhYirNAdHgcc3mGh0L3iPPCil7hYEtKk4yXgffu69CF1YEfpQNefz-dIYcodh_TuuOX-rH1Q1EtG1ekoj5giWhOnIPyZ8K8kW4iZgabEzV1X-KTY4zAwUyZ6BfHsn-zTCu8GtsdtW71O1SV258y65ItUd1NJu_d_OyJvnoLLsg7p3eiAc15ctErBcU4mZQEOL1OxgW1rqd52-KWvhP",
+    "description": "Adaçayı Yeşili Keten Fotoğraf & Anı Albümü"
+  },
+  {
+    "id": "p6",
+    "slug": "urun-6",
+    "title": "Rustik Bağlamalı Hakiki Deri Gezgin Günlüğü",
+    "category": "Seyahat Günlüğü",
+    "price": 52000,
+    "stock": 0,
+    "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuAGNzlNfi6N7jLG6ftgtL7nU-GjDsqvVAJoks-HdwAy8hAQaTc5mCgsPxAlmAK1iBAUrr7eDfcHbrGe8bzJG7Pa_KkYe6fzBjkWcbBF4dQ4d7ne25J2ZhxJmC1gMhd8sQGAXMLZfLvm3-7bEFpg8mSD5hUXzkSb0niM5PH_jXAf2mPI-qRfpBiOF4OExiV0Hf0GSvpKtQjNxSyiGZhvU17GPIcsYUSeun8iUU3sJLSR",
+    "description": "Rustik Bağlamalı Hakiki Deri Gezgin Günlüğü"
+  },
+  {
+    "id": "p7",
+    "slug": "urun-7",
+    "title": "Kare Fotoğraf Baskı Seti + Doğal Ahşap Stand",
+    "category": "Fotoğraf Baskısı",
+    "price": 19500,
+    "stock": 0,
+    "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuCl8jM3SXEnIUYbdpGeeWmXxrH5ncYBIZYpJjADHTvAn5qOUDcDbhcoB3GCxN7kIRH0GKNk1MklpBo-U2YgeM3sK1MVyhL5M9__0Ymb7CjPc8c6C-WlErU-6zQjaDObO_N_IUSV-xIs-XtkVcKcA8nqHdCEP9fpOf42tit2WS0AzEf4XU25JZ69mfWPeDmQjk_omdXMmE3jIHq1zMDTgIMCVRSDLlnwiiVaV2Z_HeJz",
+    "description": "Kare Fotoğraf Baskı Seti + Doğal Ahşap Stand"
+  },
+  {
+    "id": "p8",
+    "slug": "urun-8",
+    "title": "Sevgiliye Özel Akordeon Anı Kutusu & Fotoğraf Şeridi",
+    "category": "Hediye Seti",
+    "price": 27500,
+    "stock": 0,
+    "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuCUxEC-pIAuJhbHFiCpE1g2W9ZWpNikDntj0l-XW2DSNXGNzQCddmNDX2GK8-jmXN4Sjfdg6luRwte_JRYLaQVxLhBaOtCt4WMpyGzyIvQhdDHBB1nA65QTwKvCJDbDl1S22L7vWfynHrKxG3VV31v6JMKVkWKEtXAFxD0M0LyZcn21ewJJQjtH8gy63_C-tBUKofGcGwv14bPdMlGLRjBkM8bBYVi4dhDrmT0LXp3S",
+    "description": "Sevgiliye Özel Akordeon Anı Kutusu & Fotoğraf Şeridi"
+  }
+]

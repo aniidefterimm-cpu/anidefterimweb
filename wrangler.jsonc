@@ -1,0 +1,58 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ani-defterim",
+  "main": "src/worker.mjs",
+  "compatibility_date": "2026-11-28",
+  "account_id": "1b0eb3ffe0ea98854d846da71e25a797",
+  "assets": {
+    "directory": "dist",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "none"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ani-defterim",
+      "database_id": "1c26fbd0-1aeb-4903-b490-a6288747f2e0",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "PHOTOS",
+      "bucket_name": "ani-defterim-private-photos"
+    }
+  ],
+  "vars": {
+    "ORDER_EMAILS_ENABLED": "1",
+    "ORDER_EMAIL_FROM": "Anı Defterim <siparis@aniidefterim.com>",
+    "ORDER_EMAIL_REPLY_TO": "aniidefterimm@gmail.com",
+    "SHOPIER_ENABLED": "1",
+    "SHOPIER_CHECKOUT_SHOP": "anomalhouse",
+    "APP_ORIGIN": "https://aniidefterim.com",
+    "GOOGLE_CLIENT_ID": "686752883926-2hfhh3osr0sr91tj2pp4h6e44hb10fvl.apps.googleusercontent.com",
+    "META_CAPI_ENABLED": "1",
+    "META_PIXEL_ID": "1831786084724845"
+  },
+  "routes": [
+    {
+      "pattern": "aniidefterim.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.aniidefterim.com",
+      "custom_domain": true
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "* * * * *"
+    ]
+  },
+  "observability": {
+    "enabled": true
+  },
+  "preview_urls": false,
+  "workers_dev": false
+}

@@ -1,0 +1,415 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mail Kulüp — Anadolu Mektupları — Anı Defterim</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#5E1929',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#752236',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#676E32',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#676E32',
+        'on-secondary-container': '#FFFFFF',
+        'tertiary': '#503C4E',
+        'on-tertiary': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'background': '#FFFFFF',
+        'on-background': '#18181B',
+        'surface': '#FFFFFF',
+        'on-surface': '#18181B',
+        'surface-variant': '#E5E7EB',
+        'on-surface-variant': '#4B5563',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F8F9FA',
+        'surface-container': '#F3F4F6',
+        'surface-container-high': '#E5E7EB',
+        'outline': '#6B7280',
+        'outline-variant': '#E5E7EB',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '28px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['14px', { lineHeight: '19px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'title-md': ['12px', { lineHeight: '17px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'body-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="bg-secondary text-on-secondary">
+    <div class="max-w-7xl mx-auto px-page-margin py-gutter-xs flex flex-wrap items-center justify-between gap-gutter-md">
+      <span class="font-label text-label-md">1.000 TL VE ÜZERİ KARGO BEDAVA!</span>
+      <span class="font-label text-label-md">İLK SİPARİŞE ÖZEL %15 İNDİRİM · KOD: <span class="font-mono text-mono-sm underline ml-1">ANILAR15</span></span>
+      <div class="hidden sm:flex items-center gap-gutter-sm font-label text-label-md">
+        <a href="../hesabim/Hesabim.html" class="hover:underline">SİPARİŞ TAKİBİ</a>
+        <span>|</span>
+        <a href="../yardim-yasal/YardimVeKosullar.html" class="hover:underline">YARDIM &amp; İLETİŞİM</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="bg-surface border-b border-outline-variant sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
+      <a href="../home-editorial/AnaSayfaEditorial.html" class="flex flex-col shrink-0">
+        <span class="font-headline text-headline-lg text-on-surface tracking-wide">ANI DEFTERİM</span>
+        <span class="font-label text-label-md text-on-surface-variant tracking-widest">HATIRA &amp; BASKI STÜDYOSU</span>
+      </a>
+      <nav aria-label="Ana menü" class="hidden lg:flex items-center gap-gutter-xl">
+        <a href="../urunler/TumUrunler.html" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change ease-state-change">TÜM ÜRÜNLER</a>
+        <a href="../fotograf-baski/FotografBaski.html" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change ease-state-change">FOTO BASKI</a>
+        <a href="../ani-defteri/AniDefterleri.html" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change ease-state-change">ANI DEFTERLERİ</a>
+        <a href="../mektup-atolyesi/MektupAtolyesi.html" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change ease-state-change">MEKTUP ATÖLYESİ</a>
+        <a href="../mail-club/MailKulup.html" class="font-label text-label-lg text-primary border-b-2 border-primary pb-0.5">MAİL KULÜP</a>
+        <a href="../hediye-rehberi/HediyeRehberi.html" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change ease-state-change">HEDİYE REHBERİ</a>
+      </nav>
+      <div class="flex items-center gap-gutter-lg shrink-0">
+        <button type="button" aria-label="Bul" class="text-on-surface hover:text-primary cursor-pointer"><span class="material-symbols-outlined text-[20px]">search</span></button>
+        <a href="../hesabim/Hesabim.html" aria-label="Hesabım" class="text-on-surface hover:text-primary"><span class="material-symbols-outlined text-[20px]">person</span></a>
+        <a href="../sepet/Sepetim.html" aria-label="Sepetim" class="relative text-on-surface hover:text-primary">
+          <span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+          <span class="absolute -top-1.5 -right-2 inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-primary text-on-primary font-label text-label-md tabular-nums">2</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Hero -->
+    <section class="bg-surface-container border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+          <span class="font-label text-label-md text-secondary tracking-widest">MAİL KULÜP · ANADOLU MEKTUPLARI</span>
+          <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface">Her ay yeni bir konsept, kapınıza gelen fiziksel mektup.</h1>
+          <p class="font-body text-body-md text-on-surface-variant max-w-prose">
+            Her ay Anadolu mirasına ait farklı bir konuyu anlatan, özenle hazırlanmış bir mektup kapınıza gelsin. Okuyun, saklayın, yeniden keşfedin.
+          </p>
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+            <a href="#kulube-katil" class="px-gutter-xl py-gutter-sm rounded bg-primary text-on-primary hover:bg-primary-container font-label text-label-lg">KULÜBE KATIL · ₺500,00 / AY</a>
+            <span class="font-body text-body-sm text-on-surface-variant">Kargo dahil · Her ayın ilk iş günü kargoda</span>
+          </div>
+        </div>
+        <div class="lg:col-span-6">
+          <div class="rounded overflow-hidden border border-outline-variant">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCKfAA8Vc64Cju2Zj5dcl8LVE0MZXNZinB9fdY_AT47PWD-W_RYJQe6Jq0vAuMEX-_lYZ4fYLGPuu9owuqYyCIF8dflS2fE9IwcBSa3VU7qDC34_hRNaPiERRzWOwz4FSaOMSaXiUG9eRna1Q63xBkH8-EriynF08DTn67BPR-ZnTWtakrLeEsRN8jyhEtw-Xerni-SVFOLFQreLsypRu6Jc9QIBZN6nJmGClbM-luT2rYLcylHDL5dIRV53GY" alt="Anadolu Mektupları Mail Kulüp kutusu" class="w-full h-72 object-cover">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ocak Ayı 1. Sayı & Üyelik -->
+    <section id="kulube-katil" class="max-w-7xl mx-auto px-page-margin py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+      <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+        <div class="rounded bg-surface-container-low border border-outline-variant overflow-hidden grid grid-cols-1 sm:grid-cols-12">
+          <div class="sm:col-span-5">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBY-xH40ElJhutSYdoyis2HZXBwp0tr3PDQ0ulARIntL-CrVnTWGauR5JVCdlYuiSlY9Yt8mRyEv530V0byTEczNyvmbrau5wO02oi8cMgTFf8F3KHEbR4RT5aKvExA_iyyJZtxy9FdkKJzXm_SNvs0OCI31s2HVQ5FgjB19Aemf2pPOmltzkKcg7EvTFlhDl7gcXxOHU59DE9D-HM1Ygc3JyiN0zv_pwhv32oYFnVboa9a-jNWzZjCb_fvCVsp6A" alt="Ocak Ayı 1. Sayı İznik çini desenli mektup ve kartpostallar" class="w-full h-full min-h-48 object-cover">
+          </div>
+          <div class="sm:col-span-7 p-gutter-xl flex flex-col justify-center gap-gutter-sm">
+            <span class="font-label text-label-md text-secondary">İLK MEKTUBUMUZ · OCAK AYI 1. SAYI</span>
+            <h2 class="font-headline text-headline-lg text-on-surface">İznik&#39;in lale, karanfil, gül ve çintemani desenleri</h2>
+            <p class="font-body text-body-md text-on-surface-variant">
+              Her mektup farklı bir konu etrafında şekillenir. İlk sayımızda İznik çini sanatının zarif motiflerini, özel baskılı kartpostallar, mühürlü zarf ve koleksiyonluk hikâye metniyle buluşturuyoruz.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+          <div class="rounded border border-outline-variant bg-surface p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-secondary">01</span>
+            <h3 class="font-title text-title-md text-on-surface">ÖZEL KONSEPT</h3>
+            <p class="font-body text-body-sm text-on-surface-variant">Her ay Anadolu kültüründen yeni bir tema ve illüstrasyon.</p>
+          </div>
+          <div class="rounded border border-outline-variant bg-surface p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-secondary">02</span>
+            <h3 class="font-title text-title-md text-on-surface">DOKUNSAL BASKI</h3>
+            <p class="font-body text-body-sm text-on-surface-variant">Pamuklu kâğıt, çini desenli kartlar ve mum mühürlü zarf.</p>
+          </div>
+          <div class="rounded border border-outline-variant bg-surface p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-secondary">03</span>
+            <h3 class="font-title text-title-md text-on-surface">DÜZENLİ GÖNDERİ</h3>
+            <p class="font-body text-body-sm text-on-surface-variant">Her ayın ilk iş günü kargoya verilir; kargo ücreti dahildir.</p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="lg:col-span-5 rounded bg-surface-container-low border border-outline-variant p-gutter-xl flex flex-col gap-gutter-md">
+        <span class="font-label text-label-md text-secondary">BİR AYLIK MEKTUP · SATIŞTA</span>
+        <h2 class="font-headline text-headline-lg text-on-surface">Anadolu Mektupları Kulübü</h2>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="font-display text-display-lg text-on-surface tabular-nums">₺500,00</span>
+          <span class="font-body text-body-sm text-on-surface-variant">/ ay (Kargo dahil)</span>
+        </div>
+        <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-on-surface-variant border-t border-outline-variant pt-gutter-md">
+          <li class="flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-[16px] text-secondary">check</span> O ayın konseptine ait fiziksel mektup ve mühürlü zarf</li>
+          <li class="flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-[16px] text-secondary">check</span> Koleksiyonluk çini desenli mektup kartları</li>
+          <li class="flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-[16px] text-secondary">check</span> Her ayın ilk iş günü ücretsiz kargo</li>
+          <li class="flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-[16px] text-secondary">check</span> Otomatik yenileme veya tekrar kart tahsilatı yok</li>
+        </ul>
+        <button type="button" class="w-full py-gutter-sm rounded bg-primary text-on-primary hover:bg-primary-container font-label text-label-lg cursor-pointer">
+          ABONELİĞİ BAŞLAT →
+        </button>
+        <p class="font-body text-body-sm text-on-surface-variant">
+          Her satın alma bir aylık gönderimi kapsar. Sonraki aylar için dilediğinizde yeniden satın alabilirsiniz.
+        </p>
+      </aside>
+    </section>
+
+    <!-- Bir Zarftan Daha Fazlası (6 Özellik) -->
+    <section class="bg-surface-container-low border-y border-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+          <div>
+            <span class="font-label text-label-md text-secondary">BİR ZARFTAN DAHA FAZLASI</span>
+            <h2 class="font-headline text-headline-lg text-on-surface mt-1">Bir mektup kulübünde aradığın küçük şeyler.</h2>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-variant max-w-md">
+            Takvimde beklediğin bir gün, posta kutunda sana ayrılmış bir yer. Ekrandan uzak, kâğıda yakın.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+          <div class="rounded border border-outline-variant bg-surface p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-[20px] text-primary">auto_awesome</span>
+            <h3 class="font-title text-title-md text-on-surface">Her ay yeni bir konsept</h3>
+            <p class="font-body text-body-sm text-on-surface-variant">Her mektup farklı bir konu etrafında şekillenir. Bir sonraki zarf, yeni bir hikâyenin başlangıcıdır.</p>
+          </div>
+          <div class="rounded border border-outline-variant bg-surface p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-[20px] text-primary">mail</span>
+            <h3 class="font-title text-title-md text-on-surface">Fiziksel bir mektup</h3>
+            <p class="font-body text-body-sm text-on-surface-variant">Eline alacağın, katlayıp saklayacağın, istersen defterinin arasına koyacağın basılı kelimeler.</p>
+          </div>
+          <div class="rounded border border-outline-variant bg-surface p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-[20px] text-primary">calendar_today</span>
+            <h3 class="font-title text-title-md text-on-surface">Belli bir gönderim günü</h3>
+            <p class="font-body text-body-sm text-on-surface-variant">Mektuplar her ayın ilk iş günü yola çıkar. Yeni aya eşlik eden küçük bir ritüel.</p>
+          </div>
+          <div class="rounded border border-outline-variant bg-surface p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-[20px] text-primary">local_shipping</span>
+            <h3 class="font-title text-title-md text-on-surface">Kargo dahil</h3>
+            <p class="font-body text-body-sm text-on-surface-variant">Aylık ₺500,00 içinde her şey var. Mektubun ve kargosu için ayrı ayrı hesap yapmana gerek yok.</p>
+          </div>
+          <div class="rounded border border-outline-variant bg-surface p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-[20px] text-primary">favorite</span>
+            <h3 class="font-title text-title-md text-on-surface">Biriken bir hatıra</h3>
+            <p class="font-body text-body-sm text-on-surface-variant">Okuduğun bir cümle, altını çizdiğin bir kelime. Aylar geçtikçe sana ait bir mektup koleksiyonu.</p>
+          </div>
+          <div class="rounded border border-outline-variant bg-surface p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-[20px] text-primary">local_cafe</span>
+            <h3 class="font-title text-title-md text-on-surface">Kendine ayırdığın zaman</h3>
+            <p class="font-body text-body-sm text-on-surface-variant">Zarfını aç. Bir içecek hazırla. Mektubunu kendi hızında, kendin için oku.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+          <figure class="rounded border border-outline-variant bg-surface overflow-hidden flex flex-col">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBc5MEGxuvxwver6DzeijUBxe1NiYtwfOGNI7Tnp4KaDx-Q1LkCvLsGCpyTiu_boW8_dMxaFFCVWkCyxPvwvgWhPPlNJxWjtV2yu8RhHgEc-QmuESGRuBEka45wBHrVqIADAHaNY6kCUstLVydZo_q4UOGjj-WWMYCQaO861JbgsLAisFIb7BHeTHG8Fi6_cMSvwNSR1kn5tqFXYJFglB9PDwL2iWh_XxBqZpnUvySP0IYTgzCfs2RTNLviEmuZDA" alt="El yapımı balmumu mühür ve pamuklu kâğıt" class="w-full h-56 object-cover">
+            <figcaption class="p-gutter-md font-body text-body-sm text-on-surface-variant">Pamuklu kâğıt ve el yapımı balmumu mühürlü zarf</figcaption>
+          </figure>
+          <figure class="rounded border border-outline-variant bg-surface overflow-hidden flex flex-col">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBY-xH40ElJhutSYdoyis2HZXBwp0tr3PDQ0ulARIntL-CrVnTWGauR5JVCdlYuiSlY9Yt8mRyEv530V0byTEczNyvmbrau5wO02oi8cMgTFf8F3KHEbR4RT5aKvExA_iyyJZtxy9FdkKJzXm_SNvs0OCI31s2HVQ5FgjB19Aemf2pPOmltzkKcg7EvTFlhDl7gcXxOHU59DE9D-HM1Ygc3JyiN0zv_pwhv32oYFnVboa9a-jNWzZjCb_fvCVsp6A" alt="Özel tasarım çini desenli kartpostallar" class="w-full h-56 object-cover">
+            <figcaption class="p-gutter-md font-body text-body-sm text-on-surface-variant">Her sayıya özel illüstrasyonlu kartpostal ve metin</figcaption>
+          </figure>
+          <figure class="rounded border border-outline-variant bg-surface overflow-hidden flex flex-col">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBtK20X0njIGoES4dKyaaf1Sn5C1J4cktNE-ohBHQ2uVv9NMAbja2YFXIT-Nil_WkuQC0GISac1wvYYBLsNnF3SP71G7ECcJh8mm69GozOHD3R5AdJRgFBr3PMhdVWeqjhrm9j3KaNGC8UXRAw4oY431HqB-TYpG1kXO1EMTZjYaAk1UKA_b0LIJkMdaK3_JdfCeZf1w0KcXZYvsN7sYsTBeSNhIpYPXsbYYYaNKTOPv8Ncqn_9lnN5_X2jCB9ZLd2TC9HXGaY" alt="Aylar geçtikçe biriken mektup koleksiyonu" class="w-full h-56 object-cover">
+            <figcaption class="p-gutter-md font-body text-body-sm text-on-surface-variant">Aylar geçtikçe biriken kişisel mektup koleksiyonu</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kulübün Aylık Takvimi -->
+    <section class="max-w-7xl mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+        <div>
+          <span class="font-label text-label-md text-secondary">ZARFIN ARKASINDA · KULÜBÜN RİTMİ</span>
+          <h2 class="font-headline text-headline-lg text-on-surface mt-1">Her ay aynı özen, her defasında başka bir hikâye.</h2>
+        </div>
+        <span class="font-body text-body-sm text-on-surface-variant">Konseptin ilk fikrinden mektubun sana ulaşacağı güne</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+        <div class="lg:col-span-5 rounded overflow-hidden border border-outline-variant">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCL7PAFH_n7QrYY9E2XkW0hwprMKkP-6Q891qy45Wl_v18YtzBQKvLLZpGxuNX-_H35ZYDQWTGJiygFutnkA5cHP2zyozYCzmJB0fIgZKhyJXLrjWQzxuMJNXQJz2_CZWbB-g4wY0IHtay41caaqTcJuq6wYrCzRBrtzMFx_SY5r8psQ0HRRpHZoYx07UYJvTH--xfdiq_OfNtEKg09m6xe7ij2yBk7ga1rUPDyXZNUI-gfrgLvg14ItUKnC7cnhYApgQ" alt="Sakin bir okuma anı ve açılmış fiziksel mektup" class="w-full h-full min-h-64 object-cover">
+        </div>
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div class="rounded border border-outline-variant bg-surface p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-secondary">ADIM 01</span>
+            <h3 class="font-title text-title-md text-on-surface">Bir konu seçiyoruz</h3>
+            <p class="font-body text-body-sm text-on-surface-variant">O ayın mektubunun etrafında şekilleneceği Anadolu mirası konseptini belirliyoruz.</p>
+          </div>
+          <div class="rounded border border-outline-variant bg-surface p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-secondary">ADIM 02</span>
+            <h3 class="font-title text-title-md text-on-surface">Kelimelere zaman ayırıyoruz</h3>
+            <p class="font-body text-body-sm text-on-surface-variant">Konsepti mektuba dönüştürüyor, illüstrasyonlar ve özel baskılarla hikâyeyi hazırlıyoruz.</p>
+          </div>
+          <div class="rounded border border-outline-variant bg-surface p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-secondary">ADIM 03</span>
+            <h3 class="font-title text-title-md text-on-surface">Zarfları yola çıkarıyoruz</h3>
+            <p class="font-body text-body-sm text-on-surface-variant">Her ayın ilk iş günü, mühürlü zarflar adreslerine doğru yolculuğa başlıyor.</p>
+          </div>
+          <div class="rounded border border-outline-variant bg-surface p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-secondary">ADIM 04</span>
+            <h3 class="font-title text-title-md text-on-surface">Hikâye sende devam ediyor</h3>
+            <p class="font-body text-body-sm text-on-surface-variant">Mektubunu açtığın an, onun takvimdeki yeri de hatırandaki yeri de sana ait.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sıkça Sorulan Sorular -->
+    <section class="bg-surface-container-low border-t border-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+          <div>
+            <span class="font-label text-label-md text-secondary">AKLINDAKİLER</span>
+            <h2 class="font-headline text-headline-lg text-on-surface mt-1">Zarfı açmadan önce merak edilenler</h2>
+          </div>
+          <a href="../mektup-atolyesi/MektupAtolyesi.html" class="font-label text-label-lg text-primary hover:underline">KENDİ MEKTUBUNU YAZ →</a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+          <div class="rounded border border-outline-variant bg-surface p-gutter-lg flex flex-col gap-gutter-xs">
+            <h3 class="font-title text-title-md text-on-surface">Mail Kulüp’te beni ne bekliyor?</h3>
+            <p class="font-body text-body-sm text-on-surface-variant">Her ay yeni bir konsept etrafında hazırlanan fiziksel bir mektup. Bu satın alma bir aylık mektup gönderimini kapsar.</p>
+          </div>
+          <div class="rounded border border-outline-variant bg-surface p-gutter-lg flex flex-col gap-gutter-xs">
+            <h3 class="font-title text-title-md text-on-surface">Ücret ne kadar? Kargo ücretsiz mi?</h3>
+            <p class="font-body text-body-sm text-on-surface-variant">Bir aylık gönderim ₺500,00. Mektup ve kargo bu ücrete dahildir; ayrıca kargo bedeli ödemezsiniz.</p>
+          </div>
+          <div class="rounded border border-outline-variant bg-surface p-gutter-lg flex flex-col gap-gutter-xs">
+            <h3 class="font-title text-title-md text-on-surface">Mektubum ne zaman gönderilir?</h3>
+            <p class="font-body text-body-sm text-on-surface-variant">Mektuplar her ayın ilk iş günü kargoya verilir. Teslim süresi adresinize ve kargo yolculuğuna bağlıdır.</p>
+          </div>
+          <div class="rounded border border-outline-variant bg-surface p-gutter-lg flex flex-col gap-gutter-xs">
+            <h3 class="font-title text-title-md text-on-surface">Her ay kartımdan otomatik ödeme alınır mı?</h3>
+            <p class="font-body text-body-sm text-on-surface-variant">Hayır. Bu bir aylık satın almadır; otomatik yenileme veya tekrar kart tahsilatı başlatılmaz. Sonraki ay için yeniden satın alabilirsiniz.</p>
+          </div>
+          <div class="rounded border border-outline-variant bg-surface p-gutter-lg flex flex-col gap-gutter-xs">
+            <h3 class="font-title text-title-md text-on-surface">Site hesabı açmam gerekiyor mu?</h3>
+            <p class="font-body text-body-sm text-on-surface-variant">Hayır. Doğrudan ödeme adımına geçerek teslimat ve iletişim bilgilerinizi girebilirsiniz.</p>
+          </div>
+          <div class="rounded border border-outline-variant bg-surface p-gutter-lg flex flex-col gap-gutter-xs">
+            <h3 class="font-title text-title-md text-on-surface">Kendi yazdığım mektubu gönderebilir miyim?</h3>
+            <p class="font-body text-body-sm text-on-surface-variant">Kendi metninizle özel bir mektup hazırlamak için Mektup Atölyesi’ni kullanabilirsiniz. Mail Kulüp’te ise o aya ait konsept mektubumuzu alırsınız.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-surface border-t border-outline-variant mt-auto">
+    <div class="max-w-7xl mx-auto px-page-margin py-section grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-gutter-lg">
+      <div class="lg:col-span-2 flex flex-col gap-gutter-xs">
+        <span class="font-headline text-headline-md text-on-surface tracking-wide">ANI DEFTERİM</span>
+        <p class="font-body text-body-sm text-on-surface-variant max-w-xs">Fotoğraflarınız, kelimeleriniz ve saklamak istediğiniz anlar için kişisel hatıralar.</p>
+        <div class="flex flex-col gap-gutter-xs pt-gutter-xs font-body text-body-sm text-on-surface-variant">
+          <a href="mailto:aniidefterimm@gmail.com" class="hover:text-primary">aniidefterimm@gmail.com</a>
+          <a href="tel:+905409945816" class="hover:text-primary tabular-nums">0540 994 58 16</a>
+        </div>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <h3 class="font-title text-title-md text-on-surface">KOLEKSİYON</h3>
+        <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-on-surface-variant">
+          <li><a href="../ani-defteri/AniDefterleri.html" class="hover:text-primary">Anı Defterleri</a></li>
+          <li><a href="../fotograf-baski/FotografBaski.html" class="hover:text-primary">Fotoğraf Baskıları</a></li>
+          <li><a href="../mektup-atolyesi/MektupAtolyesi.html" class="hover:text-primary">Mektup Atölyesi</a></li>
+          <li><a href="../mail-club/MailKulup.html" class="hover:text-primary">Mail Kulüp</a></li>
+        </ul>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <h3 class="font-title text-title-md text-on-surface">MÜŞTERİ HİZMETLERİ</h3>
+        <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-on-surface-variant">
+          <li><a href="../hesabim/Hesabim.html" class="hover:text-primary">Sipariş Takibi</a></li>
+          <li><a href="../yardim-yasal/YardimVeKosullar.html" class="hover:text-primary">Kargo ve Teslimat</a></li>
+          <li><a href="../yardim-yasal/YardimVeKosullar.html" class="hover:text-primary">İade ve Değişim</a></li>
+          <li><a href="../yardim-yasal/YardimVeKosullar.html" class="hover:text-primary">Sıkça Sorulan Sorular</a></li>
+        </ul>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <h3 class="font-title text-title-md text-on-surface">ANI DEFTERİM</h3>
+        <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-on-surface-variant">
+          <li><a href="../kurumsal-hakkimizda/HakkimizdaKurumsal.html" class="hover:text-primary">Hakkımızda</a></li>
+          <li><a href="../kurumsal-hakkimizda/HakkimizdaKurumsal.html" class="hover:text-primary">Atölyemiz</a></li>
+          <li><a href="../kurumsal-hakkimizda/HakkimizdaKurumsal.html" class="hover:text-primary">Kurumsal Sipariş</a></li>
+          <li><a href="../kurumsal-hakkimizda/HakkimizdaKurumsal.html" class="hover:text-primary">Sürdürülebilirlik</a></li>
+        </ul>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <h3 class="font-title text-title-md text-on-surface">GÜVENLİK</h3>
+        <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-on-surface-variant">
+          <li><a href="../yardim-yasal/YardimVeKosullar.html" class="hover:text-primary">Gizlilik Politikası</a></li>
+          <li><a href="../yardim-yasal/YardimVeKosullar.html" class="hover:text-primary">KVKK Bilgilendirmesi</a></li>
+          <li><a href="../yardim-yasal/YardimVeKosullar.html" class="hover:text-primary">Mesafeli Satış Sözleşmesi</a></li>
+          <li><a href="../yardim-yasal/YardimVeKosullar.html" class="hover:text-primary">Güvenli Alışveriş</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-outline-variant bg-surface">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <span class="font-body text-body-sm text-on-surface-variant">© 2026 Anı Defterim. Tüm hakları saklıdır.</span>
+        <span class="font-body text-body-sm text-on-surface-variant">HTTPS ile şifreli bağlantı · Kargoya verme 1–3 gün</span>
+      </div>
+    </div>
+  </footer>
+
+
+</body></html>

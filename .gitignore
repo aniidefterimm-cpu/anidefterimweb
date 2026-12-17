@@ -1,0 +1,28 @@
+node_modules/
+dist/
+dist-admin/
+.wrangler/
+.dev.vars
+.env*
+test-results/
+
+# Local development state, audit exports and backups
+.codex-backups/
+.codex-audits/
+.design-test/
+*.log
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.pem
+*.key
+*.p12
+*.pfx
+.DS_Store
+Thumbs.db
+
+# Operational evidence can contain account or customer information.
+# Keep the reviewed Markdown documentation, not screenshots or data exports.
+docs/*
+!docs/*.md

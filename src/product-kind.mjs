@@ -1,0 +1,2 @@
+export function productKind(product){const value=typeof product==='string'?product:product?.product_type??product?.category;const kinds=({'Anı Defteri':'book','Fotoğraf Baskısı':'photo','Mektup Atölyesi':'letter',book:'book',photo:'photo',letter:'letter',general:'general'});return Object.hasOwn(kinds,value)?kinds[value]:'general';}
+export function productTypeName(product){return ({book:'Anı Defteri',photo:'Fotoğraf Baskısı',letter:'Mektup Atölyesi',general:'Genel ürün'})[productKind(product)];}

@@ -1,0 +1,435 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anı Defterleri — Anı Defterim</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#5E1929',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#752236',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#676E32',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#676E32',
+        'on-secondary-container': '#FFFFFF',
+        'tertiary': '#503C4E',
+        'on-tertiary': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'background': '#FFFFFF',
+        'on-background': '#18181B',
+        'surface': '#FFFFFF',
+        'on-surface': '#18181B',
+        'surface-variant': '#E5E7EB',
+        'on-surface-variant': '#4B5563',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F8F9FA',
+        'surface-container': '#F3F4F6',
+        'surface-container-high': '#E5E7EB',
+        'outline': '#6B7280',
+        'outline-variant': '#E5E7EB',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '28px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['14px', { lineHeight: '19px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'title-md': ['12px', { lineHeight: '17px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'body-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="bg-secondary text-on-secondary">
+    <div class="max-w-7xl mx-auto px-page-margin py-gutter-xs flex flex-wrap items-center justify-between gap-gutter-md">
+      <span class="font-label text-label-md">1.000 TL VE ÜZERİ KARGO BEDAVA!</span>
+      <span class="font-label text-label-md">İLK SİPARİŞE ÖZEL %15 İNDİRİM · KOD: <span class="font-mono text-mono-sm underline ml-1">ANILAR15</span></span>
+      <div class="hidden sm:flex items-center gap-gutter-sm font-label text-label-md">
+        <a href="../hesabim/Hesabim.html" class="hover:underline">SİPARİŞ TAKİBİ</a>
+        <span>|</span>
+        <a href="../yardim-yasal/YardimVeKosullar.html" class="hover:underline">YARDIM &amp; İLETİŞİM</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="bg-surface border-b border-outline-variant sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
+      <a href="../home-editorial/AnaSayfaEditorial.html" class="flex flex-col shrink-0">
+        <span class="font-headline text-headline-lg text-on-surface tracking-wide">ANI DEFTERİM</span>
+        <span class="font-label text-label-md text-on-surface-variant tracking-widest">HATIRA &amp; BASKI STÜDYOSU</span>
+      </a>
+      <nav aria-label="Ana menü" class="hidden lg:flex items-center gap-gutter-xl">
+        <a href="../urunler/TumUrunler.html" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change ease-state-change">TÜM ÜRÜNLER</a>
+        <a href="../fotograf-baski/FotografBaski.html" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change ease-state-change">FOTO BASKI</a>
+        <a href="../ani-defteri/AniDefterleri.html" class="font-label text-label-lg text-primary border-b-2 border-primary pb-0.5">ANI DEFTERLERİ</a>
+        <a href="../mektup-atolyesi/MektupAtolyesi.html" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change ease-state-change">MEKTUP ATÖLYESİ</a>
+        <a href="../mail-club/MailKulup.html" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change ease-state-change">MAİL KULÜP</a>
+        <a href="../hediye-rehberi/HediyeRehberi.html" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change ease-state-change">HEDİYE REHBERİ</a>
+      </nav>
+      <div class="flex items-center gap-gutter-lg shrink-0">
+        <button type="button" aria-label="Bul" class="text-on-surface hover:text-primary cursor-pointer"><span class="material-symbols-outlined text-[20px]">search</span></button>
+        <a href="../hesabim/Hesabim.html" aria-label="Hesabım" class="text-on-surface hover:text-primary"><span class="material-symbols-outlined text-[20px]">person</span></a>
+        <a href="../sepet/Sepetim.html" aria-label="Sepetim" class="relative text-on-surface hover:text-primary">
+          <span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+          <span class="absolute -top-1.5 -right-2 inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-primary text-on-primary font-label text-label-md tabular-nums">2</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Sol Filtre Paneli + Sağ Ürün Alanı -->
+    <section class="max-w-7xl mx-auto px-page-margin py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+      <!-- Sol: Detaylı Filtre Paneli -->
+      <aside aria-label="Ürün filtreleri" class="lg:col-span-3 rounded bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+          <span class="font-title text-title-md text-on-surface">Filtrele</span>
+          <button id="nb-reset" type="button" class="font-label text-label-md text-primary hover:underline cursor-pointer">Temizle</button>
+        </div>
+
+        <!-- Kategori -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface-variant">KATEGORİ</span>
+          <label class="flex items-center gap-gutter-xs font-body text-body-sm text-on-surface cursor-pointer">
+            <input type="checkbox" class="flt-cat rounded border-outline-variant text-primary focus:ring-0" value="keten"> Keten Defter
+          </label>
+          <label class="flex items-center gap-gutter-xs font-body text-body-sm text-on-surface cursor-pointer">
+            <input type="checkbox" class="flt-cat rounded border-outline-variant text-primary focus:ring-0" value="album"> Fotoğraf Albümü
+          </label>
+          <label class="flex items-center gap-gutter-xs font-body text-body-sm text-on-surface cursor-pointer">
+            <input type="checkbox" class="flt-cat rounded border-outline-variant text-primary focus:ring-0" value="deri"> Deri Günlük
+          </label>
+          <label class="flex items-center gap-gutter-xs font-body text-body-sm text-on-surface cursor-pointer">
+            <input type="checkbox" class="flt-cat rounded border-outline-variant text-primary focus:ring-0" value="sticker"> Sticker &amp; Washi
+          </label>
+        </div>
+
+        <!-- Ölçü -->
+        <div class="flex flex-col gap-gutter-xs border-t border-outline-variant pt-gutter-md">
+          <span class="font-label text-label-md text-on-surface-variant">ÖLÇÜ</span>
+          <label class="flex items-center gap-gutter-xs font-body text-body-sm text-on-surface cursor-pointer">
+            <input type="checkbox" class="flt-size rounded border-outline-variant text-primary focus:ring-0" value="20x20"> 20 × 20 cm
+          </label>
+          <label class="flex items-center gap-gutter-xs font-body text-body-sm text-on-surface cursor-pointer">
+            <input type="checkbox" class="flt-size rounded border-outline-variant text-primary focus:ring-0" value="25x25"> 25 × 25 cm
+          </label>
+          <label class="flex items-center gap-gutter-xs font-body text-body-sm text-on-surface cursor-pointer">
+            <input type="checkbox" class="flt-size rounded border-outline-variant text-primary focus:ring-0" value="30x30"> 30 × 30 cm
+          </label>
+          <label class="flex items-center gap-gutter-xs font-body text-body-sm text-on-surface cursor-pointer">
+            <input type="checkbox" class="flt-size rounded border-outline-variant text-primary focus:ring-0" value="a5"> A5 / Cep Boyu
+          </label>
+        </div>
+
+        <!-- Sayfa Sayısı -->
+        <div class="flex flex-col gap-gutter-xs border-t border-outline-variant pt-gutter-md">
+          <span class="font-label text-label-md text-on-surface-variant">SAYFA SAYISI</span>
+          <label class="flex items-center gap-gutter-xs font-body text-body-sm text-on-surface cursor-pointer">
+            <input type="checkbox" class="flt-pages rounded border-outline-variant text-primary focus:ring-0" value="40"> 40 Sayfa
+          </label>
+          <label class="flex items-center gap-gutter-xs font-body text-body-sm text-on-surface cursor-pointer">
+            <input type="checkbox" class="flt-pages rounded border-outline-variant text-primary focus:ring-0" value="60"> 60 Sayfa
+          </label>
+          <label class="flex items-center gap-gutter-xs font-body text-body-sm text-on-surface cursor-pointer">
+            <input type="checkbox" class="flt-pages rounded border-outline-variant text-primary focus:ring-0" value="80"> 80+ Sayfa
+          </label>
+        </div>
+
+        <!-- Kişiselleştirme -->
+        <div class="flex flex-col gap-gutter-xs border-t border-outline-variant pt-gutter-md">
+          <span class="font-label text-label-md text-on-surface-variant">KİŞİSELLEŞTİRME</span>
+          <label class="flex items-center gap-gutter-xs font-body text-body-sm text-on-surface cursor-pointer">
+            <input id="flt-custom" type="checkbox" class="rounded border-outline-variant text-primary focus:ring-0"> İsim / Tarih Baskılı
+          </label>
+        </div>
+
+        <!-- Fiyat Aralığı -->
+        <div class="flex flex-col gap-gutter-xs border-t border-outline-variant pt-gutter-md">
+          <span class="font-label text-label-md text-on-surface-variant">FİYAT ARALIĞI</span>
+          <label class="flex items-center gap-gutter-xs font-body text-body-sm text-on-surface cursor-pointer">
+            <input type="radio" name="nb-price" class="flt-price text-primary focus:ring-0" value="all" checked> Tümü
+          </label>
+          <label class="flex items-center gap-gutter-xs font-body text-body-sm text-on-surface cursor-pointer">
+            <input type="radio" name="nb-price" class="flt-price text-primary focus:ring-0" value="0-250"> ₺250 ve altı
+          </label>
+          <label class="flex items-center gap-gutter-xs font-body text-body-sm text-on-surface cursor-pointer">
+            <input type="radio" name="nb-price" class="flt-price text-primary focus:ring-0" value="250-500"> ₺250 – ₺500
+          </label>
+          <label class="flex items-center gap-gutter-xs font-body text-body-sm text-on-surface cursor-pointer">
+            <input type="radio" name="nb-price" class="flt-price text-primary focus:ring-0" value="500+"> ₺500 üzeri
+          </label>
+        </div>
+      </aside>
+
+      <!-- Sağ: Sıralama + Ürün Izgarası -->
+      <div class="lg:col-span-9 flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
+          <span id="nb-count" class="font-body text-body-sm text-on-surface-variant tabular-nums">6 ürün listeleniyor</span>
+          <div class="flex items-center gap-gutter-sm">
+            <label for="nb-sort" class="font-label text-label-md text-on-surface-variant">Sırala:</label>
+            <select id="nb-sort" aria-label="Sıralama" class="rounded border border-outline-variant bg-surface px-gutter-md py-gutter-xs font-body text-body-sm text-on-surface focus:border-primary focus:ring-0">
+              <option value="featured">Öne Çıkanlar</option>
+              <option value="price-asc">Fiyat: Düşükten Yükseğe</option>
+              <option value="price-desc">Fiyat: Yüksekten Düşüğe</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="notebook-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <article data-cat="keten" data-size="20x20,25x25,30x30" data-pages="40,60,80" data-custom="true" data-price="360" data-order="1" class="flex flex-col gap-gutter-sm">
+            <a href="../urun-detay/UrunDetay.html" class="block aspect-square rounded bg-surface-container-low overflow-hidden"><img src="https://lh3.googleusercontent.com/aida/ALJJyrAbFyEPKz87OiiIeI6n0AA11stSwUS7x7JrDhHVs4D12GasHw_AdYEYKW7hl4sgW9gd178LFoO1AWWjADW_PtJwHSwWKG-kmrc2OIVLTckoaFsTDBFgDgw4X2uj4j-Up8SYoprsx5wpqYqS_QNfA3ioUwgM7GKq7X6dNqOI4DL1WvI5RFXFbYuRVN04PH8ltZOkgxmRpqgYST5COwV2c--9lioINCHTfj28vptbOd5wJTe6rTE7VEGn-NzMcKV4" alt="Klasik Bej Keten Hatıra Defteri" class="w-full h-full object-cover"></a>
+            <span class="font-label text-label-md text-on-surface-variant">ANI DEFTERİ</span>
+            <h2 class="font-title text-title-md text-on-surface">KLASİK BEJ KETEN HATIRA DEFTERİ (İSİM BASKILI)</h2>
+            <span class="font-title text-title-md text-on-surface tabular-nums">₺360,00 · Stokta</span>
+            <a href="../urun-detay/UrunDetay.html" class="mt-auto font-label text-label-md text-primary hover:underline">ÜRÜNÜ İNCELE →</a>
+          </article>
+
+          <article data-cat="album" data-size="25x25,30x30" data-pages="60,80" data-custom="true" data-price="580" data-order="2" class="flex flex-col gap-gutter-sm">
+            <a href="../urun-detay/UrunDetay.html" class="block aspect-square rounded bg-surface-container-low overflow-hidden"><img src="https://lh3.googleusercontent.com/aida/ALJJyrDJ0KbV1xX0Q2iJR_k2zDR0UQgaMeA-m6VMzcgCNxs3xFNDJICvNwpPlpMzUM6WkG8WOd6uxsN00SJXrUQ9F_VjpnvCwfG8ph5nmc-iOwVYLSu46f3pBXlz8WTMAQQ20Y6MnU9Apm0Cdtw3Wae8ulU7jn3z2cBserZ84ZIhRs3aWKVIvQ1CV7Wt_HLDFwNp40J93E-Fd7FWTGKu5mwq37cmMYGQ6SOY9KRpeh46cJ3pR0kYA3XYcAVrehM" alt="Adaçayı Yeşili Keten Fotoğraf Albümü" class="w-full h-full object-cover"></a>
+            <span class="font-label text-label-md text-on-surface-variant">ANI DEFTERİ</span>
+            <h2 class="font-title text-title-md text-on-surface">ADAÇAYI YEŞİLİ KETEN FOTOĞRAF &amp; ANI ALBÜMÜ</h2>
+            <span class="font-title text-title-md text-on-surface tabular-nums">₺580,00 · Stokta</span>
+            <a href="../urun-detay/UrunDetay.html" class="mt-auto font-label text-label-md text-primary hover:underline">ÜRÜNÜ İNCELE →</a>
+          </article>
+
+          <article data-cat="deri" data-size="a5" data-pages="80" data-custom="false" data-price="520" data-order="3" class="flex flex-col gap-gutter-sm">
+            <a href="../urun-detay/UrunDetay.html" class="block aspect-square rounded bg-surface-container-low overflow-hidden"><img src="https://lh3.googleusercontent.com/aida/ALJJyrB3hNzm8caCOhi2-g2AhoStea_iiuVUFFmAanA-K7xYryLmdDebe0mcB_uS6K3LDDyRsKkJYXotBw9TYaaoBvaVZwPWwsRvkvlm4DwA1Zd5IXmKFqlTWb8cdTA4Tb2FUBGkOl9O3M-VuqooJEql_0yHh9DBFtHbZunpfP3F7VjSzaKvy3tSg7_a5COikSn1qYisSImScseiji2MOniEThIKKtcTnkWEw9tlR3chVmyIz25dKfCDxhnMP9hQNfh7" alt="Rustik Bağlamalı Hakiki Deri Gezgin Günlüğü" class="w-full h-full object-cover"></a>
+            <span class="font-label text-label-md text-on-surface-variant">SEYAHAT GÜNLÜĞÜ</span>
+            <h2 class="font-title text-title-md text-on-surface">RUSTİK BAĞLAMALI HAKİKİ DERİ GEZGİN GÜNLÜĞÜ</h2>
+            <span class="font-title text-title-md text-on-surface tabular-nums">₺520,00 · Stokta</span>
+            <a href="../urun-detay/UrunDetay.html" class="mt-auto font-label text-label-md text-primary hover:underline">ÜRÜNÜ İNCELE →</a>
+          </article>
+
+          <article data-cat="keten" data-size="20x20,25x25" data-pages="40,60" data-custom="true" data-price="420" data-order="4" class="flex flex-col gap-gutter-sm">
+            <a href="../urun-detay/UrunDetay.html" class="block aspect-square rounded bg-surface-container-low overflow-hidden"><img src="https://lh3.googleusercontent.com/aida/ALJJyrBmqbrOT3GZxoI8fSwbZD6UiSN_WWwwrvgkgF0OBFWFURTLHP9xsA2Rc5b3mPA8_XrkrK6hYE7Ocra_07QeH067I1piMy2DNweDst4kzWU-dthm4mYXRfl2Z2VU1XepfTaGNxHsVHZVfmVDx0kOvNoncqANoEo7Wa2qXcamUuTstCOde0G-BM-jrAyis_KUK44nojK9zF2XOQ31RZTBhuFCyjK9T3A4WABeMF-PfE56me395ONHuT1UbMU1tvs" alt="Krem Keten El Yapımı Anı Defteri" class="w-full h-full object-cover"></a>
+            <span class="font-label text-label-md text-on-surface-variant">ANI DEFTERİ</span>
+            <h2 class="font-title text-title-md text-on-surface">KREM KETEN EL YAPIMI ANI DEFTERİ</h2>
+            <span class="font-title text-title-md text-on-surface tabular-nums">₺420,00 · Stokta</span>
+            <a href="../urun-detay/UrunDetay.html" class="mt-auto font-label text-label-md text-primary hover:underline">ÜRÜNÜ İNCELE →</a>
+          </article>
+
+          <article data-cat="sticker" data-size="a5" data-pages="40" data-custom="false" data-price="40" data-order="5" class="flex flex-col gap-gutter-sm">
+            <a href="../urun-detay/UrunDetay.html" class="block aspect-square rounded bg-surface-container-low overflow-hidden"><img src="https://lh3.googleusercontent.com/aida/ALJJyrCWNNz3kUfGguY_QAYOlERNep7CoegVqVHZcptaYcke7WTMJpTz-xUPla8BbiwYtb1zsQIvViCZu7CN0fh0HytiugBTEE1jVeULXV-jbhX6Wb2B9Sj_gYwHKelxgk7C_peOlSIKeYjuLMkXLLUg2Nwv9YR1so28AraE5ar6xt13kKRlbA7Y-UbttHmVr0jzZGQGrhyjGilxZ6hdX9-CcRw9kKCKoojCmxoEHoSEddAWTNpPP90AVnfg7sJuS2KlXbfs7g" alt="A5 Boyutu Sticker Etiket" class="w-full h-full object-cover"></a>
+            <span class="font-label text-label-md text-on-surface-variant">STİCKER &amp; WASHİ</span>
+            <h2 class="font-title text-title-md text-on-surface">A5 BOYUTU STİCKER - ETİKET SETİ</h2>
+            <span class="font-title text-title-md text-on-surface tabular-nums">₺40,00 · Stokta</span>
+            <a href="../urun-detay/UrunDetay.html" class="mt-auto font-label text-label-md text-primary hover:underline">ÜRÜNÜ İNCELE →</a>
+          </article>
+
+          <article data-cat="sticker" data-size="a5" data-pages="40" data-custom="false" data-price="95" data-order="6" class="flex flex-col gap-gutter-sm">
+            <a href="../urun-detay/UrunDetay.html" class="block aspect-square rounded bg-surface-container-low overflow-hidden"><img src="https://lh3.googleusercontent.com/aida/ALJJyrAkGNpo_KDqNYZV6iKUrWbBgpVKWu7f3vGIqqHX5dOsNqrmVRHUW98IeflkYrwwby5DUSx_AYXw-ULxBHR2nOnpMsKWIHIgNTxOPKnQ9tpoyJU7QJ55ONa9ynaVBqiJr_1eLJ_GpAqVq72kp1WYaXytxx00r56ly8Lito9HYiuyw20MmscdcomzsDMcNu6HqNgVBZhG6AtlQXSfbUNIp8tPIss1Rksc9BCnDZlx_D9yIRDRp0-reY9mXw" alt="Botanik Washi Tape Seti" class="w-full h-full object-cover"></a>
+            <span class="font-label text-label-md text-on-surface-variant">STİCKER &amp; WASHİ</span>
+            <h2 class="font-title text-title-md text-on-surface">BOTANİK WASHİ TAPE SETİ (6’LI)</h2>
+            <span class="font-title text-title-md text-on-surface tabular-nums">₺95,00 · Stokta</span>
+            <a href="../urun-detay/UrunDetay.html" class="mt-auto font-label text-label-md text-primary hover:underline">ÜRÜNÜ İNCELE →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rehber Bilgiler -->
+    <section class="bg-surface-container-low border-t border-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin py-section grid grid-cols-1 md:grid-cols-3 gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-xs">
+          <h3 class="font-headline text-headline-md text-on-surface">Kişisel başlangıçlar</h3>
+          <p class="font-body text-body-md text-on-surface-variant">İlk sayfaya bir tarih, ortak bir cümle veya kısa bir mektup ekleyebilirsin. Seyahat biletleri ve fotoğraf altı yazıları defteri kişisel hale getirir.</p>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <h3 class="font-headline text-headline-md text-on-surface">Hangi ölçü ve sayfa sayısı?</h3>
+          <p class="font-body text-body-md text-on-surface-variant">20×20, 25×25 ve 30×30 cm ölçülerini; 40, 60 veya 80 sayfa seçeneklerini karşılaştırabilirsin. Uzun bir dönem için daha fazla sayfa seçebilirsin.</p>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <h3 class="font-headline text-headline-md text-on-surface">İsim baskısı ve teslimat</h3>
+          <p class="font-body text-body-md text-on-surface-variant">Kapakta görünmesini istediğin ismi veya kısa metni ürün sayfasına yaz. Tahmini kargo süresi 1–3 iş günüdür.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-surface border-t border-outline-variant mt-auto">
+    <div class="max-w-7xl mx-auto px-page-margin py-section grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-gutter-lg">
+      <div class="lg:col-span-2 flex flex-col gap-gutter-xs">
+        <span class="font-headline text-headline-md text-on-surface tracking-wide">ANI DEFTERİM</span>
+        <p class="font-body text-body-sm text-on-surface-variant max-w-xs">Fotoğraflarınız, kelimeleriniz ve saklamak istediğiniz anlar için kişisel hatıralar.</p>
+        <div class="flex flex-col gap-gutter-xs pt-gutter-xs font-body text-body-sm text-on-surface-variant">
+          <a href="mailto:aniidefterimm@gmail.com" class="hover:text-primary">aniidefterimm@gmail.com</a>
+          <a href="tel:+905409945816" class="hover:text-primary tabular-nums">0540 994 58 16</a>
+        </div>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <h3 class="font-title text-title-md text-on-surface">KOLEKSİYON</h3>
+        <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-on-surface-variant">
+          <li><a href="../ani-defteri/AniDefterleri.html" class="hover:text-primary">Anı Defterleri</a></li>
+          <li><a href="../fotograf-baski/FotografBaski.html" class="hover:text-primary">Fotoğraf Baskıları</a></li>
+          <li><a href="../mektup-atolyesi/MektupAtolyesi.html" class="hover:text-primary">Mektup Atölyesi</a></li>
+          <li><a href="../mail-club/MailKulup.html" class="hover:text-primary">Mail Kulüp</a></li>
+        </ul>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <h3 class="font-title text-title-md text-on-surface">MÜŞTERİ HİZMETLERİ</h3>
+        <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-on-surface-variant">
+          <li><a href="../hesabim/Hesabim.html" class="hover:text-primary">Sipariş Takibi</a></li>
+          <li><a href="../yardim-yasal/YardimVeKosullar.html" class="hover:text-primary">Kargo ve Teslimat</a></li>
+          <li><a href="../yardim-yasal/YardimVeKosullar.html" class="hover:text-primary">İade ve Değişim</a></li>
+          <li><a href="../yardim-yasal/YardimVeKosullar.html" class="hover:text-primary">Sıkça Sorulan Sorular</a></li>
+        </ul>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <h3 class="font-title text-title-md text-on-surface">ANI DEFTERİM</h3>
+        <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-on-surface-variant">
+          <li><a href="../kurumsal-hakkimizda/HakkimizdaKurumsal.html" class="hover:text-primary">Hakkımızda</a></li>
+          <li><a href="../kurumsal-hakkimizda/HakkimizdaKurumsal.html" class="hover:text-primary">Atölyemiz</a></li>
+          <li><a href="../kurumsal-hakkimizda/HakkimizdaKurumsal.html" class="hover:text-primary">Kurumsal Sipariş</a></li>
+          <li><a href="../kurumsal-hakkimizda/HakkimizdaKurumsal.html" class="hover:text-primary">Sürdürülebilirlik</a></li>
+        </ul>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <h3 class="font-title text-title-md text-on-surface">GÜVENLİK</h3>
+        <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-on-surface-variant">
+          <li><a href="../yardim-yasal/YardimVeKosullar.html" class="hover:text-primary">Gizlilik Politikası</a></li>
+          <li><a href="../yardim-yasal/YardimVeKosullar.html" class="hover:text-primary">KVKK Bilgilendirmesi</a></li>
+          <li><a href="../yardim-yasal/YardimVeKosullar.html" class="hover:text-primary">Mesafeli Satış Sözleşmesi</a></li>
+          <li><a href="../yardim-yasal/YardimVeKosullar.html" class="hover:text-primary">Güvenli Alışveriş</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-outline-variant bg-surface">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <span class="font-body text-body-sm text-on-surface-variant">© 2026 Anı Defterim. Tüm hakları saklıdır.</span>
+        <span class="font-body text-body-sm text-on-surface-variant">HTTPS ile şifreli bağlantı · Kargoya verme 1–3 gün</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var grid = document.getElementById('notebook-grid');
+      var countEl = document.getElementById('nb-count');
+      var sortSelect = document.getElementById('nb-sort');
+      var resetBtn = document.getElementById('nb-reset');
+      var customEl = document.getElementById('flt-custom');
+
+      function getChecked(selector) {
+        return Array.prototype.slice.call(document.querySelectorAll(selector + ':checked')).map(function (el) { return el.value; });
+      }
+
+      function applyFilters() {
+        if (!grid) return;
+        var cats = getChecked('.flt-cat');
+        var sizes = getChecked('.flt-size');
+        var pages = getChecked('.flt-pages');
+        var customOnly = customEl && customEl.checked;
+        var priceModeEl = document.querySelector('.flt-price:checked');
+        var priceMode = priceModeEl ? priceModeEl.value : 'all';
+
+        var visible = 0;
+        grid.querySelectorAll('article').forEach(function (card) {
+          var cCat = card.getAttribute('data-cat');
+          var cSizes = (card.getAttribute('data-size') || '').split(',');
+          var cPages = (card.getAttribute('data-pages') || '').split(',');
+          var cCustom = card.getAttribute('data-custom') === 'true';
+          var cPrice = Number(card.getAttribute('data-price'));
+
+          var ok = true;
+          if (cats.length && cats.indexOf(cCat) === -1) ok = false;
+          if (ok && sizes.length && !sizes.some(function (s) { return cSizes.indexOf(s) !== -1; })) ok = false;
+          if (ok && pages.length && !pages.some(function (p) { return cPages.indexOf(p) !== -1; })) ok = false;
+          if (ok && customOnly && !cCustom) ok = false;
+          if (ok && priceMode === '0-250' && cPrice > 250) ok = false;
+          if (ok && priceMode === '250-500' && (cPrice < 250 || cPrice > 500)) ok = false;
+          if (ok && priceMode === '500+' && cPrice <= 500) ok = false;
+
+          card.hidden = !ok;
+          if (ok) visible++;
+        });
+        if (countEl) countEl.textContent = visible + ' ürün listeleniyor';
+      }
+
+      document.querySelectorAll('.flt-cat, .flt-size, .flt-pages, .flt-price').forEach(function (el) {
+        el.addEventListener('change', applyFilters);
+      });
+      if (customEl) customEl.addEventListener('change', applyFilters);
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          document.querySelectorAll('.flt-cat, .flt-size, .flt-pages').forEach(function (el) { el.checked = false; });
+          if (customEl) customEl.checked = false;
+          var allRadio = document.querySelector('.flt-price[value="all"]');
+          if (allRadio) allRadio.checked = true;
+          applyFilters();
+        });
+      }
+
+      if (sortSelect && grid) {
+        sortSelect.addEventListener('change', function () {
+          var mode = sortSelect.value;
+          var cards = Array.prototype.slice.call(grid.querySelectorAll('article'));
+          cards.sort(function (a, b) {
+            if (mode === 'price-asc') return Number(a.getAttribute('data-price')) - Number(b.getAttribute('data-price'));
+            if (mode === 'price-desc') return Number(b.getAttribute('data-price')) - Number(a.getAttribute('data-price'));
+            return Number(a.getAttribute('data-order')) - Number(b.getAttribute('data-order'));
+          });
+          cards.forEach(function (c) { grid.appendChild(c); });
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,597 @@
+<!DOCTYPE html><html lang="tr"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<meta content="web_standard" name="shell-type">
+<title>Anı Defterim | Anılarını Ölümsüzleştir, Hikayeni Kitaba Dönüştür</title>
+<style>
+    @layer base {
+      html, body { margin: 0; padding: 0; }
+      body { overscroll-behavior: none; }
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: #e5d7d2; border-radius: 9999px; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#a13a00",
+            "primary-container": "#ca4b00",
+            "on-primary": "#ffffff",
+            "primary-fixed": "#ffdbce",
+            "secondary": "#266a4b",
+            "secondary-container": "#acf2c9",
+            "on-secondary": "#ffffff",
+            "on-secondary-container": "#015234",
+            "surface": "#fff8f6",
+            "surface-dim": "#e5d7d2",
+            "surface-bright": "#fff8f6",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#fff1ec",
+            "surface-container": "#f9ebe6",
+            "surface-container-high": "#f3e5e0",
+            "surface-container-highest": "#ede0db",
+            "on-surface": "#211a17",
+            "on-surface-variant": "#594138",
+            "outline": "#8d7166",
+            "outline-variant": "#e1bfb3",
+            "tertiary": "#3f58a1",
+            "tertiary-container": "#5971bc",
+            "on-tertiary": "#ffffff",
+            "discount-tag": "#C84319",
+            "free-shipping-bg": "#EBF4EF",
+            "free-shipping-text": "#2A5B43",
+            "border-warm": "#E8E1D7",
+            "background": "#fff8f6",
+            "on-background": "#211a17"
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            body: ['Plus Jakarta Sans', 'sans-serif'],
+            headline: ['Plus Jakarta Sans', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-background font-body text-on-surface antialiased selection:bg-primary selection:text-white">
+<!-- TOP STICKY PROMO BAR & MAIN COMMERCE HEADER -->
+<header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-[0_2px_15px_-3px_rgba(0,0,0,0.07)] border-b border-border-warm">
+<!-- Micro Announcement Bar (Sosyopix Style with Code Chip) -->
+<div class="bg-[#266a4b] text-white py-1.5 px-4 text-xs font-medium tracking-wide">
+<div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+<div class="flex items-center gap-2 mx-auto sm:mx-0 text-center sm:text-left">
+<span>🚚 <strong>500 TL ve Üzeri Kargo Bedava!</strong></span>
+<span class="hidden md:inline text-white/60">|</span>
+<span class="hidden md:inline">🎁 İlk siparişte geçerli %15 indirim kodu:</span>
+<button class="inline-flex items-center gap-1 bg-white/20 hover:bg-white/30 text-white font-bold px-2 py-0.5 rounded-full text-[11px] transition-colors border border-white/30 ml-1 cursor-pointer" onclick="navigator.clipboard.writeText('ANILAR15'); alert('Kupon Kodu Kopyalandı: ANILAR15');" title="Kodu Kopyala">
+<span>ANILAR15</span>
+<span class="material-symbols-outlined text-[13px]">content_copy</span>
+</button>
+</div>
+<div class="hidden lg:flex items-center gap-5 text-[11px] text-white/90">
+<a class="hover:underline flex items-center gap-1" href="#"><span class="material-symbols-outlined text-[14px]">local_shipping</span> Sipariş Takibi</a>
+<a class="hover:underline flex items-center gap-1" href="#"><span class="material-symbols-outlined text-[14px]">support_agent</span> Yardım &amp; İletişim</a>
+<span class="bg-white/20 px-2 py-0.5 rounded text-[10px] font-semibold">Mobil Uygulamayı İndir</span>
+</div>
+</div>
+</div>
+<!-- Main Navigation Bar -->
+<div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4 lg:gap-8">
+<!-- Brand Logo -->
+<a class="flex items-center gap-2.5 shrink-0 group" href="#">
+<div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-primary to-primary-container flex items-center justify-center text-white shadow-md shadow-primary/20 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[24px]">menu_book</span>
+</div>
+<div class="flex flex-col">
+<span class="font-extrabold text-xl tracking-tight text-on-surface leading-none font-headline">Anı Defterim</span>
+<span class="text-[10px] font-semibold text-primary uppercase tracking-widest mt-0.5">Hatıra &amp; Baskı Stüdyosu</span>
+</div>
+</a>
+<!-- Prominent Search Bar (Sosyopix Centered UX) -->
+<div class="flex-1 max-w-2xl hidden md:block">
+<form class="relative w-full" onsubmit="event.preventDefault();">
+<input class="w-full bg-surface-container-low border border-border-warm text-sm rounded-full pl-11 pr-24 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary focus:bg-white transition-all text-on-surface placeholder:text-on-surface-variant/60" placeholder="Ürün, kategori veya anı defteri ara... (Örn: Keten defter, retro baskı)" type="text">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant/60 text-[20px]">search</span>
+<button class="absolute right-1.5 top-1/2 -translate-y-1/2 bg-primary hover:bg-primary-container text-white px-4 py-1.5 rounded-full text-xs font-semibold transition-all shadow-sm" type="submit">
+            Bul
+          </button>
+</form>
+</div>
+<!-- Quick Actions (Account, Favorites, Cart) -->
+<div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+<!-- Search icon mobile -->
+<button class="md:hidden p-2 text-on-surface hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[24px]">search</span>
+</button>
+<!-- Sipariş Takip Link (Desktop) -->
+<a class="hidden xl:flex items-center gap-1.5 text-xs font-semibold text-on-surface-variant hover:text-primary px-2.5 py-2 rounded-lg hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px] text-primary">local_shipping</span>
+<span>Sipariş Takibi</span>
+</a>
+<!-- Favorilerim -->
+<a class="relative flex items-center justify-center p-2.5 text-on-surface hover:text-primary rounded-xl hover:bg-surface-container-low transition-colors group" href="#" title="Favorilerim">
+<span class="material-symbols-outlined text-[24px] text-on-surface-variant group-hover:text-primary transition-colors">favorite</span>
+<span class="absolute top-1 right-1 w-4 h-4 bg-primary text-white text-[10px] font-bold rounded-full flex items-center justify-center">2</span>
+</a>
+<!-- Giriş Yap / Hesap -->
+<a class="flex items-center gap-2 px-3 py-2 text-xs font-bold text-on-surface hover:text-primary rounded-xl hover:bg-surface-container-low border border-border-warm/70 transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">person</span>
+<div class="text-left hidden lg:block">
+<span class="block text-[10px] font-normal text-on-surface-variant leading-3">Merhaba,</span>
+<span class="block leading-none">Giriş Yap / Üye Ol</span>
+</div>
+</a>
+<!-- Sepetim (With count and preview) -->
+<a class="flex items-center gap-2 bg-primary hover:bg-primary-container text-white px-3.5 py-2.5 rounded-xl text-xs font-bold shadow-md shadow-primary/20 transition-all" href="#">
+<div class="relative">
+<span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+<span class="absolute -top-1.5 -right-1.5 w-4 h-4 bg-white text-primary text-[10px] font-extrabold rounded-full flex items-center justify-center shadow-sm">3</span>
+</div>
+<span class="hidden sm:inline">Sepetim</span>
+<span class="hidden lg:inline bg-black/15 px-1.5 py-0.5 rounded text-[11px] font-bold">539,90 ₺</span>
+</a>
+</div>
+</div>
+<!-- Sub-navigation with Emoji Tags (Sosyopix Exact Best Practice) -->
+<div class="border-t border-border-warm/60 bg-white">
+<div class="max-w-7xl mx-auto px-4 sm:px-6">
+<nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto no-scrollbar py-2 text-xs font-bold text-on-surface whitespace-nowrap">
+<a class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-orange-50 text-primary border border-primary/20 hover:bg-primary hover:text-white transition-all" href="#">
+<span>🎁</span>
+<span>Hediye Rehberi</span>
+</a>
+<a class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-all" href="#">
+<span>📖</span>
+<span>Anı Defterleri</span>
+</a>
+<a class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-all" href="#">
+<span>📸</span>
+<span>Fotoğraf Baskıları</span>
+</a>
+<a class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-all" href="#">
+<span>✉️</span>
+<span>Mektup Atölyesi</span>
+</a>
+<a class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-all" href="#">
+<span>🏷️</span>
+<span>Sticker &amp; Aksesuar</span>
+</a>
+<a class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-all" href="#">
+<span>🖼️</span>
+<span>Çerçeve &amp; Poster</span>
+</a>
+<a class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-discount-tag bg-red-50 hover:bg-discount-tag hover:text-white border border-red-200 transition-all font-extrabold" href="#">
+<span>🔥</span>
+<span>Çok Satanlar</span>
+</a>
+<a class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-secondary bg-emerald-50 hover:bg-secondary hover:text-white border border-secondary/20 transition-all" href="#">
+<span>🌿</span>
+<span>Kişiselleştirilebilir Ürünler</span>
+</a>
+</nav>
+</div>
+</div>
+</header>
+<main class="w-full"><div class="flex flex-col w-full py-8 md:py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+<!-- Micro Breadcrumb & Reassurance Strip -->
+<div class="flex flex-wrap items-center justify-between gap-3 mb-6 sm:mb-8 text-on-surface-variant text-body-sm font-body-sm">
+<nav class="flex items-center gap-2">
+<a class="hover:text-primary transition-colors flex items-center gap-1" href="#">
+<span class="material-symbols-outlined text-[16px]">home</span>
+<span>Ana Sayfa</span>
+</a>
+<span class="opacity-40">/</span>
+<span class="text-on-surface font-semibold">Müşteri Girişi</span>
+</nav>
+<div class="flex items-center gap-3">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-free-shipping-bg text-free-shipping-text text-label-sm font-label-sm shadow-sm">
+<span class="material-symbols-outlined text-[14px]">verified_user</span>
+        256-Bit SSL Şifreleme ile Güvendesiniz
+      </span>
+</div>
+</div>
+<!-- Main Split Architecture Card -->
+<div class="w-full bg-surface-container-lowest rounded-2xl shadow-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 min-h-[640px]">
+<!-- LEFT COLUMN: Emotional Storytelling & Visual Hook (5 cols) -->
+<div class="lg:col-span-5 relative p-8 sm:p-10 lg:p-12 flex flex-col justify-between overflow-hidden bg-[#FAF5EE]">
+<!-- Subtle Decorative Warm Radial Glow -->
+<div class="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-primary-fixed blur-3xl opacity-60 pointer-events-none"></div>
+<div class="absolute -bottom-24 -right-24 w-72 h-72 rounded-full bg-secondary-fixed blur-3xl opacity-50 pointer-events-none"></div>
+<!-- Header Storyline -->
+<div class="relative z-10 flex flex-col gap-4">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full w-fit text-primary font-label-sm text-label-sm uppercase tracking-wider bg-white border border-border-warm">
+<span class="material-symbols-outlined text-[14px]">auto_stories</span>
+          Hatıralarınıza Bir Adım Kaldı
+        </div>
+<h1 class="text-headline-md sm:text-headline-lg font-headline-lg text-on-surface tracking-tight">
+          Anılarınıza tekrar <br>
+<span class="text-primary italic">hoş geldiniz!</span>
+</h1>
+<p class="text-body-md font-body-md text-on-surface-variant max-w-sm leading-relaxed">
+          Kaldığınız albüme devam edin, yeni siparişinizi oluşturun veya size özel kuponları hesabınızda görüntüleyin.
+        </p>
+</div>
+<!-- Interactive Coupon Voucher Card -->
+<div class="relative z-10 my-8">
+<div class="bg-gradient-to-br from-white to-surface-container-low rounded-xl p-5 shadow-md relative overflow-hidden group">
+<!-- Ticket notch accents -->
+<div class="absolute -left-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#FAF5EE]"></div>
+<div class="absolute -right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#FAF5EE]"></div>
+<div class="flex items-center justify-between gap-3 mb-3">
+<div class="flex items-center gap-2">
+<span class="w-8 h-8 rounded-lg bg-discount-tag text-on-primary flex items-center justify-center font-bold text-sm shadow-sm">
+                %15
+              </span>
+<div>
+<span class="block text-label-lg font-label-lg text-on-surface">İlk Siparişe Özel</span>
+<span class="block text-body-sm font-body-sm text-on-surface-variant">Tüm anı defterlerinde geçerli</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary text-[24px]">redeem</span>
+</div>
+<div class="bg-surface-container p-2.5 rounded-lg flex items-center justify-between gap-2">
+<div class="flex flex-col">
+<span class="text-[10px] font-semibold text-on-surface-variant uppercase tracking-wider">İndirim Kodu</span>
+<span class="text-label-lg font-label-lg tracking-widest text-primary font-mono">ANILAR15</span>
+</div>
+<button class="px-3 py-1.5 rounded-full bg-white hover:bg-surface-subtle text-on-surface text-label-sm font-label-sm shadow-sm transition-all flex items-center gap-1 active:scale-95" onclick="navigator.clipboard.writeText('ANILAR15'); const toast = document.getElementById('copy-toast'); toast.classList.remove('opacity-0'); setTimeout(() =&gt; toast.classList.add('opacity-0'), 2500);" type="button">
+<span class="material-symbols-outlined text-[14px]">content_copy</span>
+<span>Kopyala</span>
+</button>
+</div>
+<div class="opacity-0 transition-opacity duration-300 absolute bottom-1 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface px-3 py-1 rounded-full text-label-sm font-label-sm shadow-lg pointer-events-none" id="copy-toast">
+            Kod Panoya Kopyalandı!
+          </div>
+</div>
+</div>
+<!-- Nostalgic Polaroid Visual Mosaic -->
+<div class="relative z-10 grid grid-cols-2 gap-3 pt-2">
+<div class="bg-white p-2 pb-5 rounded-lg shadow-sm -rotate-2 hover:rotate-0 transition-transform duration-300 group">
+<div class="w-full aspect-[4/3] rounded overflow-hidden mb-2 bg-surface-container">
+<img alt="Anı Defteri Görseli" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A warm artisan photo album open on a wooden table beside dried eucalyptus and soft morning sunlight casting shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWB3I5zrhioI6ps6Qp_y-b6fFSOzBTCMouzTA5l1Gwwr--hIcKvMl1oHz54S93iMuUaHx067KpwLGpaAFHvTpr09vcW1OY5xZvZtZuruJ4nyH6gRGVL_-0q5CnXFRj2YMgNUuip9VSXKyB11aTujnY-n9lBPTQ1EXRcFGKtwN1fH2HaqhqKf4U79-h8TE2eTBwKOC1f16KHRqVowr5chZZFfzm-LHSEgt_u5W56Zhd">
+</div>
+<span class="block text-center text-label-sm font-label-sm text-on-surface-variant tracking-wide font-headline">Bahar Anıları 🌿</span>
+</div>
+<div class="bg-white p-2 pb-5 rounded-lg shadow-sm rotate-3 hover:rotate-0 transition-transform duration-300 group">
+<div class="w-full aspect-[4/3] rounded overflow-hidden mb-2 bg-surface-container">
+<img alt="Mühürlü Mektup" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Craft paper envelope sealed with red wax seal next to retro printed square polaroid photographs with warm nostalgic aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDINOONpDIIuo4aChdNJ5gR33vrhBoVomgsbjSYaSnbc5HM9-3XHJQq1h3yAGCy1x5QUbaB-njsFSQYAyyw9LLMpaueDWKGyfCK08q9B7yiGP596ZLxc2Ehmswa55R7qYnPTMhumQmezJ-zroUbMcV3NwEn96PzoFLx-hFHearkT_O2eYlhJlC5z9Z9mtovIBi0qoRdnfZ-UJZRUv75mMzb3xdrgqMJHSPzWs-9INhX">
+</div>
+<span class="block text-center text-label-sm font-label-sm text-on-surface-variant tracking-wide font-headline">Özel Mühürlü ✨</span>
+</div>
+</div>
+<!-- Trust Badges Strip -->
+<div class="relative z-10 pt-6 mt-6 flex items-center justify-between text-on-surface-variant text-label-sm font-label-sm">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-secondary text-[18px]">verified</span>
+<span>%100 Mutluluk Garantisi</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[18px]">favorite</span>
+<span>500.000+ Mutlu Müşteri</span>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN: High-Conversion Sign-in Formulation (7 cols) -->
+<div class="lg:col-span-7 p-6 sm:p-10 lg:p-14 flex flex-col justify-between">
+<div class="max-w-md mx-auto w-full flex flex-col">
+<!-- Header & Action Switcher -->
+<div class="mb-6">
+<div class="flex items-center justify-between mb-2">
+<h2 class="text-headline-sm sm:text-headline-md font-headline-md text-on-surface">
+              Giriş Yap
+            </h2>
+<a class="inline-flex items-center gap-1 text-primary hover:text-primary-container text-label-md font-label-md transition-colors group" href="#">
+<span>Yeni Üye Kaydı</span>
+<span class="material-symbols-outlined text-[16px] group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+</a>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant">
+            Siparişlerinizi ve hatıralarınızı güvenle yönetin.
+          </p>
+</div>
+<!-- Mode Segmented Tab Control (Email vs SMS) -->
+<div class="bg-surface-container-high p-1 rounded-xl flex items-center gap-1 mb-6">
+<button class="flex-1 py-2.5 px-3 rounded-lg text-label-md font-label-md transition-all flex items-center justify-center gap-2 bg-white text-on-surface shadow-sm" id="tab-email-btn" onclick="switchAuthTab('email')" type="button">
+<span class="material-symbols-outlined text-[18px]">mail</span>
+<span>E-posta ile Giriş</span>
+</button>
+<button class="flex-1 py-2.5 px-3 rounded-lg text-label-md font-label-md transition-all flex items-center justify-center gap-2 text-on-surface-variant hover:text-on-surface" id="tab-phone-btn" onclick="switchAuthTab('phone')" type="button">
+<span class="material-symbols-outlined text-[18px]">sms</span>
+<span>SMS ile Hızlı Giriş</span>
+</button>
+</div>
+<!-- FORM CONTAINER -->
+<form class="flex flex-col gap-4" onsubmit="event.preventDefault(); alert('Giriş işlemi simüle edildi. Hoş geldiniz!');">
+<!-- EMAIL FIELD BLOCK -->
+<div class="flex flex-col gap-1.5 transition-all" id="email-field-block">
+<label class="text-label-md font-label-md text-on-surface flex items-center justify-between" for="login-email">
+<span>E-posta Adresi</span>
+<span class="text-on-surface-variant text-[11px] font-normal">ornek@domain.com</span>
+</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px] pointer-events-none">
+                alternate_email
+              </span>
+<input class="w-full bg-surface-subtle focus:bg-white text-body-md font-body-md text-on-surface rounded-xl pl-11 pr-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-all placeholder:text-on-surface-variant/50" id="login-email" name="email" placeholder="E-posta adresinizi girin" type="email">
+</div>
+</div>
+<!-- PHONE FIELD BLOCK (Hidden by default, switched via tab) -->
+<div class="hidden flex flex-col gap-1.5 transition-all" id="phone-field-block">
+<label class="text-label-md font-label-md text-on-surface flex items-center justify-between" for="login-phone">
+<span>Cep Telefonu Numarası</span>
+<span class="text-on-surface-variant text-[11px] font-normal">Doğrulama kodu SMS ile iletilir</span>
+</label>
+<div class="relative flex items-center">
+<div class="absolute left-3.5 top-1/2 -translate-y-1/2 flex items-center gap-1 text-on-surface font-semibold text-body-md font-body-md pointer-events-none">
+<span>🇹🇷</span>
+<span>+90</span>
+</div>
+<input class="w-full bg-surface-subtle focus:bg-white text-body-md font-body-md text-on-surface rounded-xl pl-20 pr-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-all placeholder:text-on-surface-variant/50" id="login-phone" name="phone" placeholder="5XX XXX XX XX" type="tel">
+</div>
+</div>
+<!-- PASSWORD FIELD BLOCK (Only relevant for Email Tab) -->
+<div class="flex flex-col gap-1.5" id="password-field-block">
+<div class="flex items-center justify-between">
+<label class="text-label-md font-label-md text-on-surface" for="login-password">
+                Şifre
+              </label>
+<a class="text-primary hover:text-primary-container text-body-sm font-body-sm hover:underline" href="#">
+                Şifremi Unuttum?
+              </a>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px] pointer-events-none">
+                lock
+              </span>
+<input class="w-full bg-surface-subtle focus:bg-white text-body-md font-body-md text-on-surface rounded-xl pl-11 pr-11 py-3 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-all placeholder:text-on-surface-variant/50" id="login-password" name="password" placeholder="••••••••" type="password">
+<button class="absolute right-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-on-surface p-1 focus:outline-none" onclick="togglePasswordVisibility()" title="Şifreyi Göster / Gizle" type="button">
+<span class="material-symbols-outlined text-[20px]" id="password-toggle-icon">
+                  visibility
+                </span>
+</button>
+</div>
+</div>
+<!-- Remember Me Checkbox -->
+<div class="flex items-center justify-between pt-1">
+<label class="flex items-center gap-2.5 cursor-pointer select-none">
+<input checked="" class="w-4 h-4 rounded text-primary focus:ring-primary text-primary" type="checkbox">
+<span class="text-body-sm font-body-sm text-on-surface-variant">Beni bu cihazda hatırla</span>
+</label>
+</div>
+<!-- PRIMARY SUBMIT BUTTON -->
+<button class="w-full mt-2 bg-primary hover:bg-primary-container active:scale-[0.99] text-on-primary py-3.5 px-6 rounded-full text-label-lg font-label-lg shadow-md transition-all flex items-center justify-center gap-2 group" id="login-submit-btn" type="submit">
+<span>Güvenli Giriş Yap</span>
+<span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">login</span>
+</button>
+</form>
+<!-- Divider with Text -->
+<div class="relative my-6 flex items-center justify-center">
+<div class="w-full h-px bg-surface-container-high"></div>
+<span class="absolute bg-surface-container-lowest px-4 text-label-sm font-label-sm uppercase tracking-wider text-on-surface-variant">
+            veya sosyal hesap ile bağlan
+          </span>
+</div>
+<!-- Social Media Fast Access Row -->
+<div class="grid grid-cols-2 gap-3 mb-6">
+<!-- Google Button -->
+<button class="w-full flex items-center justify-center gap-2.5 py-2.5 px-4 rounded-xl bg-surface-subtle hover:bg-surface-container text-on-surface text-label-md font-label-md transition-all active:scale-[0.98] shadow-sm" onclick="alert('Google ile giriş entegrasyonu tetiklendi.');" type="button">
+<svg class="w-4 h-4" viewBox="0 0 24 24">
+<path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+<path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+<path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" fill="#FBBC05"></path>
+<path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" fill="#EA4335"></path>
+</svg>
+<span>Google</span>
+</button>
+<!-- Apple Button -->
+<button class="w-full flex items-center justify-center gap-2.5 py-2.5 px-4 rounded-xl bg-inverse-surface hover:bg-black text-on-primary text-label-md font-label-md transition-all active:scale-[0.98] shadow-sm" onclick="alert('Apple ID ile giriş entegrasyonu tetiklendi.');" type="button">
+<svg class="w-4 h-4 fill-current" viewBox="0 0 170 170">
+<path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.7-3.04-7.66-7.79-11.9-14.25-6.74-10.43-12.02-21.61-15.84-33.56-3.82-11.95-5.74-23.36-5.74-34.23 0-16.1 4.1-29.47 12.3-40.11 8.2-10.64 18.5-16.14 30.9-16.51 5.34 0 11.19 1.48 17.55 4.43 6.36 2.96 10.22 4.48 11.59 4.56 1.13 0 5.25-1.63 12.35-4.89 7.1-3.26 13.06-4.66 17.88-4.21 16.92 1.39 29.89 7.91 38.9 19.57-14.78 8.91-21.94 21.05-21.49 36.42.43 12.08 5.17 22.09 14.22 30.04 4.12 3.69 8.64 6.44 13.56 8.25-2.83 8.35-6.39 16.89-10.68 25.62zM119.22 33.74c0-7.7 2.76-14.99 8.29-21.87 5.53-6.88 12.44-11.17 20.73-12.87.5 1.5.75 3.13.75 4.9 0 7.61-2.91 15.02-8.73 22.23-5.82 7.21-12.87 11.53-21.14 12.96-.34-1.74-.51-3.52-.51-5.35z"></path>
+</svg>
+<span>Apple</span>
+</button>
+</div>
+<!-- NEW CUSTOMER SIGNUP CALLOUT BANNER -->
+<div class="rounded-xl p-4 flex items-center justify-between gap-3 bg-[#FAF5EE] border border-border-warm">
+<div class="flex items-center gap-3">
+<span class="text-2xl">🎁</span>
+<div>
+<p class="text-label-md font-label-md text-on-surface">
+                Henüz hesabınız yok mu?
+              </p>
+<p class="text-body-sm font-body-sm text-primary font-semibold">
+                Hemen Üye Olun (+50 TL Puan Kazanın)
+              </p>
+</div>
+</div>
+<a class="px-3.5 py-1.5 rounded-full bg-white hover:bg-surface-subtle text-primary font-label-sm text-label-sm shadow-sm transition-all whitespace-nowrap" href="#">
+            Kayıt Ol
+          </a>
+</div>
+</div>
+<!-- FOOTER REASSURANCE STRIP -->
+<div class="mt-8 pt-6 border-t-0 flex flex-wrap items-center justify-between gap-4 text-body-sm font-body-sm text-on-surface-variant max-w-md mx-auto w-full">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-secondary">headset_mic</span>
+<span>Sorularınız için: <strong class="text-on-surface">0850 300 00 00</strong></span>
+</div>
+<a class="hover:text-primary transition-colors flex items-center gap-1 text-[12px]" href="#">
+<span class="material-symbols-outlined text-[15px]">help</span>
+<span>Giriş Yapamıyorum</span>
+</a>
+</div>
+</div>
+</div>
+<!-- VALUE PROPOSITION BAR UNDER LOGIN -->
+<div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="bg-surface-container-lowest rounded-xl p-4 flex items-center gap-3 shadow-sm">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]">local_shipping</span>
+</div>
+<div>
+<span class="block text-label-md font-label-md text-on-surface">Hızlı ve Güvenli Teslimat</span>
+<span class="block text-body-sm font-body-sm text-on-surface-variant">500 TL üzeri kargo tamamen bedava.</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-4 flex items-center gap-3 shadow-sm">
+<div class="w-10 h-10 rounded-full bg-free-shipping-bg flex items-center justify-center text-free-shipping-text shrink-0">
+<span class="material-symbols-outlined text-[20px]">lock_clock</span>
+</div>
+<div>
+<span class="block text-label-md font-label-md text-on-surface">Gizlilik Önceliğimiz</span>
+<span class="block text-body-sm font-body-sm text-on-surface-variant">Fotoğraflarınız baskı sonrası güvenle silinir.</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-4 flex items-center gap-3 shadow-sm">
+<div class="w-10 h-10 rounded-full bg-orange-50 flex items-center justify-center text-discount-tag shrink-0">
+<span class="material-symbols-outlined text-[20px]">workspace_premium</span>
+</div>
+<div>
+<span class="block text-label-md font-label-md text-on-surface">FujiFilm Fotoğraf Kağıdı</span>
+<span class="block text-body-sm font-body-sm text-on-surface-variant">Solmaya karşı 100 yıl garantili baskı kalitesi.</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Vanilla JS for Micro-Interactions -->
+<script>
+  function switchAuthTab(type) {
+    const emailBlock = document.getElementById('email-field-block');
+    const phoneBlock = document.getElementById('phone-field-block');
+    const passwordBlock = document.getElementById('password-field-block');
+    const tabEmailBtn = document.getElementById('tab-email-btn');
+    const tabPhoneBtn = document.getElementById('tab-phone-btn');
+    const submitBtn = document.getElementById('login-submit-btn');
+
+    if (type === 'email') {
+      emailBlock.classList.remove('hidden');
+      phoneBlock.classList.add('hidden');
+      passwordBlock.classList.remove('hidden');
+
+      tabEmailBtn.className = 'flex-1 py-2.5 px-3 rounded-lg text-label-md font-label-md transition-all flex items-center justify-center gap-2 bg-white text-on-surface shadow-sm';
+      tabPhoneBtn.className = 'flex-1 py-2.5 px-3 rounded-lg text-label-md font-label-md transition-all flex items-center justify-center gap-2 text-on-surface-variant hover:text-on-surface';
+
+      submitBtn.innerHTML = '<span>Güvenli Giriş Yap</span><span class="material-symbols-outlined text-[18px]">login</span>';
+    } else {
+      emailBlock.classList.add('hidden');
+      phoneBlock.classList.remove('hidden');
+      passwordBlock.classList.add('hidden');
+
+      tabPhoneBtn.className = 'flex-1 py-2.5 px-3 rounded-lg text-label-md font-label-md transition-all flex items-center justify-center gap-2 bg-white text-on-surface shadow-sm';
+      tabEmailBtn.className = 'flex-1 py-2.5 px-3 rounded-lg text-label-md font-label-md transition-all flex items-center justify-center gap-2 text-on-surface-variant hover:text-on-surface';
+
+      submitBtn.innerHTML = '<span>SMS Onay Kodu Gönder</span><span class="material-symbols-outlined text-[18px]">send_to_mobile</span>';
+    }
+  }
+
+  function togglePasswordVisibility() {
+    const passInput = document.getElementById('login-password');
+    const icon = document.getElementById('password-toggle-icon');
+
+    if (passInput.type === 'password') {
+      passInput.type = 'text';
+      icon.innerText = 'visibility_off';
+    } else {
+      passInput.type = 'password';
+      icon.innerText = 'visibility';
+    }
+  }
+</script></main>
+<!-- FULL FUNCTIONAL E-COMMERCE FOOTER (Sosyopix Best Practice) -->
+<footer class="bg-surface-container-low pt-12 pb-8 border-t border-border-warm text-on-surface">
+<div class="max-w-7xl mx-auto px-4 sm:px-6">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-12">
+<!-- Col 1: Brand & Social -->
+<div class="lg:col-span-2">
+<div class="flex items-center gap-2.5 mb-4">
+<div class="w-8 h-8 rounded-lg bg-primary text-white flex items-center justify-center font-bold">
+<span class="material-symbols-outlined text-[20px]">menu_book</span>
+</div>
+<span class="text-lg font-black tracking-tight">Anı Defterim</span>
+</div>
+<p class="text-xs text-on-surface-variant max-w-sm mb-5 leading-relaxed">
+            Kişiselleştirilmiş anı defterleri, matbaa kalitesinde fotoğraf baskıları ve mühürlü mektup setleriyle en güzel hikâyelerinizi ölümsüzleştiriyoruz.
+          </p>
+<div class="flex items-center gap-2 mb-4">
+<a class="w-8 h-8 rounded-full bg-white border border-border-warm flex items-center justify-center text-on-surface hover:text-primary transition-colors text-xs font-bold" href="#" title="Instagram">
+              📸
+            </a>
+<a class="w-8 h-8 rounded-full bg-white border border-border-warm flex items-center justify-center text-on-surface hover:text-primary transition-colors text-xs font-bold" href="#" title="Pinterest">
+              📌
+            </a>
+<a class="w-8 h-8 rounded-full bg-white border border-border-warm flex items-center justify-center text-on-surface hover:text-primary transition-colors text-xs font-bold" href="#" title="WhatsApp">
+              💬
+            </a>
+<a class="w-8 h-8 rounded-full bg-white border border-border-warm flex items-center justify-center text-on-surface hover:text-primary transition-colors text-xs font-bold" href="#" title="E-Posta">
+              ✉️
+            </a>
+</div>
+<p class="text-[11px] text-on-surface-variant">Destek Hattı: <strong>0850 300 00 00</strong> (Pzt-Cum 09:00 - 18:00)</p>
+</div>
+<!-- Col 2: Kategoriler -->
+<div>
+<h4 class="text-xs font-extrabold uppercase tracking-wider text-on-surface mb-3.5">Kategoriler</h4>
+<ul class="space-y-2 text-xs text-on-surface-variant">
+<li><a class="hover:text-primary transition-colors" href="#">Klasik Anı Defterleri</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Retro Polaroid Baskı</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Mühürlü Mektup Setleri</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Bebek &amp; Çocuk Albümleri</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Scrapbook &amp; Aksesuar</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Ahşap Fotoğraf Standı</a></li>
+</ul>
+</div>
+<!-- Col 3: Müşteri Hizmetleri -->
+<div>
+<h4 class="text-xs font-extrabold uppercase tracking-wider text-on-surface mb-3.5">Müşteri Hizmetleri</h4>
+<ul class="space-y-2 text-xs text-on-surface-variant">
+<li><a class="hover:text-primary transition-colors" href="#">Sipariş Takibi</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Kargo ve Teslimat Süreçleri</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">İade &amp; Değişim Koşulları</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Sıkça Sorulan Sorular (SSS)</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Fotoğraf Kalitesi Rehberi</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Bize Ulaşın</a></li>
+</ul>
+</div>
+<!-- Col 4: Kurumsal & Güvenli Alışveriş -->
+<div>
+<h4 class="text-xs font-extrabold uppercase tracking-wider text-on-surface mb-3.5">Kurumsal &amp; Güvenlik</h4>
+<ul class="space-y-2 text-xs text-on-surface-variant">
+<li><a class="hover:text-primary transition-colors" href="#">Hakkımızda &amp; Hikâyemiz</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Kurumsal Hediye &amp; Çözümler</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">KVKK Aydınlatma Metni</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Gizlilik ve Güvenlik Politikası</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Mesafeli Satış Sözleşmesi</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Çerez Tercihleri</a></li>
+</ul>
+</div>
+</div>
+<!-- Payment Gateways & SSL Security Strip -->
+<div class="pt-6 border-t border-border-warm flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-on-surface-variant">
+<div>
+<p>© 2024 Anı Defterim Teknoloji ve Tasarım A.Ş. Tüm hakları saklıdır.</p>
+</div>
+<!-- Payment icons badge row -->
+<div class="flex items-center flex-wrap gap-2">
+<span class="px-2.5 py-1 bg-white border border-border-warm rounded text-[10px] font-bold text-stone-700 shadow-sm">TROY</span>
+<span class="px-2.5 py-1 bg-white border border-border-warm rounded text-[10px] font-bold text-stone-700 shadow-sm">VISA</span>
+<span class="px-2.5 py-1 bg-white border border-border-warm rounded text-[10px] font-bold text-stone-700 shadow-sm">Mastercard</span>
+<span class="px-2.5 py-1 bg-white border border-border-warm rounded text-[10px] font-bold text-stone-700 shadow-sm">BKM Express</span>
+<span class="px-2.5 py-1 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded text-[10px] font-bold flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[13px]">lock</span> 256-Bit SSL Güvenli Ödeme
+          </span>
+</div>
+</div>
+</div>
+</footer>
+
+
+</body></html>

@@ -1,0 +1,14 @@
+{
+  "$schema":"node_modules/wrangler/config-schema.json",
+  "name":"ani-defterim-yedek",
+  "main":"src/backup-worker.mjs",
+  "compatibility_date":"2026-11-28",
+  "account_id":"1b0eb3ffe0ea98854d846da71e25a797",
+  "d1_databases":[{"binding":"DB","database_name":"ani-defterim","database_id":"1c26fbd0-1aeb-4903-b490-a6288747f2e0","remote":true}],
+  "r2_buckets":[{"binding":"SOURCE","bucket_name":"ani-defterim-private-photos","remote":true},{"binding":"BACKUPS","bucket_name":"ani-defterim-private-backups","remote":true}],
+  "vars":{"DATABASE_NAME":"ani-defterim"},
+  "triggers":{"crons":["0 */6 * * *"]},
+  "workers_dev":false,
+  "preview_urls":false,
+  "observability":{"enabled":true}
+}

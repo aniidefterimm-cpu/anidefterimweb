@@ -1,0 +1,3 @@
+const enc=new TextEncoder();
+export async function encryptSecret(value,master){const iv=crypto.getRandomValues(new Uint8Array(12));const key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(master),c=>c.charCodeAt(0)),{name:'AES-GCM'},false,['encrypt']);const bytes=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(value));return btoa(String.fromCharCode(...iv,...new Uint8Array(bytes)));}
+export async function decryptSecret(value,master){const bytes=Uint8Array.from(atob(value),c=>c.charCodeAt(0));const key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(master),c=>c.charCodeAt(0)),{name:'AES-GCM'},false,['decrypt']);return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,bytes.slice(12)));}

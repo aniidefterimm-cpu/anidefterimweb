@@ -1,0 +1,16 @@
+export const checkoutPolicy={paymentTimeoutSeconds:1800,closedRetentionSeconds:86400};
+export async function orderLifecycleMaintenance(env,time=Math.floor(Date.now()/1000)){
+ // These state changes retain the original order, consent, payment and photo records.
+ const legacy=(await env.DB.prepare("UPDATE orders SET status='expired',payment_state='expired',expires_at=MIN(expires_at,created_at+?) WHERE id IN (SELECT o.id FROM orders o WHERE o.status='pending' AND o.payment_state='legacy' AND o.provider_order_id IS NULL AND (o.expires_at<=? OR o.created_at+?<=?) AND NOT EXISTS(SELECT 1 FROM shopier_payments p WHERE p.order_id=o.id) LIMIT 100) RETURNING id,expires_at").bind(checkoutPolicy.paymentTimeoutSeconds,time,checkoutPolicy.paymentTimeoutSeconds,time).all()).results;
+ // Old uncompleted checkouts had already passed their deadline before this scheduler existed.
+ for(const row of legacy)await env.DB.prepare('UPDATE orders SET closed_at=? WHERE id=? AND status=\'expired\' AND payment_state=\'expired\'').bind(row.expires_at,row.id).run();
+ await env.DB.batch([
+  env.DB.prepare("UPDATE orders SET status='expired',payment_state='expired',expires_at=MIN(expires_at,created_at+?) WHERE status='pending' AND payment_state='pending_payment' AND (expires_at<=? OR created_at+?<=?) AND EXISTS(SELECT 1 FROM shopier_payments p WHERE p.order_id=orders.id AND p.state IN ('new','creating','creation_unknown','pending_payment') AND p.provider_order_id IS NULL AND p.settled_at IS NULL)").bind(checkoutPolicy.paymentTimeoutSeconds,time,checkoutPolicy.paymentTimeoutSeconds,time),
+  env.DB.prepare("UPDATE shopier_payments SET state='expired',expires_at=MIN(expires_at,created_at+?),next_check_at=0 WHERE state IN ('new','creating','creation_unknown','pending_payment') AND provider_order_id IS NULL AND settled_at IS NULL AND EXISTS(SELECT 1 FROM orders o WHERE o.id=shopier_payments.order_id AND o.status='expired' AND o.payment_state='expired')").bind(checkoutPolicy.paymentTimeoutSeconds)
+ ]);
+ const rows=(await env.DB.prepare("SELECT o.id FROM orders o LEFT JOIN shopier_payments p ON p.order_id=o.id WHERE o.archived_at IS NULL AND o.status IN ('expired','cancelled') AND o.payment_state IN ('expired','cancelled','failed','legacy') AND o.closed_at IS NOT NULL AND o.closed_at<=? AND o.provider_order_id IS NULL AND (p.order_id IS NULL OR (p.provider_order_id IS NULL AND p.settled_at IS NULL AND p.state IN ('expired','cancelled','failed'))) AND NOT EXISTS(SELECT 1 FROM payment_events e WHERE e.order_id=o.id AND e.state NOT IN ('done','ignored')) AND NOT EXISTS(SELECT 1 FROM payment_refunds r WHERE r.order_id=o.id) LIMIT 100").bind(time-checkoutPolicy.closedRetentionSeconds).all()).results;
+ let archived=0;
+ for(const {id} of rows){const result=await env.DB.prepare("UPDATE orders SET archived_at=? WHERE id=? AND archived_at IS NULL AND status IN ('expired','cancelled') AND payment_state IN ('expired','cancelled','failed','legacy') AND provider_order_id IS NULL").bind(time,id).run();archived+=result.meta.changes;}
+ if(archived)await env.DB.prepare('INSERT INTO audit_log VALUES(?,?,?,?,?)').bind(crypto.randomUUID(),'system:lifecycle','orders.archive',JSON.stringify({count:archived,orders:rows.map(r=>r.id)}),time).run();
+ return {archived};
+}

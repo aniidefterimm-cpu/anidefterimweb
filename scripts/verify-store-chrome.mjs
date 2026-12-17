@@ -1,0 +1,10 @@
+import fs from 'node:fs/promises';
+import assert from 'node:assert/strict';
+import {load} from 'cheerio';
+import {infoRoutes} from '../src/info-routes.mjs';
+const paths={'/':'home','/urunler':'products','/urun':'product','/fotograf-baski':'photos','/mektup-atolyesi':'letter','/giris':'login','/kayit':'register','/sepet':'cart','/hesabim':'account',...infoRoutes};
+const home=load(await fs.readFile('dist/pages/home.html','utf8'));let header=home('body > header').toString(),footer=home('body > footer').toString();
+function verify(html,label){const $=load(html);assert.equal($('body > header').length,1,label+' header count');assert.equal($('body > footer').length,1,label+' footer count');assert.equal($('body > header').toString(),header,label+' header');assert.equal($('body > footer').toString(),footer,label+' footer');for(const selector of ['[data-toggle-search]','[data-cart-count]','[data-cart-total]','[data-account-name]','header form[data-search]','link[href="/assets/store-chrome.css"]'])assert.equal($(selector).length,1,label+' '+selector);assert.doesNotMatch($('body > header').text(),/539,90|Mobil Uygulamayı İndir/);}
+for(const file of await fs.readdir('dist/pages'))verify(await fs.readFile('dist/pages/'+file,'utf8'),file);
+console.log('PASS all '+(await fs.readdir('dist/pages')).length+' customer builds share the exact homepage header and footer.');
+if(process.argv.includes('--live')){const baseline=await fetch('https://aniidefterim.com/');assert.equal(baseline.status,200);const liveHome=load(await baseline.text());header=liveHome('body > header').toString();footer=liveHome('body > footer').toString();const entries=Object.entries(paths);for(let index=0;index<entries.length;index+=4)await Promise.all(entries.slice(index,index+4).map(async([path])=>{const r=await fetch('https://aniidefterim.com'+path,{redirect:'manual'});assert.equal(r.status,200,path);verify(await r.text(),path);}));console.log('PASS all '+entries.length+' live customer routes share the same header and footer.');}

@@ -1,0 +1,785 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><title>Tüm Ürünler - Anı Defterim</title><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "on-primary-container": "#fffbff",
+          "surface-dim": "#e5d7d2",
+          "on-primary": "#ffffff",
+          "on-tertiary-container": "#fefcff",
+          "surface-tint": "#a53c00",
+          "on-error-container": "#93000a",
+          "inverse-on-surface": "#fceee9",
+          "outline": "#8d7166",
+          "canvas-cream": "#FDFBF7",
+          "secondary-fixed": "#acf2c9",
+          "error-container": "#ffdad6",
+          "surface-container-low": "#fff1ec",
+          "secondary-container": "#acf2c9",
+          "tertiary-fixed-dim": "#b4c5ff",
+          "free-shipping-text": "#2A5B43",
+          "surface-subtle": "#F7F3ED",
+          "on-tertiary": "#ffffff",
+          "tertiary-container": "#5971bc",
+          "border-warm": "#E8E1D7",
+          "surface-container-highest": "#ede0db",
+          "on-background": "#211a17",
+          "outline-variant": "#e1bfb3",
+          "primary": "#a13a00",
+          "on-tertiary-fixed": "#00174c",
+          "free-shipping-bg": "#EBF4EF",
+          "tertiary": "#3f58a1",
+          "surface-bright": "#fff8f6",
+          "surface-container-high": "#f3e5e0",
+          "on-secondary-fixed": "#002112",
+          "on-secondary-container": "#2d7050",
+          "on-tertiary-fixed-variant": "#28428a",
+          "primary-container": "#ca4b00",
+          "inverse-surface": "#362f2c",
+          "surface": "#fff8f6",
+          "secondary": "#266a4b",
+          "on-primary-fixed-variant": "#7e2c00",
+          "surface-container": "#f9ebe6",
+          "background": "#fff8f6",
+          "on-secondary": "#ffffff",
+          "secondary-fixed-dim": "#90d5ae",
+          "on-secondary-fixed-variant": "#015234",
+          "error": "#ba1a1a",
+          "discount-tag": "#C84319",
+          "inverse-primary": "#ffb598",
+          "surface-variant": "#ede0db",
+          "on-error": "#ffffff",
+          "on-primary-fixed": "#370e00",
+          "on-surface": "#211a17",
+          "on-surface-variant": "#594138",
+          "primary-fixed": "#ffdbce",
+          "surface-container-lowest": "#ffffff",
+          "tertiary-fixed": "#dbe1ff",
+          "primary-fixed-dim": "#ffb598"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.5rem",
+          "lg": "0.75rem",
+          "xl": "1rem",
+          "2xl": "1.25rem",
+          "full": "9999px"
+        },
+        "fontFamily": {
+          "sans": ["Plus Jakarta Sans", "sans-serif"]
+        }
+      }
+    }
+  }
+</script><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><meta content="web_dashboard" name="shell-type"></head><body class="bg-[#FAF7F2] font-sans text-on-surface antialiased"><!-- Top Announcement Bar --><div class="w-full bg-[#1F4E3D] text-white py-2 px-4 text-center text-xs md:text-sm font-medium tracking-wide flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-secondary-fixed">local_shipping</span>
+<span>500 TL ve Üzeri Kargo Bedava!</span>
+<span class="opacity-60 hidden sm:inline">|</span>
+<span class="hidden sm:inline">İlk siparişte geçerli <strong>%15 indirim</strong> kodu:</span>
+<span class="bg-white/20 px-2 py-0.5 rounded text-[11px] font-bold tracking-wider text-secondary-fixed">ANILAR15</span>
+</div><!-- Header --><header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-[#EAE3D9] shadow-sm">
+<div class="max-w-7xl mx-auto px-4 lg:px-6">
+<!-- Main Header Row -->
+<div class="h-20 flex items-center justify-between gap-4 lg:gap-8">
+<!-- Logo -->
+<a class="flex items-center gap-3 shrink-0" href="#">
+<div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-2xl">book_4</span>
+</div>
+<div>
+<span class="font-extrabold text-xl lg:text-2xl tracking-tight text-on-surface">Anı Defterim</span>
+<span class="block text-[10px] uppercase font-bold tracking-widest text-primary -mt-1">Memory Studio</span>
+</div>
+</a>
+<!-- Large Sosyopix Search Bar -->
+<div class="flex-1 max-w-2xl hidden md:block">
+<form class="relative flex items-center" onsubmit="event.preventDefault()">
+<span class="material-symbols-outlined absolute left-4 text-outline text-[20px]">search</span>
+<input class="w-full bg-[#F5EFE6]/60 border border-[#E3DACB] hover:border-primary/50 focus:border-primary focus:bg-white text-sm rounded-full pl-11 pr-24 py-2.5 outline-none transition-all placeholder:text-outline text-on-surface" placeholder="Kişiye özel anı defteri, retro fotoğraf, sticker ara..." type="text">
+<button class="absolute right-1.5 bg-primary hover:bg-primary-container text-white px-5 py-1.5 rounded-full text-xs font-bold transition-all shadow-sm flex items-center gap-1" type="submit">
+<span>Bul</span>
+</button>
+</form>
+</div>
+<!-- User Nav Actions -->
+<div class="flex items-center gap-2 sm:gap-4 shrink-0">
+<!-- Sipariş Takibi -->
+<a class="hidden xl:flex items-center gap-1.5 text-xs font-medium text-on-surface-variant hover:text-primary transition-colors px-2 py-1.5" href="#">
+<span class="material-symbols-outlined text-[19px]">local_shipping</span>
+<span>Sipariş Takibi</span>
+</a>
+<!-- Favorilerim -->
+<a class="relative flex items-center gap-1.5 text-xs font-medium text-on-surface-variant hover:text-primary transition-colors px-2 py-1.5" href="#">
+<div class="relative">
+<span class="material-symbols-outlined text-[22px]">favorite</span>
+<span class="absolute -top-1.5 -right-2 bg-primary text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">2</span>
+</div>
+<span class="hidden lg:inline">Favorilerim</span>
+</a>
+<!-- Hesabım -->
+<a class="flex items-center gap-2 text-xs font-medium text-on-surface-variant hover:text-primary transition-colors px-2.5 py-1.5 rounded-lg border border-transparent hover:border-[#E8E1D7]" href="#">
+<span class="material-symbols-outlined text-[22px]">account_circle</span>
+<div class="text-left hidden lg:block leading-tight">
+<span class="block text-[10px] text-outline font-semibold">Giriş Yap</span>
+<span class="font-bold text-on-surface">veya Üye Ol</span>
+</div>
+</a>
+<!-- Sepetim -->
+<a class="flex items-center gap-2.5 bg-primary/10 hover:bg-primary hover:text-white text-primary transition-all px-3.5 py-2 rounded-full font-bold text-xs group" href="#">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+<span class="absolute -top-2 -right-2 bg-primary group-hover:bg-white group-hover:text-primary text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">3</span>
+</div>
+<div class="flex flex-col text-left leading-none">
+<span class="text-[9px] uppercase tracking-wider opacity-75 font-semibold">Sepetim</span>
+<span class="text-xs font-extrabold">670,00 ₺</span>
+</div>
+</a>
+</div>
+</div>
+<!-- Category Nav Bar -->
+<nav class="border-t border-[#F0E9DF] py-2.5 flex items-center gap-1 overflow-x-auto no-scrollbar text-xs font-semibold whitespace-nowrap">
+<a class="px-3 py-1.5 rounded-lg bg-primary text-white flex items-center gap-1.5 shadow-sm" href="#">
+<span class="material-symbols-outlined text-[16px]">grid_view</span>
+<span>Tüm Ürünler</span>
+</a>
+<a class="px-3 py-1.5 rounded-lg text-on-surface hover:text-primary hover:bg-surface-container transition-colors flex items-center gap-1 text-primary font-bold" href="#">
+<span class="material-symbols-outlined text-[16px] text-primary">redeem</span>
+<span>Hediye Rehberi</span>
+</a>
+<a class="px-3 py-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors" href="#">Anı Defterleri</a>
+<a class="px-3 py-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors" href="#">Fotoğraf Baskıları</a>
+<a class="px-3 py-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors" href="#">Mektup Atölyesi</a>
+<a class="px-3 py-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors" href="#">Sticker &amp; Aksesuar</a>
+<a class="px-3 py-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors" href="#">Çerçeve &amp; Poster</a>
+<a class="px-3 py-1.5 rounded-lg text-amber-700 hover:bg-amber-50 transition-colors flex items-center gap-1 font-bold" href="#">
+<span class="material-symbols-outlined text-[15px]">local_fire_department</span>
+<span>Çok Satanlar</span>
+</a>
+<a class="px-3 py-1.5 rounded-lg text-secondary hover:bg-secondary-fixed/30 transition-colors flex items-center gap-1 font-bold" href="#">
+<span class="material-symbols-outlined text-[15px]">edit_note</span>
+<span>Kişiselleştirilebilir</span>
+</a>
+</nav>
+</div>
+</header><main class="w-full pb-20"><div class="flex flex-col w-full">
+<div class="w-full max-w-[1520px] mx-auto px-3 sm:px-6 lg:px-8 py-6">
+<div class="flex flex-col lg:flex-row gap-6 items-start">
+<!-- Sol Kalıcı Sidebar Menü -->
+<aside class="w-full lg:w-72 shrink-0 bg-surface-container-lowest rounded-2xl shadow-sm p-4 flex flex-col justify-between self-stretch">
+<div class="flex flex-col gap-6">
+<!-- Logo Alanı -->
+<div class="flex items-center gap-3 px-3 py-2 rounded-xl bg-[#FAF7F2]">
+<div class="w-10 h-10 rounded-lg bg-primary text-on-primary flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">auto_stories</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface tracking-tight truncate">Anı Defterim</span>
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-wider">Yönetim &amp; Atölye</span>
+</div>
+</div>
+<!-- Navigasyon Listesi -->
+<nav aria-label="Operasyon Menüsü" class="flex flex-col gap-1.5">
+<a class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-primary text-on-primary shadow-sm font-label-md text-label-md" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span>Genel Bakış</span>
+</div>
+<span class="w-2 h-2 rounded-full bg-surface-container-lowest animate-ping"></span>
+</a>
+<a class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-md text-label-md" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px]">local_shipping</span>
+<span>Siparişler &amp; Kargo</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-bold">48</span>
+</a>
+<a class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-md text-label-md" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px]">print</span>
+<span>Baskı &amp; Üretim Merkezi</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-bold">14</span>
+</a>
+<a class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-md text-label-md" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px]">inventory_2</span>
+<span>Ürünler &amp; Stok</span>
+</div>
+</a>
+<a class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-md text-label-md" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px]">loyalty</span>
+<span>Müşteriler &amp; Sadakat</span>
+</div>
+</a>
+<a class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-md text-label-md" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px]">sell</span>
+<span>Kampanyalar &amp; Kuponlar</span>
+</div>
+<span class="px-2 py-0.5 rounded-md bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm font-bold">%15 Aktif</span>
+</a>
+<a class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-md text-label-md" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px]">query_stats</span>
+<span>Analitik &amp; Raporlar</span>
+</div>
+</a>
+<a class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-md text-label-md" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+<span>Ayarlar</span>
+</div>
+</a>
+</nav>
+</div>
+<!-- Alt Bölüm: Profil & Çıkış -->
+<div class="mt-8 pt-4 flex flex-col gap-3 p-3.5 rounded-xl bg-[#FAF7F2]">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center font-headline-sm text-headline-sm font-bold shadow-inner">
+              AY
+            </div>
+<div class="flex flex-col min-w-0 flex-1">
+<span class="font-label-md text-label-md text-on-surface font-bold truncate">Aslı Yılmaz</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Atölye Yöneticisi</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2">
+<span class="flex items-center gap-1.5 font-label-sm text-label-sm text-secondary font-bold">
+<span class="w-2 h-2 rounded-full bg-secondary"></span> Çevrimiçi
+            </span>
+<button class="flex items-center gap-1 text-on-surface-variant hover:text-error transition-colors font-label-sm text-label-sm" title="Oturumu Kapat">
+<span class="material-symbols-outlined text-[16px]">logout</span>
+<span>Çıkış Yap</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- Ana Gövde Alanı -->
+<div class="flex-1 min-w-0 flex flex-col gap-6 w-full">
+<!-- Üst Çubuk (Top Bar) -->
+<header class="bg-surface-container-lowest rounded-2xl shadow-sm p-3.5 lg:p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+<!-- Arama Alanı -->
+<div class="w-full sm:w-80 md:w-96 relative">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span>
+<input class="w-full text-on-surface font-body-md text-body-md rounded-xl pl-10 pr-4 py-2.5 outline-none focus:bg-surface focus:shadow-sm transition-all placeholder:text-outline bg-[#FAF7F2]" placeholder="Sipariş No, Müşteri Adı, Barkod ara..." type="text">
+<kbd class="hidden md:inline-block absolute right-3 top-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded bg-surface-container-high text-outline text-[10px] font-bold">⌘K</kbd>
+</div>
+<!-- Canlı Durum ve Aksiyonlar -->
+<div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+<!-- Atölye Durumu -->
+<div class="hidden xl:flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-free-shipping-bg text-free-shipping-text shadow-sm">
+<span class="relative flex h-2.5 w-2.5">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-secondary"></span>
+</span>
+<span class="font-label-md text-label-md font-bold">Atölye Baskı Hattı: Aktif (Kapasite %84)</span>
+</div>
+<!-- Bildirim Butonu -->
+<button class="relative w-10 h-10 rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface-variant flex items-center justify-center transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute -top-1 -right-1 bg-discount-tag text-on-primary font-label-sm text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">3</span>
+</button>
+<!-- Canlı Mağaza Önizlemesi -->
+<a class="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md font-bold shadow-sm transition-transform active:scale-95 shrink-0" href="#">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+<span>Canlı Mağaza</span>
+</a>
+</div>
+</header>
+<!-- KPI Kartları (4 Adet) -->
+<section aria-label="Operasyonel Metrikler" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+<!-- Bugünkü Ciro -->
+<div class="bg-surface-container-lowest p-5 rounded-2xl shadow-sm flex flex-col justify-between gap-3 relative overflow-hidden">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant font-medium">Bugünkü Ciro</span>
+<div class="w-9 h-9 rounded-xl bg-primary-fixed text-on-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+</div>
+</div>
+<div>
+<div class="font-price-hero text-price-hero text-on-surface font-extrabold tracking-tight">42.850 ₺</div>
+<div class="flex items-center gap-1.5 mt-1 font-body-sm text-body-sm text-secondary font-bold">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+<span>%+18.4 düne göre</span>
+</div>
+</div>
+<div class="w-full h-1.5 rounded-full overflow-hidden bg-[#FAF7F2]">
+<div class="bg-primary h-full rounded-full" style="width: 78%;"></div>
+</div>
+</div>
+<!-- Alınan Sipariş -->
+<div class="bg-surface-container-lowest p-5 rounded-2xl shadow-sm flex flex-col justify-between gap-3 relative overflow-hidden">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant font-medium">Alınan Sipariş</span>
+<div class="w-9 h-9 rounded-xl bg-secondary-container text-on-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">shopping_cart</span>
+</div>
+</div>
+<div>
+<div class="font-price-hero text-price-hero text-on-surface font-extrabold tracking-tight">124 Adet</div>
+<div class="flex items-center gap-1.5 mt-1 font-body-sm text-body-sm text-primary font-bold">
+<span class="material-symbols-outlined text-[16px]">hourglass_top</span>
+<span>38 adedi Baskı Bekliyor</span>
+</div>
+</div>
+<div class="w-full h-1.5 rounded-full overflow-hidden bg-[#FAF7F2]">
+<div class="bg-secondary h-full rounded-full" style="width: 65%;"></div>
+</div>
+</div>
+<!-- Ortalama Sepet Tutarı (AOV) -->
+<div class="bg-surface-container-lowest p-5 rounded-2xl shadow-sm flex flex-col justify-between gap-3 relative overflow-hidden">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant font-medium">Ortalama Sepet Tutarı (AOV)</span>
+<div class="w-9 h-9 rounded-xl bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+</div>
+</div>
+<div>
+<div class="font-price-hero text-price-hero text-on-surface font-extrabold tracking-tight">345,50 ₺</div>
+<div class="flex items-center gap-1.5 mt-1 font-body-sm text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-secondary">trending_up</span>
+<span>Hediye paketi ekleme %42</span>
+</div>
+</div>
+<div class="w-full h-1.5 rounded-full overflow-hidden bg-[#FAF7F2]">
+<div class="bg-tertiary h-full rounded-full" style="width: 54%;"></div>
+</div>
+</div>
+<!-- Aktif Ziyaretçi -->
+<div class="bg-surface-container-lowest p-5 rounded-2xl shadow-sm flex flex-col justify-between gap-3 relative overflow-hidden">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant font-medium">Aktif Ziyaretçi</span>
+<div class="w-9 h-9 rounded-xl bg-surface-container-high text-on-surface flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">group</span>
+</div>
+</div>
+<div>
+<div class="font-price-hero text-price-hero text-on-surface font-extrabold tracking-tight flex items-center gap-2">
+<span>418 Kişi</span>
+<span class="w-2.5 h-2.5 rounded-full bg-secondary animate-pulse"></span>
+</div>
+<div class="flex items-center gap-1.5 mt-1 font-body-sm text-body-sm text-secondary font-bold">
+<span class="material-symbols-outlined text-[16px]">bolt</span>
+<span>Canlı Dönüşüm Oranı %3.2</span>
+</div>
+</div>
+<div class="w-full h-1.5 rounded-full overflow-hidden bg-[#FAF7F2]">
+<div class="bg-secondary h-full rounded-full" style="width: 82%;"></div>
+</div>
+</div>
+</section>
+<!-- Orta Bölüm (Grafik & Tablo) + Sağ Bölüm Yan Yana Izgara -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+<!-- Sol & Orta Sütun (8 Kolon): Trend Grafiği + Canlı Sipariş Akışı -->
+<div class="xl:col-span-8 flex flex-col gap-6">
+<!-- Haftalık Satış & Baskı Hacmi Grafiği Kartı -->
+<div class="bg-surface-container-lowest p-5 sm:p-6 rounded-2xl shadow-sm flex flex-col gap-4">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">Haftalık Satış &amp; Baskı Hacmi</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Son 7 günlük ciro artışı ve atölye baskı adet performansı</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-1.5 font-label-sm text-label-sm text-on-surface-variant">
+<span class="w-3 h-3 rounded-full bg-primary"></span>
+<span>Ciro (TL)</span>
+</div>
+<div class="flex items-center gap-1.5 font-label-sm text-label-sm text-on-surface-variant">
+<span class="w-3 h-3 rounded-full bg-secondary"></span>
+<span>Baskı Adedi</span>
+</div>
+</div>
+</div>
+<!-- Inline SVG Grafik (Hafif, <2KB) -->
+<div class="w-full pt-2">
+<svg class="w-full h-44 overflow-visible" preserveAspectRatio="none" viewBox="0 0 700 200">
+<defs>
+<linearGradient id="primaryGrad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#a13a00" stop-opacity="0.25"></stop>
+<stop offset="100%" stop-color="#a13a00" stop-opacity="0.0"></stop>
+</linearGradient>
+</defs>
+<!-- Kılavuz Çizgileri -->
+<line stroke="#f3e5e0" stroke-dasharray="4" stroke-width="1" x1="0" x2="700" y1="40" y2="40"></line>
+<line stroke="#f3e5e0" stroke-dasharray="4" stroke-width="1" x1="0" x2="700" y1="90" y2="90"></line>
+<line stroke="#f3e5e0" stroke-dasharray="4" stroke-width="1" x1="0" x2="700" y1="140" y2="140"></line>
+<!-- Alan Dolgusu -->
+<path d="M 0 170 Q 116 110 233 130 T 466 70 T 700 35 L 700 190 L 0 190 Z" fill="url(#primaryGrad)"></path>
+<!-- Satış Eğrisi (Primary) -->
+<path d="M 0 170 Q 116 110 233 130 T 466 70 T 700 35" fill="none" stroke="#a13a00" stroke-linecap="round" stroke-width="3"></path>
+<!-- Baskı Adedi Çizgisi (Secondary) -->
+<path d="M 0 185 Q 116 145 233 160 T 466 115 T 700 85" fill="none" stroke="#266a4b" stroke-dasharray="6 4" stroke-linecap="round" stroke-width="2.5"></path>
+<!-- Veri Noktaları -->
+<circle cx="233" cy="130" fill="#a13a00" r="4"></circle>
+<circle cx="466" cy="70" fill="#a13a00" r="4"></circle>
+<circle cx="700" cy="35" fill="#ca4b00" r="5" stroke="#ffffff" stroke-width="2"></circle>
+</svg>
+<div class="flex justify-between items-center text-outline font-label-sm text-label-sm pt-2">
+<span>Pazartesi</span>
+<span>Salı</span>
+<span>Çarşamba</span>
+<span>Perşembe</span>
+<span>Cuma</span>
+<span>Cumartesi</span>
+<span class="text-primary font-bold">Bugün (Pazar)</span>
+</div>
+</div>
+</div>
+<!-- Canlı Sipariş Akışı & Baskı Durumu Tablosu -->
+<div class="bg-surface-container-lowest rounded-2xl shadow-sm p-5 sm:p-6 flex flex-col gap-4 overflow-hidden">
+<div class="flex items-center justify-between">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">Canlı Sipariş Akışı &amp; Baskı Durumu</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Atölye iş kuyruğu ve kargo hazırlık aşamasındaki son siparişler</p>
+</div>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container text-on-surface font-label-sm text-label-sm font-bold hover:bg-surface-container-high transition-colors">
+                  Tümünü Gör (124)
+                </button>
+</div>
+<!-- Tablo -->
+<div class="overflow-x-auto -mx-5 sm:mx-0">
+<table class="w-full text-left font-body-sm text-body-sm">
+<thead>
+<tr class="text-on-surface-variant font-label-sm text-label-sm uppercase bg-[#FAF7F2]">
+<th class="py-3 px-4 rounded-l-xl">Sipariş No</th>
+<th class="py-3 px-4">Müşteri</th>
+<th class="py-3 px-4">Seçilen Ürün &amp; Detay</th>
+<th class="py-3 px-4">Tutar</th>
+<th class="py-3 px-4">Durum</th>
+<th class="py-3 px-4 text-right rounded-r-xl">İşlem</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<!-- Satır 1 -->
+<tr class="hover:bg-surface-container/50 transition-colors">
+<td class="py-3.5 px-4 font-label-md text-label-md text-primary font-bold">#AD-8842</td>
+<td class="py-3.5 px-4">
+<div class="font-label-md text-label-md font-bold text-on-surface">Zeynep Kaya</div>
+<span class="text-outline text-xs">Kadıköy, İstanbul</span>
+</td>
+<td class="py-3.5 px-4">
+<div class="font-medium text-on-surface truncate max-w-[200px]">20x20 Keten Hatıra Defteri</div>
+<span class="text-outline text-xs">Keten Bej • 48 Sayfa • Altın Varak</span>
+</td>
+<td class="py-3.5 px-4 font-price-card text-price-card font-extrabold text-on-surface">540,00 ₺</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-bold">
+<span class="material-symbols-outlined text-[13px] animate-spin">sync</span> Atölyede Baskıda
+                        </span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="p-1.5 rounded-lg bg-surface-container text-on-surface hover:bg-primary hover:text-on-primary transition-colors" title="Baskı Önizlemesi">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+</button>
+<button class="p-1.5 rounded-lg bg-surface-container text-on-surface hover:bg-secondary hover:text-on-secondary transition-colors" title="Kargoya Aktar">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Satır 2 -->
+<tr class="hover:bg-surface-container/50 transition-colors">
+<td class="py-3.5 px-4 font-label-md text-label-md text-primary font-bold">#AD-8841</td>
+<td class="py-3.5 px-4">
+<div class="font-label-md text-label-md font-bold text-on-surface">Emre Demir</div>
+<span class="text-outline text-xs">Çankaya, Ankara</span>
+</td>
+<td class="py-3.5 px-4">
+<div class="font-medium text-on-surface truncate max-w-[200px]">35'li Retro Polaroid Baskı</div>
+<span class="text-outline text-xs">Mat Kuşe • Ahşap Mini Mandallar</span>
+</td>
+<td class="py-3.5 px-4 font-price-card text-price-card font-extrabold text-on-surface">285,00 ₺</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-free-shipping-bg text-free-shipping-text font-label-sm text-label-sm font-bold">
+<span class="material-symbols-outlined text-[13px]">inventory</span> Kargo Hazırlanıyor
+                        </span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="p-1.5 rounded-lg bg-surface-container text-on-surface hover:bg-primary hover:text-on-primary transition-colors" title="Baskı Önizlemesi">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+</button>
+<button class="p-1.5 rounded-lg bg-surface-container text-on-surface hover:bg-secondary hover:text-on-secondary transition-colors" title="Barkod Yazdır">
+<span class="material-symbols-outlined text-[16px]">print</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Satır 3 -->
+<tr class="hover:bg-surface-container/50 transition-colors">
+<td class="py-3.5 px-4 font-label-md text-label-md text-primary font-bold">#AD-8840</td>
+<td class="py-3.5 px-4">
+<div class="font-label-md text-label-md font-bold text-on-surface">Selin Aktaş</div>
+<span class="text-outline text-xs">Karşıyaka, İzmir</span>
+</td>
+<td class="py-3.5 px-4">
+<div class="font-medium text-on-surface truncate max-w-[200px]">Mühürlü Sevgili Mektup Kutusu</div>
+<span class="text-outline text-xs">Bordo Balmumu • 12 Özel Zarf</span>
+</td>
+<td class="py-3.5 px-4 font-price-card text-price-card font-extrabold text-on-surface">420,00 ₺</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-bold">
+<span class="material-symbols-outlined text-[13px]">fiber_new</span> Yeni Sipariş
+                        </span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="p-1.5 rounded-lg bg-primary text-on-primary hover:bg-primary-container transition-colors" title="Atölyeye Gönder">
+<span class="material-symbols-outlined text-[16px]">send</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Satır 4 -->
+<tr class="hover:bg-surface-container/50 transition-colors">
+<td class="py-3.5 px-4 font-label-md text-label-md text-primary font-bold">#AD-8839</td>
+<td class="py-3.5 px-4">
+<div class="font-label-md text-label-md font-bold text-on-surface">Murat Baran</div>
+<span class="text-outline text-xs">Nilüfer, Bursa</span>
+</td>
+<td class="py-3.5 px-4">
+<div class="font-medium text-on-surface truncate max-w-[200px]">Akrilik Ayaklı Masa Takvimi 2025</div>
+<span class="text-outline text-xs">12 Ay Fotoğraflı • Pleksi Taban</span>
+</td>
+<td class="py-3.5 px-4 font-price-card text-price-card font-extrabold text-on-surface">360,00 ₺</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-bold">
+<span class="material-symbols-outlined text-[13px] animate-spin">sync</span> Atölyede Baskıda
+                        </span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="p-1.5 rounded-lg bg-surface-container text-on-surface hover:bg-primary hover:text-on-primary transition-colors" title="Baskı Önizlemesi">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+</button>
+<button class="p-1.5 rounded-lg bg-surface-container text-on-surface hover:bg-secondary hover:text-on-secondary transition-colors" title="Kargoya Aktar">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Sağ Yan Sütun (4 Kolon): Stok Uyarıları & En Çok Satanlar -->
+<div class="xl:col-span-4 flex flex-col gap-6">
+<!-- Kritik Stok Uyarıları Kartı -->
+<div class="bg-surface-container-lowest rounded-2xl shadow-sm p-5 sm:p-6 flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-discount-tag text-[22px]">warning</span>
+<h3 class="font-title-md text-title-md text-on-surface font-bold">Kritik Stok Uyarıları</h3>
+</div>
+<span class="px-2 py-0.5 rounded-md bg-error-container text-on-error-container font-label-sm text-label-sm font-bold">2 Acil</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant -mt-2">Baskı hattını durdurmamak için tedarik önerilen sarf malzemeleri</p>
+<div class="flex flex-col gap-3">
+<!-- Stok 1 -->
+<div class="p-3.5 rounded-xl flex flex-col gap-2 bg-[#FAF7F2]">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md font-bold text-on-surface">Kraft Kağıt 280gr (İç Yaprak)</span>
+<span class="font-label-sm text-label-sm text-discount-tag font-extrabold">Son 50 Tabaka</span>
+</div>
+<div class="w-full bg-surface-dim h-2 rounded-full overflow-hidden">
+<div class="bg-discount-tag h-full rounded-full" style="width: 12%;"></div>
+</div>
+<div class="flex items-center justify-between text-outline font-body-sm text-[11px] pt-1">
+<span>Tüketim Hızı: ~120 tabaka/gün</span>
+<button class="text-primary font-bold hover:underline">Sipariş Ver</button>
+</div>
+</div>
+<!-- Stok 2 -->
+<div class="p-3.5 rounded-xl flex flex-col gap-2 bg-[#FAF7F2]">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md font-bold text-on-surface">Bordo Mühür Balmumu Tableti</span>
+<span class="font-label-sm text-label-sm text-discount-tag font-extrabold">Kritik (%18)</span>
+</div>
+<div class="w-full bg-surface-dim h-2 rounded-full overflow-hidden">
+<div class="bg-discount-tag h-full rounded-full" style="width: 18%;"></div>
+</div>
+<div class="flex items-center justify-between text-outline font-body-sm text-[11px] pt-1">
+<span>Kalan: 4 kutu (Kapasite 2 gün)</span>
+<button class="text-primary font-bold hover:underline">Sipariş Ver</button>
+</div>
+</div>
+<!-- Stok 3 (Normal Durum) -->
+<div class="p-3.5 rounded-xl flex flex-col gap-2 bg-[#FAF7F2]">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md font-bold text-on-surface">Vintage Ahşap Mini Mandallar</span>
+<span class="font-label-sm text-label-sm text-secondary font-extrabold">Yeterli (850 Adet)</span>
+</div>
+<div class="w-full bg-surface-dim h-2 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 75%;"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- En Çok Satan Kişiselleştirilmiş Ürünler Kartı -->
+<div class="bg-surface-container-lowest rounded-2xl shadow-sm p-5 sm:p-6 flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div>
+<h3 class="font-title-md text-title-md text-on-surface font-bold">En Çok Satan Ürünler</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Bu haftanın en popüler hatıra tasarımları</p>
+</div>
+<span class="material-symbols-outlined text-primary text-[20px]">military_tech</span>
+</div>
+<div class="flex flex-col gap-3">
+<!-- Ürün 1 -->
+<div class="flex items-center gap-3 p-2.5 rounded-xl hover:bg-surface-container-low transition-colors">
+<div class="w-12 h-12 rounded-lg overflow-hidden shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A warm artisan hardbound linen photo album resting on a rustic oak studio desk, surrounded by dried lavender and brass wax seal stamps with soft morning window lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFuiVoOrQsaDu-ik8gM3lYKUNi2AKDdIygYZJ9ExxThrIBG95atXRIjLIEaMNsLKQb-pnlmfEPaeMuZT4zOl7RkSnyC5Wj52bPa2dyNSnKppw82nQnENaMSagyKf27a_94600qfENASyhqnznqNCyRGBtybV2LDJVia7cGfDoIsBitDnN92ZMHiRq2H7OpIuy_ifaRVJIwef_Y7oAQgqb1xeizPsEp8N3zkruVjcFD">
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="font-label-md text-label-md font-bold text-on-surface truncate">20x20 Keten Anı Defteri</h4>
+<span class="font-body-sm text-body-sm text-on-surface-variant">412 Adet Üretildi</span>
+</div>
+<div class="text-right">
+<div class="font-price-card text-price-card font-extrabold text-on-surface">540 ₺</div>
+<span class="font-label-sm text-label-sm text-secondary font-bold">%+24 artış</span>
+</div>
+</div>
+<!-- Ürün 2 -->
+<div class="flex items-center gap-3 p-2.5 rounded-xl hover:bg-surface-container-low transition-colors">
+<div class="w-12 h-12 rounded-lg overflow-hidden shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A collection of nostalgic retro polaroid printed photos scattered on a textured craft paper backdrop, showing authentic happy family vacation memories in soft warm daylight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuByVM4Rbg4RoFqUx8Nl2SBWPSt2oLEzKwT9Tj9TRmy0wK-_TgNxYeaCZs4mqqb8biQD7wKUW25rSlPs5FHFYuRX7aHxhRLRMhwiusoO0hPwViaYIdtYapljBvmXHHvXeyYvZ2hiYQgSb312uDg3ouIMtZyqYcrrabyAZiictkwjMRf_50AAPZtBncp36aJnxOpaq_8sH0RjDaJ-WHJW6HtlcdZZqVDlPkz1Jcvvmy7X">
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="font-label-md text-label-md font-bold text-on-surface truncate">Retro Fotoğraf Paketi (35'li)</h4>
+<span class="font-body-sm text-body-sm text-on-surface-variant">688 Paket Üretildi</span>
+</div>
+<div class="text-right">
+<div class="font-price-card text-price-card font-extrabold text-on-surface">285 ₺</div>
+<span class="font-label-sm text-label-sm text-secondary font-bold">%+31 artış</span>
+</div>
+</div>
+<!-- Ürün 3 -->
+<div class="flex items-center gap-3 p-2.5 rounded-xl hover:bg-surface-container-low transition-colors">
+<div class="w-12 h-12 rounded-lg overflow-hidden shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="An elegant custom wax-sealed romantic memory letter box open on a clean wooden table with envelopes and golden calligraphy details in ambient warm studio light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRQWHfiCefXjSQWO8CDpgeJgVGqo8_PhR1hYy_Hl7hY4kV55peCheiSY1W0uIhqMucS1J_HqS7TS6WhzNmUqIpIrX9U-T79u4b_X5OpQ2bvfepGdrdLwEF0OVwvD7EetJTYsuUQdM4W8VHhmjyWUKmm4F867YZlLxSLQCkl1xQvVPIXf0euu1egYYl4_968IitSu_xu6DEpZAfxzTbRdw1W9pg-l5KAGUTaD7SJHVD">
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="font-label-md text-label-md font-bold text-on-surface truncate">Kişiye Özel Mühürlü Mektup Kutusu</h4>
+<span class="font-body-sm text-body-sm text-on-surface-variant">256 Kutu Üretildi</span>
+</div>
+<div class="text-right">
+<div class="font-price-card text-price-card font-extrabold text-on-surface">420 ₺</div>
+<span class="font-label-sm text-label-sm text-secondary font-bold">%+12 artış</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div></main><!-- Rich Sosyopix Style Footer --><footer class="bg-[#1F1916] text-[#E8E1D7] pt-14 pb-8 border-t border-[#352B26]">
+<div class="max-w-7xl mx-auto px-4 lg:px-6">
+<!-- Newsletter Subscription Box (50 TL İndirim) -->
+<div class="bg-gradient-to-r from-[#2D231E] via-[#352922] to-[#2D231E] p-6 lg:p-8 rounded-2xl border mb-12 flex flex-col lg:flex-row items-center justify-between gap-6 shadow-xl border-[#52443C]">
+<div class="flex items-center gap-4 text-center lg:text-left">
+<div class="w-12 h-12 rounded-2xl bg-primary/20 text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-2xl">mail</span>
+</div>
+<div>
+<h3 class="text-base lg:text-lg font-bold text-white flex items-center gap-2 justify-center lg:justify-start">
+            Bültenimize Abone Olun, <span class="text-[#FF8D54]">50 TL İndirim</span> Kazanın!
+          </h3>
+<p class="text-xs text-[#CBC1B7] mt-0.5">Yeni çıkan hatıra koleksiyonları, hediye fikirleri ve gizli indirim kodları e-postana gelsin.</p>
+</div>
+</div>
+<form class="flex w-full lg:w-auto items-center gap-2" onsubmit="event.preventDefault()">
+<input class="bg-[#1F1916] border border-[#52443C] text-xs text-white px-4 py-2.5 rounded-xl outline-none focus:border-primary w-full sm:w-72 placeholder:text-[#8D7F77]" placeholder="E-posta adresinizi giriniz..." type="email">
+<button class="bg-primary hover:bg-primary-container text-white px-6 py-2.5 rounded-xl text-xs font-bold shrink-0 transition-colors shadow-sm" type="submit">
+          Kayıt Ol
+        </button>
+</form>
+</div>
+<!-- Footer Links Grid -->
+<div class="grid grid-cols-2 md:grid-cols-5 gap-8 mb-12 text-xs">
+<!-- Brand Col -->
+<div class="col-span-2 md:col-span-1 space-y-3">
+<div class="flex items-center gap-2 text-white font-extrabold text-base">
+<span class="material-symbols-outlined text-primary">book_4</span>
+<span>Anı Defterim</span>
+</div>
+<p class="text-[#A89C92] leading-relaxed text-[11px]">
+          Hayatın en değerli karelerini, mektuplarını ve hatıralarını zamansız zarafetle somutlaştıran atölye.
+        </p>
+<div class="flex items-center gap-2 pt-2 text-[#CBC1B7]">
+<span class="w-8 h-8 rounded-full bg-[#2E241F] flex items-center justify-center hover:text-white cursor-pointer hover:bg-primary transition-colors font-bold">ig</span>
+<span class="w-8 h-8 rounded-full bg-[#2E241F] flex items-center justify-center hover:text-white cursor-pointer hover:bg-primary transition-colors font-bold">pin</span>
+<span class="w-8 h-8 rounded-full bg-[#2E241F] flex items-center justify-center hover:text-white cursor-pointer hover:bg-primary transition-colors font-bold">fb</span>
+</div>
+</div>
+<!-- Categories -->
+<div>
+<h4 class="font-bold text-white uppercase tracking-wider text-[11px] mb-3">Popüler Kategoriler</h4>
+<ul class="space-y-2 text-[#A89C92]">
+<li><a class="hover:text-primary transition-colors" href="#">Keten Anı Defterleri</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Retro Fotoğraf Baskıları</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Özel Damgalı Mektup Seti</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Fotoğraflı Takvimler</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Hediyelik Anı Kutuları</a></li>
+</ul>
+</div>
+<!-- Customer Service -->
+<div>
+<h4 class="font-bold text-white uppercase tracking-wider text-[11px] mb-3">Müşteri Deneyimi</h4>
+<ul class="space-y-2 text-[#A89C92]">
+<li><a class="hover:text-primary transition-colors" href="#">Sipariş &amp; Kargo Takibi</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Kolay İade &amp; Değişim</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Fotoğraf Kalite Kılavuzu</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Sıkça Sorulan Sorular</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Bize Ulaşın (WhatsApp)</a></li>
+</ul>
+</div>
+<!-- Corporate -->
+<div>
+<h4 class="font-bold text-white uppercase tracking-wider text-[11px] mb-3">Kurumsal</h4>
+<ul class="space-y-2 text-[#A89C92]">
+<li><a class="hover:text-primary transition-colors" href="#">Hikayemiz &amp; Atölye</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Kurumsal Toplu Sipariş</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Sürdürülebilir Kağıt İlkesi</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Kariyer Fırsatları</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Basında Biz</a></li>
+</ul>
+</div>
+<!-- Legal & Security -->
+<div>
+<h4 class="font-bold text-white uppercase tracking-wider text-[11px] mb-3">Güvenlik &amp; Koşullar</h4>
+<ul class="space-y-2 text-[#A89C92]">
+<li><a class="hover:text-primary transition-colors" href="#">Mesafeli Satış Sözleşmesi</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">KVKK ve Gizlilik Politikası</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Çerez Politikası</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">256-Bit SSL Sertifikası</a></li>
+</ul>
+</div>
+</div>
+<!-- Payment Badges & Copyright Bar -->
+<div class="pt-8 border-t border-[#352B26] flex flex-col md:flex-row items-center justify-between gap-4 text-[11px] text-[#8D7F77]">
+<div>
+        © 2024 Anı Defterim Tic. Ltd. Şti. Tüm hakları saklıdır.
+      </div>
+<!-- Payment Logos -->
+<div class="flex items-center gap-2">
+<span class="bg-white/10 px-2 py-1 rounded text-[10px] font-bold text-white tracking-wider">TROY</span>
+<span class="bg-white/10 px-2 py-1 rounded text-[10px] font-bold text-white tracking-wider">VISA</span>
+<span class="bg-white/10 px-2 py-1 rounded text-[10px] font-bold text-white tracking-wider">Mastercard</span>
+<span class="bg-white/10 px-2 py-1 rounded text-[10px] font-bold text-white tracking-wider">BKM Express</span>
+<span class="flex items-center gap-1 bg-[#1F4E3D]/60 text-secondary-fixed px-2.5 py-1 rounded text-[10px] font-bold">
+<span class="material-symbols-outlined text-[12px]">lock</span>
+          256-Bit SSL Güvenli Ödeme
+        </span>
+</div>
+</div>
+</div>
+</footer>
+
+</body></html>

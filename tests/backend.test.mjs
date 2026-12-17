@@ -1,0 +1,136 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {defaultProductOptions} from '../src/product-options.mjs';
+import {saveProduct} from '../src/product-gallery.mjs';
+import {DatabaseSync} from 'node:sqlite';
+import fs from 'node:fs';
+import worker from '../src/worker.mjs';
+import {totals,unitPrice,customize} from '../src/domain.mjs';
+import {encryptSecret,decryptSecret} from '../src/secrets.mjs';
+function database(){const db=new DatabaseSync(':memory:');for(const f of fs.readdirSync('migrations').sort())db.exec(fs.readFileSync('migrations/'+f,'utf8'));const prepare=sql=>({bind(...args){this.args=args;return this;},async first(){return db.prepare(sql).get(...(this.args||[]))||null;},async all(){return {results:db.prepare(sql).all(...(this.args||[]))};},async run(){return {meta:db.prepare(sql).run(...(this.args||[]))};}});return {db,prepare,async batch(stmts){db.exec('BEGIN');try{const out=[];for(const s of stmts)out.push(await s.run());db.exec('COMMIT');return out;}catch(e){db.exec('ROLLBACK');throw e;}}};}
+function fixture(){const DB=database(),objects=new Map();return {DB,PHOTOS:{async put(k,b){objects.set(k,new Uint8Array(b));},async get(k){return objects.has(k)?{body:objects.get(k)}:null;},async delete(k){objects.delete(k);}},ASSETS:{async fetch(){return new Response('asset');}},APP_ORIGIN:'https://example.test'};}
+function browser(env){const jar=new Map();return {jar,async request(path,method='GET',body,extra={}){const req=new Request('https://example.test'+path,{method,headers:{Origin:'https://example.test','CF-Connecting-IP':'127.0.0.'+(browser.index||1),Cookie:[...jar].map(([k,v])=>k+'='+v).join('; '),...(body&&!(body instanceof FormData)?{'Content-Type':'application/json'}:{}),...extra},body:body?(body instanceof FormData?body:JSON.stringify(body)):undefined});const response=await worker.fetch(req,env,{waitUntil(){}});for(const c of response.headers.getSetCookie()){const [pair]=c.split(';');const [k,v]=pair.split('=');jar.set(k,v);}return {status:response.status,headers:response.headers,data:await response.json().catch(()=>null)};}};}
+test('recent upload recovery returns only the owner’s unsubmitted originals from the last day',async()=>{
+ const env=fixture(),a=browser(env),b=browser(env);await a.request('/api/cart');await b.request('/api/cart');
+ const owner=a.jar.get('ad_cart'),other=b.jar.get('ad_cart'),time=Math.floor(Date.now()/1000),insert=env.DB.db.prepare('INSERT INTO photos(id,owner_id,object_key,name,content_type,size,created_at,original_id) VALUES(?,?,?,?,?,?,?,?)');
+ for(const [id,who,created,original] of [['mine',owner,time,null],['other',other,time,null],['old',owner,time-86401,null],['crop',owner,time,'mine'],['cart-photo',owner,time,null],['ordered-photo',owner,time,null]])insert.run(id,who,id,id+'.jpg','image/jpeg',20,created,original);
+ env.DB.db.exec("UPDATE products SET stock=5 WHERE id='p2'");assert.equal((await a.request('/api/cart/items','POST',{product_id:'p2',customization:{size:'10x15 cm',print_count:1,photos:['cart-photo']}})).status,200);
+ env.DB.db.prepare('INSERT INTO orders(id,cart_id,subtotal,discount,shipping,total,customer,idempotency_key,created_at,expires_at) VALUES(?,?,?,?,?,?,?,?,?,?)').run('used',owner,1,0,0,1,'{}','used',time,time+100);
+ env.DB.db.prepare('INSERT INTO order_items VALUES(?,?,?,?,?,?,?)').run('used-item','used','p2','Print',1,1,JSON.stringify({photos:['ordered-photo']}));
+ const recovered=await a.request('/api/photos/recent');assert.equal(recovered.status,200);assert.deepEqual(recovered.data.photos.map(p=>p.id),['mine']);assert.equal(recovered.data.photos[0].url,'/api/photos/mine');assert.deepEqual((await b.request('/api/photos/recent')).data.photos.map(p=>p.id),['other']);
+});
+
+test('guest registration claims the cart and private files before the next request',async()=>{
+ const env=fixture(),b=browser(env);env.DB.db.exec("UPDATE products SET stock=5 WHERE id='p1'");
+ const added=await b.request('/api/cart/items','POST',{product_id:'p1',quantity:2,customization:{text:'Anılarımız',size:'20x20 cm',pages:'40 Sayfa'}});assert.equal(added.status,200);
+ const guest=b.jar.get('ad_cart');env.DB.db.prepare('INSERT INTO photos(id,owner_id,object_key,name,content_type,size,created_at) VALUES(?,?,?,?,?,?,?)').run('guest-photo',guest,'private','photo.jpg','image/jpeg',10,0);
+ env.DB.db.prepare('INSERT INTO drafts VALUES(?,?,?,?)').run('guest-draft',guest,'{"photos":["guest-photo"]}',0);
+ const result=await b.request('/api/auth/register','POST',{name:'Sepet Testi',email:'cart-register@example.test',password:'Strong-password-123!',terms:true});assert.equal(result.status,200);
+ assert.equal(env.DB.db.prepare('SELECT user_id FROM carts WHERE id=?').get(guest).user_id,result.data.user.id);
+ assert.equal(env.DB.db.prepare("SELECT owner_id FROM photos WHERE id='guest-photo'").get().owner_id,result.data.user.id);
+ assert.equal(env.DB.db.prepare("SELECT owner_id FROM drafts WHERE id='guest-draft'").get().owner_id,result.data.user.id);
+ const items=(await b.request('/api/cart')).data.items;assert.equal(items.length,1);assert.equal(items[0].id,added.data.id);assert.equal(items[0].quantity,2);assert.equal(items[0].customization.text,'Anılarımız');
+});
+test('password login merges guest and account carts without duplicating personalizations and restores them without a cart cookie',async()=>{
+ const env=fixture(),b=browser(env);env.DB.db.exec("UPDATE products SET stock=5 WHERE id='p1'");
+ const credentials={email:'cart-login@example.test',password:'Strong-password-123!'};
+ assert.equal((await b.request('/api/auth/register','POST',{...credentials,name:'Sepet',terms:true})).status,200);
+ const memberItem=await b.request('/api/cart/items','POST',{product_id:'p1',customization:{text:'Hesap ürünü'}});
+ await b.request('/api/auth/logout','POST');const guestItem=await b.request('/api/cart/items','POST',{product_id:'p1',customization:{text:'Misafir ürünü'}});assert.equal(guestItem.status,200);
+ const guest=b.jar.get('ad_cart');assert.equal((await b.request('/api/auth/login','POST',credentials)).status,200);
+ for(let i=0;i<2;i++){const items=(await b.request('/api/cart')).data.items;assert.equal(items.length,2);assert.deepEqual(new Set(items.map(x=>x.id)),new Set([memberItem.data.id,guestItem.data.id]));assert.deepEqual(new Set(items.map(x=>x.customization.text)),new Set(['Hesap ürünü','Misafir ürünü']));}
+ b.jar.delete('ad_cart');const restored=await b.request('/api/cart');assert.equal(restored.data.items.length,2);assert.ok(b.jar.get('ad_cart'));
+ const foreign=browser(env);foreign.jar.set('ad_cart',guest);assert.equal((await foreign.request('/api/cart')).data.items.length,0);
+});
+test('a failed login does not claim or discard a guest cart',async()=>{
+ const env=fixture(),b=browser(env);env.DB.db.exec("UPDATE products SET stock=2 WHERE id='p1'");await b.request('/api/cart/items','POST',{product_id:'p1'});const guest=b.jar.get('ad_cart');
+ assert.equal((await b.request('/api/auth/login','POST',{email:'missing@example.test',password:'wrong-password'})).status,401);assert.equal(b.jar.get('ad_cart'),guest);assert.equal(env.DB.db.prepare('SELECT user_id FROM carts WHERE id=?').get(guest).user_id,null);assert.equal((await b.request('/api/cart')).data.items.length,1);
+});
+test('prices and totals use authoritative integer kuruş values',()=>{assert.equal(unitPrice({price:36000,category:'Anı Defteri'},{size:'30x30 cm',pages:'80 Sayfa'}),72000);assert.throws(()=>unitPrice({price:36000,category:'Anı Defteri'},{size:'free'}));assert.deepEqual(totals([{price:36000,category:'Anı Defteri',quantity:2,customization:{}}]),{subtotal:72000,discount:0,shipping:12900,total:84900,coupon:''});assert.throws(()=>customize({photos:['x'.repeat(100)]}));});
+test('integration keys are authenticated encrypted data',async()=>{const key=btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32))));const encrypted=await encryptSecret('private-token',key);assert.ok(!encrypted.includes('private-token'));assert.equal(await decryptSecret(encrypted,key),'private-token');await assert.rejects(()=>decryptSecret(encrypted.slice(0,-4)+'AAAA',key));});
+
+test('registration cannot self-assign admin; cookies protect sessions; cross-origin writes denied',async()=>{browser.index=1;const env=fixture(),b=browser(env);const r=await b.request('/api/auth/register','POST',{name:'Test Kullanıcı',email:'test@example.test',password:'Strong-password-123!',terms:true,role:'admin'});assert.equal(r.status,200);assert.equal(r.data.user.role,'customer');assert.match(r.headers.get('Set-Cookie'),/HttpOnly/);assert.match(r.headers.get('Set-Cookie'),/Secure/);assert.equal((await b.request('/api/admin/overview')).status,404);assert.equal((await b.request('/api/cart/items','POST',{product_id:'p1'}, {Origin:'https://evil.test'})).status,403);assert.equal((await b.request('/api/auth/logout','POST')).status,200);assert.equal((await b.request('/api/auth/session')).data.user,null);});
+test('private photos survive guest login and remain inaccessible to another customer',async()=>{browser.index=2;const env=fixture(),a=browser(env),b=browser(env);const fd=new FormData();fd.set('file',new File([Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aWZ0AAAAASUVORK5CYII=','base64')],'photo.png',{type:'image/png'}));const upload=await a.request('/api/photos','POST',fd);assert.equal(upload.status,200);assert.equal((await b.request(upload.data.url)).status,404);await a.request('/api/auth/register','POST',{name:'Foto Sahibi',email:'photo@example.test',password:'Strong-password-123!',terms:true});await a.request('/api/cart');const row=env.DB.db.prepare('SELECT owner_id FROM photos WHERE id=?').get(upload.data.id);assert.equal(row.owner_id,(await a.request('/api/auth/session')).data.user.id);assert.equal((await b.request('/api/cart/items','POST',{product_id:'p1',customization:{photos:[upload.data.id]}})).status,409);});
+test('cart isolation, stock validation and disabled payment reject invalid actions',async()=>{browser.index=3;const env=fixture(),a=browser(env),b=browser(env);env.DB.db.exec("UPDATE products SET stock=2 WHERE id='p1'");const r=await a.request('/api/cart/items','POST',{product_id:'p1',quantity:2,price:1});assert.equal(r.status,200);const own=await a.request('/api/cart');assert.equal(own.data.totals.subtotal,72000);await b.request('/api/cart/items/'+r.data.id,'DELETE');assert.equal((await a.request('/api/cart')).data.items.length,1);assert.equal((await a.request('/api/cart/items','POST',{product_id:'p1',quantity:3})).status,409);assert.equal((await a.request('/api/cart/items','POST',{product_id:'p1',quantity:-1})).status,400);assert.equal((await a.request('/api/checkout','POST',{terms:true})).status,401);assert.deepEqual((await a.request('/api/health')).data,{ok:true,paymentConfigured:false});});
+test('atomic stock reservation rolls back all items when the last item is unavailable',async()=>{const env=fixture(),db=env.DB.db;db.exec("UPDATE products SET stock=1 WHERE id IN ('p1','p2'); INSERT INTO carts VALUES('cart',NULL,0); INSERT INTO orders(id,cart_id,subtotal,discount,shipping,total,customer,idempotency_key,created_at,expires_at) VALUES('order','cart',1,0,0,1,'{}','key',0,100)");await assert.rejects(()=>env.DB.batch([env.DB.prepare("INSERT INTO order_items VALUES('i1','order','p1','A',1,1,'{}')"),env.DB.prepare("INSERT INTO order_items VALUES('i2','order','p2','B',2,1,'{}')")]));assert.equal(db.prepare("SELECT stock FROM products WHERE id='p1'").get().stock,1);assert.equal(db.prepare('SELECT COUNT(*) n FROM order_items').get().n,0);await env.DB.prepare("INSERT INTO order_items VALUES('i1','order','p1','A',1,1,'{}')").run();assert.equal(db.prepare("SELECT stock FROM products WHERE id='p1'").get().stock,0);db.exec("UPDATE orders SET status='cancelled' WHERE id='order'; UPDATE orders SET status='cancelled' WHERE id='order'");assert.equal(db.prepare("SELECT stock FROM products WHERE id='p1'").get().stock,1);});
+test('admin page aliases and private API require authorization',async()=>{browser.index=4;const env=fixture(),b=browser(env);assert.equal((await b.request('/admin')).status,404);assert.equal((await b.request('/pages/admin.html')).status,404);assert.equal((await b.request('/api/admin/order?id=anything')).status,404);});
+test('letter add-ons cannot avoid server pricing',()=>{assert.equal(unitPrice({price:34000,category:'Mektup Atölyesi'},{paper:'Botanik',flowers:true,opener:true,photos:['photo']}),49500);assert.throws(()=>unitPrice({price:34000,category:'Mektup Atölyesi'},{photos:['a','b']}));assert.throws(()=>customize({flowers:'false'}));});
+
+test('photo print size, finish, frame and tone survive cart and saved drafts; invalid options fail',async()=>{browser.index=8;const env=fixture(),b=browser(env);env.DB.db.exec("UPDATE products SET stock=2 WHERE id='p2'");const fd=new FormData();fd.set('file',new File([Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aWZ0AAAAASUVORK5CYII=','base64')],'print.png',{type:'image/png'}));const upload=await b.request('/api/photos','POST',fd);assert.equal(upload.status,200);const c={size:'15x21 cm',print_count:1,finish:'Parlak',border:'Polaroid',filter:'Sepia',caption:'Birlikte',photos:[upload.data.id]};assert.equal((await b.request('/api/cart/items','POST',{product_id:'p2',quantity:1,customization:c})).status,200);const cart=await b.request('/api/cart');assert.deepEqual(cart.data.items[0].customization,c);assert.equal(cart.data.totals.subtotal,3400);assert.equal((await b.request('/api/drafts','POST',{...c,product_id:'p2'})).status,200);const drafts=await b.request('/api/drafts');assert.deepEqual(drafts.data.drafts[0].content,{...c,product_id:'p2'});for(const invalid of [{size:'100x100 cm'},{finish:'Metal'},{border:'Unknown'},{filter:'Unknown'}])assert.equal((await b.request('/api/cart/items','POST',{product_id:'p2',customization:{...c,...invalid}})).status,400);});
+
+test('letter drafts update only for their owner and retain the full personalization and authoritative add-ons',async()=>{browser.index=9;const env=fixture(),a=browser(env),b=browser(env);const c={recipient:'Sevgili Deniz',title:'İyi ki',letter:'İlk satır.\nİkinci satır.',sender:'Ece',font:'Daktilo',font_size:16,paper:'Botanik',envelope:'Bordo Şarap',seal:'Monogram',monogram:'ED',wax:'İnci Sedef',flowers:true,opener:true,set_quantity:2,photos:[]};const first=await a.request('/api/drafts','POST',c);assert.equal(first.status,200);const changed={...c,letter:'Güncellenmiş mektup.'};const update=await a.request('/api/drafts','POST',{...changed,draft_id:first.data.id});assert.equal(update.status,200);assert.equal(update.data.id,first.data.id);const list=await a.request('/api/drafts');assert.equal(list.data.drafts.length,1);assert.deepEqual(list.data.drafts[0].content,changed);assert.equal((await b.request('/api/drafts','POST',{...c,draft_id:first.data.id})).status,404);env.DB.db.exec("UPDATE products SET stock=3 WHERE id='p3'");assert.equal((await a.request('/api/cart/items','POST',{product_id:'p3',quantity:2,customization:changed})).status,200);const cart=await a.request('/api/cart');assert.equal(cart.data.items[0].customization.font_size,16);assert.equal(cart.data.items[0].customization.sender,'Ece');assert.equal(cart.data.totals.subtotal,91000);for(const invalid of [{font:'unsafe'},{paper:'free'},{monogram:'123'},{seal:'Unknown'}])assert.equal((await a.request('/api/cart/items','POST',{product_id:'p3',customization:{...c,...invalid}})).status,400);assert.equal((await a.request('/api/cart/items','POST',{product_id:'p3',customization:{...c,letter:''}})).status,400);assert.throws(()=>customize({...c,font_size:50}));assert.throws(()=>customize({...c,set_quantity:0}));});
+
+test('cart quantity edits check ownership, current stock and keep letter production quantity in sync',async()=>{browser.index=10;const env=fixture(),a=browser(env),b=browser(env);assert.equal((await a.request('/api/cart')).data.totals.shipping,0);env.DB.db.exec("UPDATE products SET stock=3 WHERE id='p3'");const added=await a.request('/api/cart/items','POST',{product_id:'p3',quantity:1,customization:{letter:'Test mektubu',recipient:'Deniz',font:'Modern',paper:'Pamuklu',set_quantity:99}});assert.equal(added.status,200);const path='/api/cart/items/'+added.data.id;assert.equal((await b.request(path,'PATCH',{quantity:2})).status,404);assert.equal((await a.request(path,'PATCH',{quantity:4})).status,409);assert.equal((await a.request(path,'PATCH',{quantity:2})).status,200);const item=(await a.request('/api/cart')).data.items[0];assert.equal(item.quantity,2);assert.equal(item.customization.set_quantity,2);env.DB.db.exec("INSERT INTO products(id,slug,title,category,price,stock,active,product_type) VALUES('other-letter','other-letter','Replacement letter','Mektup Atölyesi',34000,1,1,'letter');UPDATE products SET active=0 WHERE id='p3'");assert.equal((await a.request(path,'PATCH',{quantity:1})).status,409);});
+test('newsletter requires consent and persists a real subscription without duplicates',async()=>{browser.index=11;const env=fixture(),b=browser(env);assert.equal((await b.request('/api/newsletter','POST',{email:'subscriber@example.test'})).status,400);const result=await b.request('/api/newsletter','POST',{email:'subscriber@example.test',consent:true});assert.equal(result.status,200);assert.equal(result.data.coupon,'HOSGELDIN50');await b.request('/api/newsletter','POST',{email:'subscriber@example.test',consent:true});assert.equal(env.DB.db.prepare('SELECT COUNT(*) n FROM newsletter').get().n,1);});
+
+test('a photo referenced by a saved draft cannot be deleted underneath that draft',async()=>{browser.index=12;const env=fixture(),b=browser(env),fd=new FormData();fd.set('file',new File([Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aWZ0AAAAASUVORK5CYII=','base64')],'draft.png',{type:'image/png'}));const upload=await b.request('/api/photos','POST',fd);assert.equal(upload.status,200);await b.request('/api/drafts','POST',{photos:[upload.data.id],size:'10x10 cm'});assert.equal((await b.request('/api/photos/'+upload.data.id,'DELETE')).status,409);assert.equal((await b.request('/api/drafts')).data.drafts[0].content.photos[0],upload.data.id);});
+
+test('photo packages use size rates and preserve legacy cart prices',()=>{
+ const product={price:16500,category:'Fotoğraf Baskısı'};
+ for(const [size,rate] of Object.entries({'7x10 cm':1600,'10x15 cm':2800,'15x21 cm':3400,'20x30 cm':6000,'A3':42500}))for(const count of [1,15,34,50,100,75,500,501,1999,2000]){
+  const c=customize({size,print_count:count,photos:[]});assert.equal(unitPrice(product,c),rate*count);
+ }
+ assert.equal(unitPrice(product,{size:'13x18 cm',photos:['old-photo']}),16500);
+ for(const count of [0,-1,2001,1.5,'15',null])assert.throws(()=>unitPrice(product,customize({size:'10x15 cm',print_count:count??NaN})));
+ assert.throws(()=>unitPrice(product,{size:'13x18 cm',print_count:15}));
+ assert.throws(()=>unitPrice(product,{size:'10x15 cm',print_count:1,photos:['a','b']}));
+});
+test('photo package count persists in drafts and cart; server rejects mismatches, duplicates and foreign photos',async()=>{
+ browser.index=14;const env=fixture(),a=browser(env),other=browser(env);await a.request('/api/cart');await other.request('/api/cart');
+ env.DB.db.exec("UPDATE products SET stock=3 WHERE id='p2'");
+ const owner=a.jar.get('ad_cart'),foreign=other.jar.get('ad_cart');const insert=env.DB.db.prepare('INSERT INTO photos(id,owner_id,object_key,name,content_type,size,created_at) VALUES(?,?,?,?,?,?,?)');
+ const photos=Array.from({length:2000},()=>crypto.randomUUID());for(const pid of photos)insert.run(pid,owner,'private/'+pid,pid+'.png','image/png',100,0);
+ insert.run('foreign-photo',foreign,'private/foreign','other.png','image/png',100,0);
+ const c={size:'10x15 cm',print_count:100,photos:photos.slice(0,100)};
+ assert.equal((await a.request('/api/cart/items','POST',{product_id:'p2',customization:{size:'A3',photos:[photos[0]]}})).status,400);
+ assert.equal((await a.request('/api/cart/items','POST',{product_id:'p2',customization:{...c,photos:photos.slice(0,99)}})).status,400);
+ assert.equal((await a.request('/api/cart/items','POST',{product_id:'p2',customization:{...c,photos:Array(100).fill(photos[0])}})).status,400);
+ assert.equal((await a.request('/api/cart/items','POST',{product_id:'p2',customization:{...c,photos:[...photos.slice(0,99),'foreign-photo']}})).status,403);
+ assert.equal((await a.request('/api/cart/items','POST',{product_id:'p2',customization:c})).status,200);
+ const cart=await a.request('/api/cart');assert.equal(cart.data.items[0].customization.print_count,100);assert.equal(cart.data.totals.subtotal,280000);
+ const draft=await a.request('/api/drafts','POST',{...c,print_count:2000,photos,product_id:'p2'});assert.equal(draft.status,200);const drafts=await a.request('/api/drafts');assert.equal(drafts.data.drafts[0].content.print_count,2000);assert.equal(drafts.data.drafts[0].content.photos.length,2000);
+ const added=await a.request('/api/cart/items','POST',{product_id:'p2',customization:{...c,print_count:2000,photos}});assert.equal(added.status,200);
+ assert.equal((await a.request('/api/cart')).data.totals.subtotal,5880000);
+});
+
+test('Mail Club waitlist persists consent, deduplicates, stays separate and never starts billing',async()=>{
+ const env=fixture(),b=browser(env);
+ assert.equal((await b.request('/api/mail-club/waitlist','POST',{email:'club@example.test'})).status,400);
+ assert.equal((await b.request('/api/mail-club/waitlist','POST',{email:'not-an-email',consent:true})).status,400);
+ assert.equal((await b.request('/api/mail-club/waitlist','POST',{email:'club@example.test',consent:true,website:'spam'})).status,400);
+ assert.equal((await b.request('/api/mail-club/waitlist','POST',{email:'club@example.test',consent:true},{Origin:'https://evil.test'})).status,403);
+ for(let i=0;i<2;i++){const r=await b.request('/api/mail-club/waitlist','POST',{email:'CLUB@example.test',consent:true});assert.equal(r.status,200);assert.deepEqual(r.data,{ok:true});}
+ const rows=env.DB.db.prepare('SELECT * FROM mail_club_waitlist').all();assert.equal(rows.length,1);assert.equal(rows[0].email,'club@example.test');assert.equal(rows[0].consent_version,'mail-club-launch-v1');
+ for(const table of ['newsletter','orders','users','carts'])assert.equal(env.DB.db.prepare('SELECT count(*) n FROM '+table).get().n,0);
+ assert.equal((await b.request('/api/mail-club/waitlist')).status,404);
+});
+
+test('product options persist through management, cart and coupon; removed options remain removable in cart',async()=>{
+ browser.index=90;const env=fixture(),b=browser(env),options=defaultProductOptions('Anı Defteri');options.groups=[{id:'v_wrap',title:'Hediye paketi',type:'single',required:true,enabled:true,options:[{id:'v_box',label:'Özel kutu',price:4500,enabled:true},{id:'v_plain',label:'Standart',price:0,enabled:true}]}];
+ const save=()=>saveProduct(env,{email:'owner@example.test'},{id:'p1',slug:'urun-1',title:'Anı Defteri',category:'Anı Defteri',price:36000,stock:4,options});
+ await save();const publicProduct=(await b.request('/api/products')).data.products.find(p=>p.id==='p1');assert.equal(publicProduct.options.groups[0].options[0].price,4500);
+ await b.request('/api/auth/register','POST',{name:'Seçenek Testi',email:'options@example.test',password:'Strong-password-123!',terms:true});
+ assert.equal((await b.request('/api/cart/items','POST',{product_id:'p1',quantity:2,customization:{options:{v_wrap:'v_fake'}}})).status,400);
+ const added=await b.request('/api/cart/items','POST',{product_id:'p1',quantity:2,customization:{options:{v_wrap:'v_box'},option_labels:[{price:0}],price:1}});assert.equal(added.status,200);
+ const cart=(await b.request('/api/cart?coupon=ANILAR15')).data;assert.equal(cart.items[0].unit_price,40500);assert.equal(cart.totals.discount,12150);assert.equal(cart.totals.total,81750);assert.deepEqual(cart.items[0].customization.option_labels,[{group:'Hediye paketi',value:'Özel kutu',price:4500}]);
+ options.groups[0].options[0].enabled=false;await save();const stale=(await b.request('/api/cart')).data;assert.match(stale.items[0].configuration_error,/artık sunulmuyor/);assert.equal(stale.totals.subtotal,0);
+ assert.equal((await b.request('/api/cart/items/'+added.data.id,'DELETE')).status,200);assert.equal((await b.request('/api/cart')).data.items.length,0);
+
+});
+
+
+
+test('delivery details persist per account across login, remain editable and do not change historical orders',async()=>{
+ const env=fixture(),a=browser(env),b=browser(env);assert.equal((await a.request('/api/delivery')).status,401);assert.equal((await a.request('/api/delivery','PUT',{})).status,401);
+ const register=(client,email)=>client.request('/api/auth/register','POST',{name:'Teslimat Testi',email,password:'Strong-password-123!',terms:true});const first=await register(a,'delivery-one@example.test'),second=await register(b,'delivery-two@example.test');
+ const details={name:'Teslimat Testi',email:'delivery-one@example.test',phone:'05409945816',city:'Bursa',district:'Yıldırım',address:'Yerel test adresi No 1'};
+ assert.equal((await a.request('/api/delivery','PUT',{...details,user_id:second.data.user.id,note:'kaydedilmemeli'})).status,200);assert.deepEqual((await a.request('/api/delivery')).data.details,details);assert.equal((await b.request('/api/delivery')).data.details,null);
+ env.DB.db.prepare("INSERT INTO orders(id,user_id,cart_id,subtotal,discount,shipping,total,customer,idempotency_key,created_at,expires_at) VALUES(?,?,'cart',1,0,0,1,?,?,0,9999999999)").run('PAST-ORDER',first.data.user.id,JSON.stringify(details),'delivery-past');
+ const edited={...details,address:'Yerel test adresi No 2'};assert.equal((await a.request('/api/delivery','PUT',edited)).status,200);assert.equal(JSON.parse(env.DB.db.prepare("SELECT customer FROM orders WHERE id='PAST-ORDER'").get().customer).address,details.address);
+ await a.request('/api/auth/logout','POST');const fresh=browser(env);await fresh.request('/api/auth/login','POST',{email:details.email,password:'Strong-password-123!'});assert.deepEqual((await fresh.request('/api/delivery')).data.details,edited);
+ assert.equal((await fresh.request('/api/delivery','PUT',{...edited,phone:'bad'})).status,400);assert.deepEqual((await fresh.request('/api/delivery')).data.details,edited);
+});
+test('existing customers can reuse their last order address without saving order notes or consents',async()=>{
+ const env=fixture(),b=browser(env),r=await b.request('/api/auth/register','POST',{name:'Adres',email:'last-address@example.test',password:'Strong-password-123!',terms:true}),details={name:'Adres',email:'last-address@example.test',phone:'05409945816',city:'Bursa',district:'Yıldırım',address:'Yerel örnek adres'};
+ env.DB.db.prepare("INSERT INTO orders(id,user_id,cart_id,subtotal,discount,shipping,total,customer,idempotency_key,created_at,expires_at) VALUES(?,?,'cart',1,0,0,1,?,?,0,9999999999)").run('PREVIOUS',r.data.user.id,JSON.stringify({...details,note:'Özel sipariş notu'}),'previous-address');const saved=(await b.request('/api/delivery')).data;assert.equal(saved.source,'last_order');assert.deepEqual(saved.details,details);
+});

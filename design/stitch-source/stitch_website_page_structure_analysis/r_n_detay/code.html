@@ -1,0 +1,332 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Klasik Bej Keten Hatıra Defteri — Anı Defterim</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#5E1929',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#752236',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#676E32',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#676E32',
+        'on-secondary-container': '#FFFFFF',
+        'tertiary': '#503C4E',
+        'on-tertiary': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'background': '#FFFFFF',
+        'on-background': '#18181B',
+        'surface': '#FFFFFF',
+        'on-surface': '#18181B',
+        'surface-variant': '#E5E7EB',
+        'on-surface-variant': '#4B5563',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F8F9FA',
+        'surface-container': '#F3F4F6',
+        'surface-container-high': '#E5E7EB',
+        'outline': '#6B7280',
+        'outline-variant': '#E5E7EB',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '28px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['14px', { lineHeight: '19px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'title-md': ['12px', { lineHeight: '17px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'body-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="bg-secondary text-on-secondary">
+    <div class="max-w-7xl mx-auto px-page-margin py-gutter-xs flex flex-wrap items-center justify-between gap-gutter-md">
+      <span class="font-label text-label-md">1.000 TL VE ÜZERİ KARGO BEDAVA!</span>
+      <span class="font-label text-label-md">İLK SİPARİŞE ÖZEL %15 İNDİRİM · KOD: <span class="font-mono text-mono-sm underline ml-1">ANILAR15</span></span>
+      <div class="hidden sm:flex items-center gap-gutter-sm font-label text-label-md">
+        <a href="../hesabim/Hesabim.html" class="hover:underline">SİPARİŞ TAKİBİ</a>
+        <span>|</span>
+        <a href="../yardim-yasal/YardimVeKosullar.html" class="hover:underline">YARDIM &amp; İLETİŞİM</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="bg-surface border-b border-outline-variant sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
+      <a href="../home-editorial/AnaSayfaEditorial.html" class="flex flex-col shrink-0">
+        <span class="font-headline text-headline-lg text-on-surface tracking-wide">ANI DEFTERİM</span>
+        <span class="font-label text-label-md text-on-surface-variant tracking-widest">HATIRA &amp; BASKI STÜDYOSU</span>
+      </a>
+      <nav aria-label="Ana menü" class="hidden lg:flex items-center gap-gutter-xl">
+        <a href="../urunler/TumUrunler.html" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change ease-state-change">TÜM ÜRÜNLER</a>
+        <a href="../fotograf-baski/FotografBaski.html" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change ease-state-change">FOTO BASKI</a>
+        <a href="../ani-defteri/AniDefterleri.html" class="font-label text-label-lg text-primary border-b-2 border-primary pb-0.5">ANI DEFTERLERİ</a>
+        <a href="../mektup-atolyesi/MektupAtolyesi.html" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change ease-state-change">MEKTUP ATÖLYESİ</a>
+        <a href="../mail-club/MailKulup.html" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change ease-state-change">MAİL KULÜP</a>
+        <a href="../hediye-rehberi/HediyeRehberi.html" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change ease-state-change">HEDİYE REHBERİ</a>
+      </nav>
+      <div class="flex items-center gap-gutter-lg shrink-0">
+        <button type="button" aria-label="Bul" class="text-on-surface hover:text-primary cursor-pointer"><span class="material-symbols-outlined text-[20px]">search</span></button>
+        <a href="../hesabim/Hesabim.html" aria-label="Hesabım" class="text-on-surface hover:text-primary"><span class="material-symbols-outlined text-[20px]">person</span></a>
+        <a href="../sepet/Sepetim.html" aria-label="Sepetim" class="relative text-on-surface hover:text-primary">
+          <span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+          <span class="absolute -top-1.5 -right-2 inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-primary text-on-primary font-label text-label-md tabular-nums">2</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <section class="max-w-7xl mx-auto px-page-margin py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+      <!-- Sol: Ürün Görselleri -->
+      <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+        <div class="aspect-square rounded bg-surface-container-low overflow-hidden border border-outline-variant">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAbFyEPKz87OiiIeI6n0AA11stSwUS7x7JrDhHVs4D12GasHw_AdYEYKW7hl4sgW9gd178LFoO1AWWjADW_PtJwHSwWKG-kmrc2OIVLTckoaFsTDBFgDgw4X2uj4j-Up8SYoprsx5wpqYqS_QNfA3ioUwgM7GKq7X6dNqOI4DL1WvI5RFXFbYuRVN04PH8ltZOkgxmRpqgYST5COwV2c--9lioINCHTfj28vptbOd5wJTe6rTE7VEGn-NzMcKV4" alt="Klasik Bej Keten Hatıra Defteri (İsim Baskılı)" class="w-full h-full object-cover">
+        </div>
+        <div class="grid grid-cols-4 gap-gutter-sm">
+          <div class="aspect-square rounded border-2 border-primary overflow-hidden"><img src="https://lh3.googleusercontent.com/aida/ALJJyrAbFyEPKz87OiiIeI6n0AA11stSwUS7x7JrDhHVs4D12GasHw_AdYEYKW7hl4sgW9gd178LFoO1AWWjADW_PtJwHSwWKG-kmrc2OIVLTckoaFsTDBFgDgw4X2uj4j-Up8SYoprsx5wpqYqS_QNfA3ioUwgM7GKq7X6dNqOI4DL1WvI5RFXFbYuRVN04PH8ltZOkgxmRpqgYST5COwV2c--9lioINCHTfj28vptbOd5wJTe6rTE7VEGn-NzMcKV4" alt="Ön görünüm" class="w-full h-full object-cover"></div>
+          <div class="aspect-square rounded border border-outline-variant overflow-hidden"><img src="https://lh3.googleusercontent.com/aida/ALJJyrBmqbrOT3GZxoI8fSwbZD6UiSN_WWwwrvgkgF0OBFWFURTLHP9xsA2Rc5b3mPA8_XrkrK6hYE7Ocra_07QeH067I1piMy2DNweDst4kzWU-dthm4mYXRfl2Z2VU1XepfTaGNxHsVHZVfmVDx0kOvNoncqANoEo7Wa2qXcamUuTstCOde0G-BM-jrAyis_KUK44nojK9zF2XOQ31RZTBhuFCyjK9T3A4WABeMF-PfE56me395ONHuT1UbMU1tvs" alt="İç sayfalar" class="w-full h-full object-cover"></div>
+          <div class="aspect-square rounded border border-outline-variant overflow-hidden"><img src="https://lh3.googleusercontent.com/aida/ALJJyrDJ0KbV1xX0Q2iJR_k2zDR0UQgaMeA-m6VMzcgCNxs3xFNDJICvNwpPlpMzUM6WkG8WOd6uxsN00SJXrUQ9F_VjpnvCwfG8ph5nmc-iOwVYLSu46f3pBXlz8WTMAQQ20Y6MnU9Apm0Cdtw3Wae8ulU7jn3z2cBserZ84ZIhRs3aWKVIvQ1CV7Wt_HLDFwNp40J93E-Fd7FWTGKu5mwq37cmMYGQ6SOY9KRpeh46cJ3pR0kYA3XYcAVrehM" alt="Keten doku" class="w-full h-full object-cover"></div>
+          <div class="aspect-square rounded border border-outline-variant overflow-hidden"><img src="https://lh3.googleusercontent.com/aida/ALJJyrCKfAA8Vc64Cju2Zj5dcl8LVE0MZXNZinB9fdY_AT47PWD-W_RYJQe6Jq0vAuMEX-_lYZ4fYLGPuu9owuqYyCIF8dflS2fE9IwcBSa3VU7qDC34_hRNaPiERRzWOwz4FSaOMSaXiUG9eRna1Q63xBkH8-EriynF08DTn67BPR-ZnTWtakrLeEsRN8jyhEtw-Xerni-SVFOLFQreLsypRu6Jc9QIBZN6nJmGClbM-luT2rYLcylHDL5dIRV53GY" alt="Hediye paketi" class="w-full h-full object-cover"></div>
+        </div>
+      </div>
+
+      <!-- Sağ: Seçenekler ve Sepet -->
+      <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+        <span class="font-label text-label-md text-secondary">ANI DEFTERİ · STOKTA</span>
+        <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface">Klasik Bej Keten Hatıra Defteri (İsim Baskılı)</h1>
+        <div class="flex items-center gap-gutter-md">
+          <span class="font-headline text-headline-lg text-on-surface tabular-nums">₺360,00</span>
+          <div class="flex items-center gap-gutter-xs text-primary">
+            <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+            <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+            <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+            <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+            <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+            <span class="font-body text-body-sm text-on-surface-variant">(148 değerlendirme)</span>
+          </div>
+        </div>
+        <p class="font-body text-body-md text-on-surface-variant">
+          Birlikte biriktirdiğin anılara yer aç. Kalın krem sayfaları, dayanıklı keten kapak dokusu ve kapak üzerine özel isim/tarih baskısıyla uzun yıllar saklanacak bir hatıra defteri.
+        </p>
+
+        <!-- Ölçü -->
+        <div class="flex flex-col gap-gutter-xs pt-gutter-xs">
+          <span class="font-title text-title-md text-on-surface">Ölçü seçimi</span>
+          <div class="grid grid-cols-3 gap-gutter-sm">
+            <button type="button" class="rounded border-2 border-primary bg-surface-container-low py-gutter-sm font-title text-title-md text-primary cursor-pointer">20 × 20 cm</button>
+            <button type="button" class="rounded border border-outline-variant bg-surface py-gutter-sm font-title text-title-md text-on-surface hover:border-primary cursor-pointer">25 × 25 cm</button>
+            <button type="button" class="rounded border border-outline-variant bg-surface py-gutter-sm font-title text-title-md text-on-surface hover:border-primary cursor-pointer">30 × 30 cm</button>
+          </div>
+        </div>
+
+        <!-- Sayfa sayısı -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-title text-title-md text-on-surface">Sayfa sayısı</span>
+          <div class="grid grid-cols-3 gap-gutter-sm">
+            <button type="button" class="rounded border-2 border-primary bg-surface-container-low py-gutter-sm font-title text-title-md text-primary cursor-pointer">40 Sayfa</button>
+            <button type="button" class="rounded border border-outline-variant bg-surface py-gutter-sm font-title text-title-md text-on-surface hover:border-primary cursor-pointer">60 Sayfa</button>
+            <button type="button" class="rounded border border-outline-variant bg-surface py-gutter-sm font-title text-title-md text-on-surface hover:border-primary cursor-pointer">80 Sayfa</button>
+          </div>
+        </div>
+
+        <!-- Kapak Yazısı -->
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="cover-text" class="font-title text-title-md text-on-surface">Kapak yazısı (İsim veya kısa tarih)</label>
+          <input id="cover-text" type="text" placeholder="Örn: Zeynep &amp; Mert · 14.06.2026" class="w-full rounded border border-outline-variant bg-surface px-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:ring-0">
+        </div>
+
+        <div class="flex items-center gap-gutter-md pt-gutter-sm">
+          <a href="../sepet/Sepetim.html" class="flex-1 text-center py-gutter-md rounded bg-primary text-on-primary hover:bg-primary-container font-label text-label-lg">SEPETE EKLE · ₺360,00</a>
+          <button type="button" aria-label="Favorilere ekle" class="p-gutter-md rounded border border-outline-variant bg-surface text-on-surface hover:border-primary hover:text-primary cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]">favorite</span>
+          </button>
+        </div>
+
+        <div class="rounded bg-surface-container-low border border-outline-variant p-gutter-md flex items-center justify-between text-on-surface-variant font-body text-body-sm">
+          <span class="flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-[18px] text-secondary">local_shipping</span> Tahmini kargo: 1–3 iş günü</span>
+          <span>1.000 TL üzeri ücretsiz</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benzer Ürünler (Tek Sıra) -->
+    <section class="border-t border-outline-variant bg-surface-container-low">
+      <div class="max-w-7xl mx-auto px-page-margin py-section flex flex-col gap-gutter-lg">
+        <div class="flex items-end justify-between gap-gutter-md">
+          <div>
+            <span class="font-label text-label-md text-secondary">İLGİNİZİ ÇEKEBİLİR</span>
+            <h2 class="font-headline text-headline-lg text-on-surface mt-1">Benzer Ürünler</h2>
+          </div>
+          <a href="../urunler/TumUrunler.html" class="font-label text-label-lg text-primary hover:underline">TÜMÜNÜ GÖR →</a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md items-stretch">
+          <article class="flex flex-col gap-gutter-sm">
+            <a href="UrunDetay.html" class="block aspect-square rounded bg-surface overflow-hidden border border-outline-variant"><img src="https://lh3.googleusercontent.com/aida/ALJJyrDJ0KbV1xX0Q2iJR_k2zDR0UQgaMeA-m6VMzcgCNxs3xFNDJICvNwpPlpMzUM6WkG8WOd6uxsN00SJXrUQ9F_VjpnvCwfG8ph5nmc-iOwVYLSu46f3pBXlz8WTMAQQ20Y6MnU9Apm0Cdtw3Wae8ulU7jn3z2cBserZ84ZIhRs3aWKVIvQ1CV7Wt_HLDFwNp40J93E-Fd7FWTGKu5mwq37cmMYGQ6SOY9KRpeh46cJ3pR0kYA3XYcAVrehM" alt="Adaçayı Keten Albüm" class="w-full h-full object-cover"></a>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface-variant">ANI DEFTERİ</span>
+              <h3 class="font-title text-title-md text-on-surface">ADAÇAYI KETEN ALBÜM</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Fotoğraf &amp; Anı Albümü · Stokta</p>
+              <span class="font-title text-title-md text-on-surface tabular-nums">₺580,00</span>
+            </div>
+          </article>
+
+          <article class="flex flex-col gap-gutter-sm">
+            <a href="UrunDetay.html" class="block aspect-square rounded bg-surface overflow-hidden border border-outline-variant"><img src="https://lh3.googleusercontent.com/aida/ALJJyrB3hNzm8caCOhi2-g2AhoStea_iiuVUFFmAanA-K7xYryLmdDebe0mcB_uS6K3LDDyRsKkJYXotBw9TYaaoBvaVZwPWwsRvkvlm4DwA1Zd5IXmKFqlTWb8cdTA4Tb2FUBGkOl9O3M-VuqooJEql_0yHh9DBFtHbZunpfP3F7VjSzaKvy3tSg7_a5COikSn1qYisSImScseiji2MOniEThIKKtcTnkWEw9tlR3chVmyIz25dKfCDxhnMP9hQNfh7" alt="Deri Gezgin Günlüğü" class="w-full h-full object-cover"></a>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface-variant">SEYAHAT GÜNLÜĞÜ</span>
+              <h3 class="font-title text-title-md text-on-surface">DERİ GEZGİN GÜNLÜĞÜ</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Hakiki Deri · Stokta</p>
+              <span class="font-title text-title-md text-on-surface tabular-nums">₺520,00</span>
+            </div>
+          </article>
+
+          <article class="flex flex-col gap-gutter-sm">
+            <a href="UrunDetay.html" class="block aspect-square rounded bg-surface overflow-hidden border border-outline-variant"><img src="https://lh3.googleusercontent.com/aida/ALJJyrCbF4S-4bAeu6qbUw89hqhG2XoxaM8XD8bek9WXrayv7uOcplTmlggLRN_zwADwzVI6anfwa9ae0mIepytMZ8NHgzh9Em-dxXb4AKCjywWwUlNzPtOEEyYft3BEdPKh_XMSsL3wG1yGDpd_1z3-M00NKT3DeivqPqyKnhSOk15cnWojtOULOik-hA1-7j4skmB-6xCI6yw3MDojpiCs4K8PmyPjq-Ij2TqR3oESdj8fuMJH2fHMnKaHJoUpgDE" alt="Akordeon Anı Kutusu" class="w-full h-full object-cover"></a>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface-variant">HEDİYE SETİ</span>
+              <h3 class="font-title text-title-md text-on-surface">AKORDEON ANI KUTUSU</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Fotoğraf Şeridi · Stokta</p>
+              <span class="font-title text-title-md text-on-surface tabular-nums">₺275,00</span>
+            </div>
+          </article>
+
+          <article class="flex flex-col gap-gutter-sm">
+            <a href="../fotograf-baski/FotografBaski.html" class="block aspect-square rounded bg-surface overflow-hidden border border-outline-variant"><img src="https://lh3.googleusercontent.com/aida/ALJJyrBWtczhU8hQazLwmd8CdOBaKxHq-PLQOtwTzEaUjdkTGjMC1AbLtWjnyAJE7ys4DjwcWplPD6bXDGU6FHZ2fr5RCWZw8MGShGP1boXN6RdAxRpd-8XmJlHuvAT_HWURrBJGDknlc1RP-2h0jMg0hkeQ5_WpA1Nv1-GowZiynZGCywm-LOeTxq5xgN2CoUSlj8bwSUnvJakzSHEImC-3kxAvwnjACWvUx58jLwzPnxVhdPPWZSh5NJFoJRanAR8" alt="Retro Polaroid Paketi" class="w-full h-full object-cover"></a>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface-variant">FOTOĞRAF BASKISI</span>
+              <h3 class="font-title text-title-md text-on-surface">RETRO POLAROID PAKETİ</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">35&#39;li Kutu · Stokta</p>
+              <span class="font-title text-title-md text-on-surface tabular-nums">₺238,00</span>
+            </div>
+          </article>
+
+          <article class="flex flex-col gap-gutter-sm">
+            <a href="../mektup-atolyesi/MektupAtolyesi.html" class="block aspect-square rounded bg-surface overflow-hidden border border-outline-variant"><img src="https://lh3.googleusercontent.com/aida/ALJJyrCRCEGXZserxpKf40BvquMRf9MGRwn1BLtbo9tCFapisZsOcRHkDpI7Ru7Q2j9gEToH0oEyTBdd6cbBPyAzasjfUl-iBbgAj62U3TikKNf-Voqxk3QZW8k96l601gglpb1vkKvspSaAd-ECwtjU4ycPCd-AQyWDERAHKQgZf1L1Iomp59lr2xHoSiWRUPEkpl5T2_29gxlXd9hd4qgtNa6NcZiVt_ml8XLQwF-ttCUvkKfYCbPpqhw4Vw" alt="Pirinç Mühürlü Mektup" class="w-full h-full object-cover"></a>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface-variant">MEKTUP ATÖLYESİ</span>
+              <h3 class="font-title text-title-md text-on-surface">PİRİNÇ MÜHÜRLÜ MEKTUP</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Vintage Zarf Seti · Stokta</p>
+              <span class="font-title text-title-md text-on-surface tabular-nums">₺340,00</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-surface border-t border-outline-variant mt-auto">
+    <div class="max-w-7xl mx-auto px-page-margin py-section grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-gutter-lg">
+      <div class="lg:col-span-2 flex flex-col gap-gutter-xs">
+        <span class="font-headline text-headline-md text-on-surface tracking-wide">ANI DEFTERİM</span>
+        <p class="font-body text-body-sm text-on-surface-variant max-w-xs">Fotoğraflarınız, kelimeleriniz ve saklamak istediğiniz anlar için kişisel hatıralar.</p>
+        <div class="flex flex-col gap-gutter-xs pt-gutter-xs font-body text-body-sm text-on-surface-variant">
+          <a href="mailto:aniidefterimm@gmail.com" class="hover:text-primary">aniidefterimm@gmail.com</a>
+          <a href="tel:+905409945816" class="hover:text-primary tabular-nums">0540 994 58 16</a>
+        </div>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <h3 class="font-title text-title-md text-on-surface">KOLEKSİYON</h3>
+        <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-on-surface-variant">
+          <li><a href="../ani-defteri/AniDefterleri.html" class="hover:text-primary">Anı Defterleri</a></li>
+          <li><a href="../fotograf-baski/FotografBaski.html" class="hover:text-primary">Fotoğraf Baskıları</a></li>
+          <li><a href="../mektup-atolyesi/MektupAtolyesi.html" class="hover:text-primary">Mektup Atölyesi</a></li>
+          <li><a href="../mail-club/MailKulup.html" class="hover:text-primary">Mail Kulüp</a></li>
+        </ul>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <h3 class="font-title text-title-md text-on-surface">MÜŞTERİ HİZMETLERİ</h3>
+        <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-on-surface-variant">
+          <li><a href="../hesabim/Hesabim.html" class="hover:text-primary">Sipariş Takibi</a></li>
+          <li><a href="../yardim-yasal/YardimVeKosullar.html" class="hover:text-primary">Kargo ve Teslimat</a></li>
+          <li><a href="../yardim-yasal/YardimVeKosullar.html" class="hover:text-primary">İade ve Değişim</a></li>
+          <li><a href="../yardim-yasal/YardimVeKosullar.html" class="hover:text-primary">Sıkça Sorulan Sorular</a></li>
+        </ul>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <h3 class="font-title text-title-md text-on-surface">ANI DEFTERİM</h3>
+        <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-on-surface-variant">
+          <li><a href="../kurumsal-hakkimizda/HakkimizdaKurumsal.html" class="hover:text-primary">Hakkımızda</a></li>
+          <li><a href="../kurumsal-hakkimizda/HakkimizdaKurumsal.html" class="hover:text-primary">Atölyemiz</a></li>
+          <li><a href="../kurumsal-hakkimizda/HakkimizdaKurumsal.html" class="hover:text-primary">Kurumsal Sipariş</a></li>
+          <li><a href="../kurumsal-hakkimizda/HakkimizdaKurumsal.html" class="hover:text-primary">Sürdürülebilirlik</a></li>
+        </ul>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <h3 class="font-title text-title-md text-on-surface">GÜVENLİK</h3>
+        <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-on-surface-variant">
+          <li><a href="../yardim-yasal/YardimVeKosullar.html" class="hover:text-primary">Gizlilik Politikası</a></li>
+          <li><a href="../yardim-yasal/YardimVeKosullar.html" class="hover:text-primary">KVKK Bilgilendirmesi</a></li>
+          <li><a href="../yardim-yasal/YardimVeKosullar.html" class="hover:text-primary">Mesafeli Satış Sözleşmesi</a></li>
+          <li><a href="../yardim-yasal/YardimVeKosullar.html" class="hover:text-primary">Güvenli Alışveriş</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-outline-variant bg-surface">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <span class="font-body text-body-sm text-on-surface-variant">© 2026 Anı Defterim. Tüm hakları saklıdır.</span>
+        <span class="font-body text-body-sm text-on-surface-variant">HTTPS ile şifreli bağlantı · Kargoya verme 1–3 gün</span>
+      </div>
+    </div>
+  </footer>
+
+
+</body></html>

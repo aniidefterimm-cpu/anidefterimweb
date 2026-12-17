@@ -1,0 +1,825 @@
+<!DOCTYPE html><html lang="tr"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<meta content="web_standard" name="shell-type">
+<title>Anı Defterim | Anılarını Ölümsüzleştir, Hikayeni Kitaba Dönüştür</title>
+<style>
+    @layer base {
+      html, body { margin: 0; padding: 0; }
+      body { overscroll-behavior: none; }
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: #e5d7d2; border-radius: 9999px; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#a13a00",
+            "primary-container": "#ca4b00",
+            "on-primary": "#ffffff",
+            "primary-fixed": "#ffdbce",
+            "secondary": "#266a4b",
+            "secondary-container": "#acf2c9",
+            "on-secondary": "#ffffff",
+            "on-secondary-container": "#015234",
+            "surface": "#fff8f6",
+            "surface-dim": "#e5d7d2",
+            "surface-bright": "#fff8f6",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#fff1ec",
+            "surface-container": "#f9ebe6",
+            "surface-container-high": "#f3e5e0",
+            "surface-container-highest": "#ede0db",
+            "on-surface": "#211a17",
+            "on-surface-variant": "#594138",
+            "outline": "#8d7166",
+            "outline-variant": "#e1bfb3",
+            "tertiary": "#3f58a1",
+            "tertiary-container": "#5971bc",
+            "on-tertiary": "#ffffff",
+            "discount-tag": "#C84319",
+            "free-shipping-bg": "#EBF4EF",
+            "free-shipping-text": "#2A5B43",
+            "border-warm": "#E8E1D7",
+            "background": "#fff8f6",
+            "on-background": "#211a17"
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            body: ['Plus Jakarta Sans', 'sans-serif'],
+            headline: ['Plus Jakarta Sans', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-background font-body text-on-surface antialiased selection:bg-primary selection:text-white">
+<!-- TOP STICKY PROMO BAR & MAIN COMMERCE HEADER -->
+<header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-[0_2px_15px_-3px_rgba(0,0,0,0.07)] border-b border-border-warm">
+<!-- Micro Announcement Bar (Sosyopix Style with Code Chip) -->
+<div class="bg-[#266a4b] text-white py-1.5 px-4 text-xs font-medium tracking-wide">
+<div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+<div class="flex items-center gap-2 mx-auto sm:mx-0 text-center sm:text-left">
+<span>🚚 <strong>500 TL ve Üzeri Kargo Bedava!</strong></span>
+<span class="hidden md:inline text-white/60">|</span>
+<span class="hidden md:inline">🎁 İlk siparişte geçerli %15 indirim kodu:</span>
+<button class="inline-flex items-center gap-1 bg-white/20 hover:bg-white/30 text-white font-bold px-2 py-0.5 rounded-full text-[11px] transition-colors border border-white/30 ml-1 cursor-pointer" onclick="navigator.clipboard.writeText('ANILAR15'); alert('Kupon Kodu Kopyalandı: ANILAR15');" title="Kodu Kopyala">
+<span>ANILAR15</span>
+<span class="material-symbols-outlined text-[13px]">content_copy</span>
+</button>
+</div>
+<div class="hidden lg:flex items-center gap-5 text-[11px] text-white/90">
+<a class="hover:underline flex items-center gap-1" href="#"><span class="material-symbols-outlined text-[14px]">local_shipping</span> Sipariş Takibi</a>
+<a class="hover:underline flex items-center gap-1" href="#"><span class="material-symbols-outlined text-[14px]">support_agent</span> Yardım &amp; İletişim</a>
+<span class="bg-white/20 px-2 py-0.5 rounded text-[10px] font-semibold">Mobil Uygulamayı İndir</span>
+</div>
+</div>
+</div>
+<!-- Main Navigation Bar -->
+<div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4 lg:gap-8">
+<!-- Brand Logo -->
+<a class="flex items-center gap-2.5 shrink-0 group" href="#">
+<div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-primary to-primary-container flex items-center justify-center text-white shadow-md shadow-primary/20 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[24px]">menu_book</span>
+</div>
+<div class="flex flex-col">
+<span class="font-extrabold text-xl tracking-tight text-on-surface leading-none font-headline">Anı Defterim</span>
+<span class="text-[10px] font-semibold text-primary uppercase tracking-widest mt-0.5">Hatıra &amp; Baskı Stüdyosu</span>
+</div>
+</a>
+<!-- Prominent Search Bar (Sosyopix Centered UX) -->
+<div class="flex-1 max-w-2xl hidden md:block">
+<form class="relative w-full" onsubmit="event.preventDefault();">
+<input class="w-full bg-surface-container-low border border-border-warm text-sm rounded-full pl-11 pr-24 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary focus:bg-white transition-all text-on-surface placeholder:text-on-surface-variant/60" placeholder="Ürün, kategori veya anı defteri ara... (Örn: Keten defter, retro baskı)" type="text">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant/60 text-[20px]">search</span>
+<button class="absolute right-1.5 top-1/2 -translate-y-1/2 bg-primary hover:bg-primary-container text-white px-4 py-1.5 rounded-full text-xs font-semibold transition-all shadow-sm" type="submit">
+            Bul
+          </button>
+</form>
+</div>
+<!-- Quick Actions (Account, Favorites, Cart) -->
+<div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+<!-- Search icon mobile -->
+<button class="md:hidden p-2 text-on-surface hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[24px]">search</span>
+</button>
+<!-- Sipariş Takip Link (Desktop) -->
+<a class="hidden xl:flex items-center gap-1.5 text-xs font-semibold text-on-surface-variant hover:text-primary px-2.5 py-2 rounded-lg hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px] text-primary">local_shipping</span>
+<span>Sipariş Takibi</span>
+</a>
+<!-- Favorilerim -->
+<a class="relative flex items-center justify-center p-2.5 text-on-surface hover:text-primary rounded-xl hover:bg-surface-container-low transition-colors group" href="#" title="Favorilerim">
+<span class="material-symbols-outlined text-[24px] text-on-surface-variant group-hover:text-primary transition-colors">favorite</span>
+<span class="absolute top-1 right-1 w-4 h-4 bg-primary text-white text-[10px] font-bold rounded-full flex items-center justify-center">2</span>
+</a>
+<!-- Giriş Yap / Hesap -->
+<a class="flex items-center gap-2 px-3 py-2 text-xs font-bold text-on-surface hover:text-primary rounded-xl hover:bg-surface-container-low border border-border-warm/70 transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">person</span>
+<div class="text-left hidden lg:block">
+<span class="block text-[10px] font-normal text-on-surface-variant leading-3">Merhaba,</span>
+<span class="block leading-none">Giriş Yap / Üye Ol</span>
+</div>
+</a>
+<!-- Sepetim (With count and preview) -->
+<a class="flex items-center gap-2 bg-primary hover:bg-primary-container text-white px-3.5 py-2.5 rounded-xl text-xs font-bold shadow-md shadow-primary/20 transition-all" href="#">
+<div class="relative">
+<span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+<span class="absolute -top-1.5 -right-1.5 w-4 h-4 bg-white text-primary text-[10px] font-extrabold rounded-full flex items-center justify-center shadow-sm">3</span>
+</div>
+<span class="hidden sm:inline">Sepetim</span>
+<span class="hidden lg:inline bg-black/15 px-1.5 py-0.5 rounded text-[11px] font-bold">539,90 ₺</span>
+</a>
+</div>
+</div>
+<!-- Sub-navigation with Emoji Tags (Sosyopix Exact Best Practice) -->
+<div class="border-t border-border-warm/60 bg-white">
+<div class="max-w-7xl mx-auto px-4 sm:px-6">
+<nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto no-scrollbar py-2 text-xs font-bold text-on-surface whitespace-nowrap">
+<a class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-orange-50 text-primary border border-primary/20 hover:bg-primary hover:text-white transition-all" href="#">
+<span>🎁</span>
+<span>Hediye Rehberi</span>
+</a>
+<a class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-all" href="#">
+<span>📖</span>
+<span>Anı Defterleri</span>
+</a>
+<a class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-all" href="#">
+<span>📸</span>
+<span>Fotoğraf Baskıları</span>
+</a>
+<a class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-all" href="#">
+<span>✉️</span>
+<span>Mektup Atölyesi</span>
+</a>
+<a class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-all" href="#">
+<span>🏷️</span>
+<span>Sticker &amp; Aksesuar</span>
+</a>
+<a class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-all" href="#">
+<span>🖼️</span>
+<span>Çerçeve &amp; Poster</span>
+</a>
+<a class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-discount-tag bg-red-50 hover:bg-discount-tag hover:text-white border border-red-200 transition-all font-extrabold" href="#">
+<span>🔥</span>
+<span>Çok Satanlar</span>
+</a>
+<a class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-secondary bg-emerald-50 hover:bg-secondary hover:text-white border border-secondary/20 transition-all" href="#">
+<span>🌿</span>
+<span>Kişiselleştirilebilir Ürünler</span>
+</a>
+</nav>
+</div>
+</div>
+</header>
+<main class="w-full">
+<!-- HERO SECTION (Dynamic Carousel Style with Warm Conversion CTA) -->
+<section class="relative bg-gradient-to-b py-8 lg:py-12 border-b border-border-warm/60 from-stone-50 to-white bg-stone-50">
+<div class="max-w-7xl mx-auto px-4 sm:px-6">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-white rounded-3xl p-6 sm:p-10 shadow-xl shadow-stone-200/50 border border-border-warm relative overflow-hidden">
+<!-- Background aesthetic watermark -->
+<div class="absolute -right-20 -bottom-20 w-80 h-80 rounded-full bg-primary/5 blur-3xl pointer-events-none"></div>
+<!-- Left Content -->
+<div class="lg:col-span-7 flex flex-col items-start z-10">
+<div class="inline-flex items-center gap-2 bg-primary/10 text-primary px-3.5 py-1.5 rounded-full text-xs font-bold mb-4">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+<span>Türkiye'nin #1 Kişiye Özel Hatıra &amp; Defter Platformu</span>
+</div>
+<h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-on-surface leading-[1.18] tracking-tight mb-4">
+              Anılarını Ölümsüzleştir, <br class="hidden sm:inline">
+<span class="text-primary">Hikayeni Kitaba Dönüştür.</span>
+</h1>
+<p class="text-base sm:text-lg text-on-surface-variant max-w-xl mb-6 font-normal leading-relaxed">
+              Telefonunda unutulan fotoğrafları keten anı defterlerine, retro polaroid kartlara ve mühürlü el yazısı hatıra mektuplarına dönüştürüyoruz.
+            </p>
+<!-- Conversion Action Buttons -->
+<div class="flex flex-wrap items-center gap-3 w-full sm:w-auto">
+<a class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-container text-white px-8 py-4 rounded-xl font-bold text-sm shadow-lg shadow-primary/30 hover:scale-[1.02] active:scale-[0.98] transition-all" href="#cok-satanlar">
+<span>Hemen Tasarla &amp; Başla</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+<a class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-surface-container-low hover:bg-surface-container text-on-surface px-6 py-4 rounded-xl font-bold text-sm border border-border-warm transition-all" href="#mektup-atolyesi">
+<span class="material-symbols-outlined text-[18px] text-secondary">mark_email_read</span>
+<span>Mektup Atölyesini Keşfet</span>
+</a>
+</div>
+<!-- Mini Live Social Proof Strip -->
+<div class="flex items-center gap-4 mt-8 pt-6 border-t border-border-warm w-full">
+<div class="flex -space-x-2">
+<img alt="Müşteri" class="w-9 h-9 rounded-full border-2 border-white object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAnjyUakvUxKz6R7SAtgdubTWTiWS3sTwk_ewWgUU3HXaEzUGwxA-RvVOrdkuMPMQsWSk2WNNUzvRSQeCj1SVam7D9DE0j-SZT9z00BaJtj1SBJG0iyZaYHlWKlt-mDzSGFrnbaQxBEZx-_q0a1C7LURENs19wrPxPBV_0dC_fbaSvbUrJpPWZn1oBVOX2Wq6iwup-YNnwLHYvsW08hXbWzo4vOjgY1O4I6OPK_cvu">
+<img alt="Müşteri" class="w-9 h-9 rounded-full border-2 border-white object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB058oQFgxSTuELl__rTeo7L2pPK_Cx5KcUWsKum-C4d_Ad6P4NyV6b1Ux_WijRV4I5v1yAshfH_y2RZ9Xqd4gsh0K6jQavTClL5ssidZbKI9E47CY0-XMZPvLdIBnCKBLYGH2abl3bMOZmrHjoKzimjutCIBq77DpLBarM2o964AKaYwAeWCu31xIQQTLdCs33mnaR4Iu4Hu5KOG1IiwKEwtjI20EpSp5tywl2b_BE">
+<img alt="Müşteri" class="w-9 h-9 rounded-full border-2 border-white object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMOLhrW9QxhSNO6UVQXfb8Jnjg5sFmsfZrypgAJUS1zRXW05f1QEB6kUwPNKhen2lRZGPQUxE8-Cv0sKUw2OwQjax04gTb7zX4d3AtmSivkaaY_DaGPuS4SlrKsjiifLha6anl-Ola715RgIJbSFEiwzzg0YbWqeKnBaQlf5jSuaT_P3j4FNJLVMoX3m-E3frEaR2EeoM-hK1YopUglEH_qKhitGQGuc9HaAm4Hu8Z">
+</div>
+<div class="text-xs">
+<div class="flex items-center text-amber-500 font-bold">
+                  ★★★★★ <span class="text-on-surface font-extrabold ml-1.5">4.9/5</span>
+</div>
+<span class="text-on-surface-variant font-medium">15.000+ mutlu müşteri anılarını sakladı</span>
+</div>
+</div>
+</div>
+<!-- Right Showcase Banner -->
+<div class="lg:col-span-5 relative">
+<div class="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white aspect-[4/3] sm:aspect-square group">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCZgu6Ohqo-kCKjgWloSWks3G3yXjRWYFtaaK7ig4_gMQXYKAa8Am99Jn4N0OSHCVc3agEKdg9yjhDKxPJYzMlD-PronvtCr9tarLNYuw9jmXQa1CIxf2dPfqQ2t7eZAIFjJ_pjJIW1KltbJmiy4M4QgcCPmV6RG5AHulOYi6DPUpe5CeD7EtEHcXzV9-75f5IsM-OIW8m1OBDFYqHZIltCv1KW_LMDSkTaHoj0r3-G')">
+</div>
+<!-- Badge on Image -->
+<div class="absolute top-4 left-4 bg-black/60 backdrop-blur-md text-white px-3 py-1 rounded-full text-xs font-semibold flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                El Yapımı Keten Defterler
+              </div>
+<!-- Quick Banner Card -->
+<div class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md p-4 rounded-xl shadow-lg border border-border-warm flex items-center justify-between">
+<div>
+<span class="text-[11px] font-bold text-discount-tag uppercase tracking-wider block">Özel Kampanya</span>
+<p class="text-xs font-extrabold text-on-surface">3 Al 2 Öde Fırsatı Defterlerde!</p>
+</div>
+<a class="bg-primary text-white text-xs font-bold px-3 py-2 rounded-lg hover:bg-primary-container transition-all" href="#cok-satanlar">İncele</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- TRUST STRIP (4 Badges - Sosyopix Core E-Commerce Value Props) -->
+<section class="bg-white border-b border-border-warm py-4">
+<div class="max-w-7xl mx-auto px-4 sm:px-6">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-xs font-semibold text-on-surface">
+<div class="flex items-center gap-2.5 p-2 rounded-xl bg-surface-container-low/40">
+<div class="w-9 h-9 rounded-lg bg-orange-100 text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">bolt</span>
+</div>
+<div>
+<span class="block font-bold text-on-surface">🚀 24 Saatte Kargoda</span>
+<span class="text-[11px] text-on-surface-variant font-normal">Hızlı ve güvenli teslimat</span>
+</div>
+</div>
+<div class="flex items-center gap-2.5 p-2 rounded-xl bg-surface-container-low/40">
+<div class="w-9 h-9 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">hotel_class</span>
+</div>
+<div>
+<span class="block font-bold text-on-surface">⭐ 4.9/5 Müşteri Puanı</span>
+<span class="text-[11px] text-on-surface-variant font-normal">15.000+ gerçek yorum</span>
+</div>
+</div>
+<div class="flex items-center gap-2.5 p-2 rounded-xl bg-surface-container-low/40">
+<div class="w-9 h-9 rounded-lg bg-emerald-100 text-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">verified</span>
+</div>
+<div>
+<span class="block font-bold text-on-surface">🛡️ %100 Orijinal Baskı</span>
+<span class="text-[11px] text-on-surface-variant font-normal">Fuji &amp; Epson solmayan kağıt</span>
+</div>
+</div>
+<div class="flex items-center gap-2.5 p-2 rounded-xl bg-surface-container-low/40">
+<div class="w-9 h-9 rounded-lg bg-blue-100 text-tertiary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">inventory_2</span>
+</div>
+<div>
+<span class="block font-bold text-on-surface">📦 Hasarsız Paketleme</span>
+<span class="text-[11px] text-on-surface-variant font-normal">Özel korumalı hediye kutusu</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- VISUAL STORY / CIRCLE CATEGORY NAV (Sosyopix Signature Instagram-style circles) -->
+<section class="py-8 bg-stone-50">
+<div class="max-w-7xl mx-auto px-4 sm:px-6">
+<div class="flex items-center justify-between mb-5">
+<div>
+<h2 class="text-lg font-bold text-on-surface">Kategorileri Keşfet</h2>
+<p class="text-xs text-on-surface-variant">Hayalindeki anı ürününü hızlıca seç</p>
+</div>
+<a class="text-xs font-bold text-primary hover:underline flex items-center gap-1" href="#">
+            Tümünü Gör <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+</div>
+<!-- Horizontal scrollable category icons -->
+<div class="flex items-center gap-4 sm:gap-6 overflow-x-auto no-scrollbar pb-2">
+<!-- Category 1 -->
+<a class="flex flex-col items-center gap-2 shrink-0 group" href="#">
+<div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full p-1 border-2 border-primary group-hover:scale-105 transition-all shadow-sm bg-white">
+<div class="w-full h-full rounded-full bg-cover bg-center overflow-hidden" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBhZ661SmGyPhRRdgWqqImFa7J2VjrvT1MyHKhvf_H10gQGfyj0uST9GVQol3e_7rQUt3Tv1dlgDZZWw5dYZso0AsrgdmNZ1fz0q8ACHSzf6UjNzOLxj1p8KsyDUbTA0ISX5oY90pG3yui9gpDIQfHWuNmD-V16Kk3SrkYQDcLDm111QUlo8rdmEk-RToFI7O0z0rny1Wfgoy8SE9oUfzhCKH3VGzzJickYs-ZqdWyh')"></div>
+</div>
+<span class="text-xs font-bold text-on-surface group-hover:text-primary transition-colors text-center max-w-[90px] leading-tight">Klasik Hatıra Defteri</span>
+</a>
+<!-- Category 2 -->
+<a class="flex flex-col items-center gap-2 shrink-0 group" href="#">
+<div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full p-1 border-2 border-secondary group-hover:scale-105 transition-all shadow-sm bg-white">
+<div class="w-full h-full rounded-full bg-cover bg-center overflow-hidden" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCJlBUF50iROTC_6giHFBoLtmt45KG0otA_2dPD1L_6TEb74YwerWL_up39FbrU3Aijxz3sSbQVG-RCLYZ9kajtEtL1ZYleFJxC5LT7vRf4wTkAcM--4_eH-t6KoPcuFpNCnpYOdPsfknybBwdyb1alfn93fKYvhCevfbXgggiFWz2_JZR6jKJtUxZAL1Mu2MEybqyDYuS7TrETbsfpxykb9qNjGhqE1N9iTPuuNljJ')"></div>
+</div>
+<span class="text-xs font-bold text-on-surface group-hover:text-primary transition-colors text-center max-w-[90px] leading-tight">Keten Fotoğraf Albümü</span>
+</a>
+<!-- Category 3 -->
+<a class="flex flex-col items-center gap-2 shrink-0 group" href="#">
+<div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full p-1 border-2 border-border-warm group-hover:border-primary group-hover:scale-105 transition-all shadow-sm bg-white">
+<div class="w-full h-full rounded-full bg-cover bg-center overflow-hidden" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA_wK4oGk-y2mpuatTSCxv_6M9GnK3zWWCaINh5Uso8oCPqOfbs3NXJl3R4_Eqk-LnM8jLZYKg-3uOHlA2hNzBQomXe-qmqUmYBaom-EEzuiWS08zEfJ1cwyBkM1OIPcBvk7dIQ_mWljYmLQbSRh8ztm7j-MgUtMTrLfDENqsnaVb7ZWkIUl8wI4Fa6p9ZMoClkarKU_n734fWguFtQtM4oj2UQ60oH9YaFELwFLpP6')"></div>
+</div>
+<span class="text-xs font-bold text-on-surface group-hover:text-primary transition-colors text-center max-w-[90px] leading-tight">Retro Polaroid Baskı</span>
+</a>
+<!-- Category 4 -->
+<a class="flex flex-col items-center gap-2 shrink-0 group" href="#">
+<div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full p-1 border-2 border-border-warm group-hover:border-primary group-hover:scale-105 transition-all shadow-sm bg-white">
+<div class="w-full h-full rounded-full bg-cover bg-center overflow-hidden" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC4HU_2lfEf7cP0ZvRIdcK8M91YinPNlitLceptO6m3r-Z4zUQxicsNnUHQKAT1ZF3Bvm8U26zRRGVvsP-WN0MkqfCyEmmSWTAfm5G19APvJArMTAuVD3N4ExkK9Uhok6I3Q-hTi9GAkXp95GHKTJgxseCdLUVHxQ2M3ToJDa-7WHuKkeHtoif3Y5b3_ulQRUWjfn8AAjg5Kzr66cuVmun1dpRLigaj_MzJNdYzG2LY')"></div>
+</div>
+<span class="text-xs font-bold text-on-surface group-hover:text-primary transition-colors text-center max-w-[90px] leading-tight">Mühürlü Mektup Seti</span>
+</a>
+<!-- Category 5 -->
+<a class="flex flex-col items-center gap-2 shrink-0 group" href="#">
+<div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full p-1 border-2 border-border-warm group-hover:border-primary group-hover:scale-105 transition-all shadow-sm bg-white">
+<div class="w-full h-full rounded-full bg-cover bg-center overflow-hidden" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDn0fxR0wsQe3MvWC6YCwhL1bE__vnMnKvWN8DuBhknzqb1cOJTDyxUa4zwXChDTRhSPXwJYqPEf0ZGHZmV2XBc0jOrIZvr0s3nTrToTbIWFZ_8NVcMyu65wftYGjUl3iqYd8NK7w9r5YY4NlV2Xqo38_ux33o3Vk6UXu674ORKmESvkyF1_l0TzOupJHK6mEjlOGUoheLQvBwNbeVx2enwn07_SRCuLWrQf_w_m8CQ')"></div>
+</div>
+<span class="text-xs font-bold text-on-surface group-hover:text-primary transition-colors text-center max-w-[90px] leading-tight">Mini Kare Baskılar</span>
+</a>
+<!-- Category 6 -->
+<a class="flex flex-col items-center gap-2 shrink-0 group" href="#">
+<div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full p-1 border-2 border-border-warm group-hover:border-primary group-hover:scale-105 transition-all shadow-sm bg-white">
+<div class="w-full h-full rounded-full bg-cover bg-center overflow-hidden" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCVVpJKX4oD7ArAH05YS_FVkrmQz5-WV1GDdhp7Dx-PZzxZbTHCQJNjSmgUpZJ-7iZS5fJvh_vcoBqolw1_nrCs4yiksdXb9k9JoHeH83nlVp5rp5BXmVIs4OwsxyXRwRHya04-VU3cWfQLIW92lE1WnhyM4KdjySWNCEAd7zbVdscfGvhIHCyJLsYmt1CRMGgl5YEkALQ7P6A0ZJFlTmMNWxNdnlyYyk_xmMV8oAcs')"></div>
+</div>
+<span class="text-xs font-bold text-on-surface group-hover:text-primary transition-colors text-center max-w-[90px] leading-tight">Bebek &amp; Düğün Albümü</span>
+</a>
+</div>
+</div>
+</section>
+<!-- HIGH-CONVERSION PRODUCT GRID 1: "ÇOK SATANLAR" -->
+<section class="py-12 bg-white" id="cok-satanlar">
+<div class="max-w-7xl mx-auto px-4 sm:px-6">
+<!-- Header with filter tabs -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+<span class="text-xs font-extrabold text-primary uppercase tracking-widest">En Çok Tercih Edilenler</span>
+</div>
+<h2 class="text-2xl font-extrabold text-on-surface">Çok Satan Hatıra Ürünleri</h2>
+</div>
+<!-- Quick category filter tabs like e-commerce giants -->
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+<button class="bg-primary text-white text-xs font-bold px-3.5 py-1.5 rounded-full shadow-sm">Tümü</button>
+<button class="bg-surface-container-low text-on-surface hover:bg-surface-container text-xs font-semibold px-3.5 py-1.5 rounded-full transition-colors">Anı Defteri</button>
+<button class="bg-surface-container-low text-on-surface hover:bg-surface-container text-xs font-semibold px-3.5 py-1.5 rounded-full transition-colors">Baskı Paketleri</button>
+<button class="bg-surface-container-low text-on-surface hover:bg-surface-container text-xs font-semibold px-3.5 py-1.5 rounded-full transition-colors">Mektup Setleri</button>
+</div>
+</div>
+<!-- 4-Col Grid of High-Converting E-Commerce Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Product Card 1 -->
+<div class="group bg-white rounded-2xl border border-border-warm/90 p-3.5 hover:shadow-xl hover:border-primary/40 transition-all duration-300 flex flex-col relative">
+<!-- Badges -->
+<div class="absolute top-5 left-5 z-10 flex flex-col gap-1 items-start">
+<span class="bg-discount-tag text-white text-[10px] font-black px-2 py-0.5 rounded-md shadow-sm">-%25 İNDİRİM</span>
+<span class="bg-emerald-700 text-white text-[10px] font-bold px-2 py-0.5 rounded-md shadow-sm">Çok Satan</span>
+</div>
+<!-- Favorite button -->
+<button class="absolute top-5 right-5 z-10 w-8 h-8 rounded-full bg-white/90 backdrop-blur-md flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-white shadow-sm transition-colors">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+<!-- Image -->
+<div class="relative aspect-square rounded-xl overflow-hidden bg-surface-container mb-3">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-500" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCJlBUF50iROTC_6giHFBoLtmt45KG0otA_2dPD1L_6TEb74YwerWL_up39FbrU3Aijxz3sSbQVG-RCLYZ9kajtEtL1ZYleFJxC5LT7vRf4wTkAcM--4_eH-t6KoPcuFpNCnpYOdPsfknybBwdyb1alfn93fKYvhCevfbXgggiFWz2_JZR6jKJtUxZAL1Mu2MEybqyDYuS7TrETbsfpxykb9qNjGhqE1N9iTPuuNljJ')"></div>
+</div>
+<!-- Content -->
+<div class="flex items-center gap-1.5 mb-1.5">
+<div class="text-amber-500 text-xs font-bold">★★★★★</div>
+<span class="text-[11px] font-bold text-on-surface">4.9</span>
+<span class="text-[11px] text-on-surface-variant/80">(214 Yorum)</span>
+</div>
+<h3 class="font-bold text-sm text-on-surface group-hover:text-primary transition-colors line-clamp-1 mb-1">
+              Klasik Bej Keten Hatıra Defteri
+            </h3>
+<p class="text-xs text-on-surface-variant mb-3">20x20 cm • Özel İsim Baskılı</p>
+<!-- Size / Paper quick chips -->
+<div class="flex items-center gap-1.5 mb-3 text-[10px] font-semibold text-on-surface-variant">
+<span class="bg-surface-container-low px-2 py-0.5 rounded border border-border-warm">20x20 cm</span>
+<span class="bg-surface-container-low px-2 py-0.5 rounded border border-border-warm">50 Yaprak</span>
+</div>
+<!-- Price & Add To Cart Button -->
+<div class="mt-auto pt-3 border-t border-border-warm flex items-center justify-between gap-2">
+<div>
+<span class="text-xs text-on-surface-variant line-through block">449,90 ₺</span>
+<span class="text-lg font-black text-on-surface tracking-tight">349,90 ₺</span>
+</div>
+<button class="bg-primary hover:bg-primary-container active:scale-95 text-white p-2.5 rounded-xl font-bold text-xs flex items-center gap-1.5 shadow-md shadow-primary/20 transition-all">
+<span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+<span class="hidden sm:inline">Sepete Ekle</span>
+</button>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="group bg-white rounded-2xl border border-border-warm/90 p-3.5 hover:shadow-xl hover:border-primary/40 transition-all duration-300 flex flex-col relative">
+<div class="absolute top-5 left-5 z-10 flex flex-col gap-1 items-start">
+<span class="bg-discount-tag text-white text-[10px] font-black px-2 py-0.5 rounded-md shadow-sm">-%20 İNDİRİM</span>
+<span class="bg-primary text-white text-[10px] font-bold px-2 py-0.5 rounded-md shadow-sm">Popüler</span>
+</div>
+<button class="absolute top-5 right-5 z-10 w-8 h-8 rounded-full bg-white/90 backdrop-blur-md flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-white shadow-sm transition-colors">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+<div class="relative aspect-square rounded-xl overflow-hidden bg-surface-container mb-3">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-500" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDn0fxR0wsQe3MvWC6YCwhL1bE__vnMnKvWN8DuBhknzqb1cOJTDyxUa4zwXChDTRhSPXwJYqPEf0ZGHZmV2XBc0jOrIZvr0s3nTrToTbIWFZ_8NVcMyu65wftYGjUl3iqYd8NK7w9r5YY4NlV2Xqo38_ux33o3Vk6UXu674ORKmESvkyF1_l0TzOupJHK6mEjlOGUoheLQvBwNbeVx2enwn07_SRCuLWrQf_w_m8CQ')"></div>
+</div>
+<div class="flex items-center gap-1.5 mb-1.5">
+<div class="text-amber-500 text-xs font-bold">★★★★★</div>
+<span class="text-[11px] font-bold text-on-surface">4.9</span>
+<span class="text-[11px] text-on-surface-variant/80">(580 Yorum)</span>
+</div>
+<h3 class="font-bold text-sm text-on-surface group-hover:text-primary transition-colors line-clamp-1 mb-1">
+              Retro Polaroid Fotoğraf Paketi
+            </h3>
+<p class="text-xs text-on-surface-variant mb-3">50 Adet • Beyaz Kenarlı Parlak Baskı</p>
+<div class="flex items-center gap-1.5 mb-3 text-[10px] font-semibold text-on-surface-variant">
+<span class="bg-surface-container-low px-2 py-0.5 rounded border border-border-warm">9x11 cm</span>
+<span class="bg-surface-container-low px-2 py-0.5 rounded border border-border-warm">Fuji Film Kağıdı</span>
+</div>
+<div class="mt-auto pt-3 border-t border-border-warm flex items-center justify-between gap-2">
+<div>
+<span class="text-xs text-on-surface-variant line-through block">239,90 ₺</span>
+<span class="text-lg font-black text-on-surface tracking-tight">189,90 ₺</span>
+</div>
+<button class="bg-primary hover:bg-primary-container active:scale-95 text-white p-2.5 rounded-xl font-bold text-xs flex items-center gap-1.5 shadow-md shadow-primary/20 transition-all">
+<span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+<span class="hidden sm:inline">Sepete Ekle</span>
+</button>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="group bg-white rounded-2xl border border-border-warm/90 p-3.5 hover:shadow-xl hover:border-primary/40 transition-all duration-300 flex flex-col relative">
+<div class="absolute top-5 left-5 z-10 flex flex-col gap-1 items-start">
+<span class="bg-secondary text-white text-[10px] font-bold px-2 py-0.5 rounded-md shadow-sm">Özel Tasarım</span>
+</div>
+<button class="absolute top-5 right-5 z-10 w-8 h-8 rounded-full bg-white/90 backdrop-blur-md flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-white shadow-sm transition-colors">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+<div class="relative aspect-square rounded-xl overflow-hidden bg-surface-container mb-3">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-500" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuABU_4qEdJNkQzMiHrWra7XMP9_Wla9gIwwv6xVnpaLSvkZnEertS04RYsCL2KytYG9Q7yoQ0Yq240hs19PTaicq75FwgQq-4vffubaUW2NAela13jx65pkuEmjyH8nejis5MLTPZMse1MPTsGhR-KGp1O-Pl4MvQo0GhezoQ9uBAzfEEc8fv6aHi4rZKJrQLP415xOvn9W7pX3Wko82x6u1m8g5k9VuN-r25rQTFNt')"></div>
+</div>
+<div class="flex items-center gap-1.5 mb-1.5">
+<div class="text-amber-500 text-xs font-bold">★★★★★</div>
+<span class="text-[11px] font-bold text-on-surface">5.0</span>
+<span class="text-[11px] text-on-surface-variant/80">(96 Yorum)</span>
+</div>
+<h3 class="font-bold text-sm text-on-surface group-hover:text-primary transition-colors line-clamp-1 mb-1">
+              Mühürlü Hatıra Mektup Seti
+            </h3>
+<p class="text-xs text-on-surface-variant mb-3">Pirinç Mühür + Mum + Parşömen</p>
+<div class="flex items-center gap-1.5 mb-3 text-[10px] font-semibold text-on-surface-variant">
+<span class="bg-surface-container-low px-2 py-0.5 rounded border border-border-warm">Kişiye Özel Baş Harf</span>
+</div>
+<div class="mt-auto pt-3 border-t border-border-warm flex items-center justify-between gap-2">
+<div>
+<span class="text-xs text-on-surface-variant line-through block">299,90 ₺</span>
+<span class="text-lg font-black text-on-surface tracking-tight">249,90 ₺</span>
+</div>
+<button class="bg-primary hover:bg-primary-container active:scale-95 text-white p-2.5 rounded-xl font-bold text-xs flex items-center gap-1.5 shadow-md shadow-primary/20 transition-all">
+<span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+<span class="hidden sm:inline">Sepete Ekle</span>
+</button>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="group bg-white rounded-2xl border border-border-warm/90 p-3.5 hover:shadow-xl hover:border-primary/40 transition-all duration-300 flex flex-col relative">
+<div class="absolute top-5 left-5 z-10 flex flex-col gap-1 items-start">
+<span class="bg-discount-tag text-white text-[10px] font-black px-2 py-0.5 rounded-md shadow-sm">-%15 İNDİRİM</span>
+</div>
+<button class="absolute top-5 right-5 z-10 w-8 h-8 rounded-full bg-white/90 backdrop-blur-md flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-white shadow-sm transition-colors">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+<div class="relative aspect-square rounded-xl overflow-hidden bg-surface-container mb-3">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-500" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCVVpJKX4oD7ArAH05YS_FVkrmQz5-WV1GDdhp7Dx-PZzxZbTHCQJNjSmgUpZJ-7iZS5fJvh_vcoBqolw1_nrCs4yiksdXb9k9JoHeH83nlVp5rp5BXmVIs4OwsxyXRwRHya04-VU3cWfQLIW92lE1WnhyM4KdjySWNCEAd7zbVdscfGvhIHCyJLsYmt1CRMGgl5YEkALQ7P6A0ZJFlTmMNWxNdnlyYyk_xmMV8oAcs')"></div>
+</div>
+<div class="flex items-center gap-1.5 mb-1.5">
+<div class="text-amber-500 text-xs font-bold">★★★★★</div>
+<span class="text-[11px] font-bold text-on-surface">4.8</span>
+<span class="text-[11px] text-on-surface-variant/80">(142 Yorum)</span>
+</div>
+<h3 class="font-bold text-sm text-on-surface group-hover:text-primary transition-colors line-clamp-1 mb-1">
+              Botanik Scrapbook Sticker Kitabı
+            </h3>
+<p class="text-xs text-on-surface-variant mb-3">12 Sayfa • Yaldızlı Çiçek Motifleri</p>
+<div class="flex items-center gap-1.5 mb-3 text-[10px] font-semibold text-on-surface-variant">
+<span class="bg-surface-container-low px-2 py-0.5 rounded border border-border-warm">240+ Sticker</span>
+</div>
+<div class="mt-auto pt-3 border-t border-border-warm flex items-center justify-between gap-2">
+<div>
+<span class="text-xs text-on-surface-variant line-through block">149,90 ₺</span>
+<span class="text-lg font-black text-on-surface tracking-tight">129,90 ₺</span>
+</div>
+<button class="bg-primary hover:bg-primary-container active:scale-95 text-white p-2.5 rounded-xl font-bold text-xs flex items-center gap-1.5 shadow-md shadow-primary/20 transition-all">
+<span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+<span class="hidden sm:inline">Sepete Ekle</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SOSYOPIX-STYLE INTERACTIVE ATELIER BANNER (3-Step Easy Process) -->
+<section class="py-14 bg-gradient-to-r from-[#211a17] via-[#2d1510] to-[#362f2c] text-white relative overflow-hidden" id="mektup-atolyesi">
+<!-- Decorative background accent -->
+<div class="absolute right-0 top-0 w-96 h-96 bg-primary/20 rounded-full blur-3xl pointer-events-none"></div>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+<div class="text-center max-w-2xl mx-auto mb-12">
+<span class="bg-white/10 text-primary-fixed text-xs font-bold px-3 py-1 rounded-full uppercase tracking-widest inline-block mb-3">
+            Özel Mektup &amp; Baskı Atölyesi
+          </span>
+<h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight mb-3">
+            Anılarını Saklamak Sadece 3 Adım!
+          </h2>
+<p class="text-sm text-stone-300">
+            Telefonundaki fotoğrafları veya kalbindeki satırları dakikalar içinde profesyonel bir hatıra defterine dönüştürün.
+          </p>
+</div>
+<!-- 3-Step Process Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+<!-- Step 1 -->
+<div class="bg-white/5 border border-white/10 rounded-2xl p-6 relative hover:bg-white/10 transition-all">
+<span class="absolute top-4 right-4 text-3xl font-black text-white/20">01</span>
+<div class="w-12 h-12 rounded-xl bg-primary text-white flex items-center justify-center mb-4 shadow-lg shadow-primary/40">
+<span class="material-symbols-outlined text-[26px]">upload_file</span>
+</div>
+<h3 class="text-base font-bold text-white mb-2">1. Fotoğraf veya Yazını Yükle</h3>
+<p class="text-xs text-stone-300 leading-relaxed">
+              Instagram'dan, galerinden veya doğrudan bilgisayarından anı fotoğraflarını seç ya da duygularını yaz.
+            </p>
+</div>
+<!-- Step 2 -->
+<div class="bg-white/5 border border-white/10 rounded-2xl p-6 relative hover:bg-white/10 transition-all">
+<span class="absolute top-4 right-4 text-3xl font-black text-white/20">02</span>
+<div class="w-12 h-12 rounded-xl bg-secondary text-white flex items-center justify-center mb-4 shadow-lg shadow-secondary/40">
+<span class="material-symbols-outlined text-[26px]">palette</span>
+</div>
+<h3 class="text-base font-bold text-white mb-2">2. Kapağını &amp; Kâğıdını Seç</h3>
+<p class="text-xs text-stone-300 leading-relaxed">
+              Lüks keten renkleri, altın yaldız başlık, retro polaroid formatı veya balmumu mühür stilini belirle.
+            </p>
+</div>
+<!-- Step 3 -->
+<div class="bg-white/5 border border-white/10 rounded-2xl p-6 relative hover:bg-white/10 transition-all">
+<span class="absolute top-4 right-4 text-3xl font-black text-white/20">03</span>
+<div class="w-12 h-12 rounded-xl bg-amber-600 text-white flex items-center justify-center mb-4 shadow-lg shadow-amber-600/40">
+<span class="material-symbols-outlined text-[26px]">card_giftcard</span>
+</div>
+<h3 class="text-base font-bold text-white mb-2">3. Adrese Teslim Al</h3>
+<p class="text-xs text-stone-300 leading-relaxed">
+              Özel korumalı şık hediye kutusunda, 24 saat içinde kargolansın. Sevdiklerine unutulmaz bir hediye ver!
+            </p>
+</div>
+</div>
+<!-- Banner CTA Bar -->
+<div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 border border-white/15">
+<div class="flex items-center gap-3 text-left">
+<span class="material-symbols-outlined text-primary-fixed text-[32px]">auto_fix_high</span>
+<div>
+<p class="text-sm font-bold text-white">Kararsız mısın? Hediye Sihirbazını Dene</p>
+<p class="text-xs text-stone-300">Kimin için hediye aradığını söyle, en uygun kombinasyonu biz hazırlayalım.</p>
+</div>
+</div>
+<a class="bg-white hover:bg-stone-100 text-on-surface px-6 py-3 rounded-xl font-bold text-xs shrink-0 transition-colors shadow-md" href="#">
+            Hediye Sihirbazını Başlat
+          </a>
+</div>
+</div>
+</section>
+<!-- CUSTOMER REVIEWS & SOCIAL PROOF CAROUSEL (Real Photo Reviews) -->
+<section class="py-14 bg-stone-50">
+<div class="max-w-7xl mx-auto px-4 sm:px-6">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+<div>
+<span class="text-xs font-bold text-secondary uppercase tracking-wider block mb-1">Gerçek Deneyimler</span>
+<h2 class="text-2xl font-extrabold text-on-surface">Müşterilerimizin Anı Defterim Kareleri</h2>
+</div>
+<div class="flex items-center gap-3">
+<div class="text-right">
+<div class="flex items-center text-amber-500 text-sm font-bold">★★★★★ <span class="text-on-surface ml-1 font-extrabold">4.9 / 5</span></div>
+<span class="text-xs text-on-surface-variant font-medium">15.420 Doğrulanmış Sipariş</span>
+</div>
+</div>
+</div>
+<!-- 3-Review Grid with User Photos -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Review 1 -->
+<div class="bg-white rounded-2xl p-5 border border-border-warm shadow-sm hover:shadow-md transition-shadow flex flex-col">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2.5">
+<div class="w-9 h-9 rounded-full bg-orange-100 text-primary font-bold text-xs flex items-center justify-center">
+                  ED
+                </div>
+<div>
+<h4 class="text-xs font-bold text-on-surface">Ece Demirel</h4>
+<span class="text-[11px] text-emerald-700 font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">verified</span> Doğrulanmış Alıcı
+                  </span>
+</div>
+</div>
+<span class="text-[11px] text-on-surface-variant/70">2 gün önce</span>
+</div>
+<div class="text-amber-500 text-xs mb-2">★★★★★</div>
+<p class="text-xs text-on-surface-variant leading-relaxed mb-4">
+              "Evlilik yıldönümümüz için klasik bej keten defteri sipariş verdim. Kağıt kalitesi ve baskıların canlılığı muazzam! Eşim gözyaşlarını tutamadı. Kesinlikle tavsiye ederim."
+            </p>
+<!-- Customer photo preview -->
+<div class="mt-auto pt-3 border-t border-border-warm/60 flex items-center gap-3">
+<img alt="Müşteri fotoğrafı" class="w-12 h-12 rounded-lg object-cover border border-border-warm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhZ661SmGyPhRRdgWqqImFa7J2VjrvT1MyHKhvf_H10gQGfyj0uST9GVQol3e_7rQUt3Tv1dlgDZZWw5dYZso0AsrgdmNZ1fz0q8ACHSzf6UjNzOLxj1p8KsyDUbTA0ISX5oY90pG3yui9gpDIQfHWuNmD-V16Kk3SrkYQDcLDm111QUlo8rdmEk-RToFI7O0z0rny1Wfgoy8SE9oUfzhCKH3VGzzJickYs-ZqdWyh">
+<div class="text-[11px]">
+<span class="font-bold text-on-surface block">Klasik Keten Hatıra Defteri</span>
+<span class="text-on-surface-variant">Özel Yaldız Baskılı</span>
+</div>
+</div>
+</div>
+<!-- Review 2 -->
+<div class="bg-white rounded-2xl p-5 border border-border-warm shadow-sm hover:shadow-md transition-shadow flex flex-col">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2.5">
+<div class="w-9 h-9 rounded-full bg-emerald-100 text-secondary font-bold text-xs flex items-center justify-center">
+                  BK
+                </div>
+<div>
+<h4 class="text-xs font-bold text-on-surface">Burak Kaya</h4>
+<span class="text-[11px] text-emerald-700 font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">verified</span> Doğrulanmış Alıcı
+                  </span>
+</div>
+</div>
+<span class="text-[11px] text-on-surface-variant/70">5 gün önce</span>
+</div>
+<div class="text-amber-500 text-xs mb-2">★★★★★</div>
+<p class="text-xs text-on-surface-variant leading-relaxed mb-4">
+              "50'li retro baskı paketi siparişim 24 saat olmadan kargoya verildi. Beyaz kenarlı retro baskılar tam nostaljik havasında. Paketleme inanılmaz özenliydi."
+            </p>
+<div class="mt-auto pt-3 border-t border-border-warm/60 flex items-center gap-3">
+<img alt="Müşteri fotoğrafı" class="w-12 h-12 rounded-lg object-cover border border-border-warm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDn0fxR0wsQe3MvWC6YCwhL1bE__vnMnKvWN8DuBhknzqb1cOJTDyxUa4zwXChDTRhSPXwJYqPEf0ZGHZmV2XBc0jOrIZvr0s3nTrToTbIWFZ_8NVcMyu65wftYGjUl3iqYd8NK7w9r5YY4NlV2Xqo38_ux33o3Vk6UXu674ORKmESvkyF1_l0TzOupJHK6mEjlOGUoheLQvBwNbeVx2enwn07_SRCuLWrQf_w_m8CQ">
+<div class="text-[11px]">
+<span class="font-bold text-on-surface block">Retro Fotoğraf Paketi</span>
+<span class="text-on-surface-variant">50 Adet Polaroid Tarzı</span>
+</div>
+</div>
+</div>
+<!-- Review 3 -->
+<div class="bg-white rounded-2xl p-5 border border-border-warm shadow-sm hover:shadow-md transition-shadow flex flex-col">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2.5">
+<div class="w-9 h-9 rounded-full bg-blue-100 text-tertiary font-bold text-xs flex items-center justify-center">
+                  SY
+                </div>
+<div>
+<h4 class="text-xs font-bold text-on-surface">Selin Yılmaz</h4>
+<span class="text-[11px] text-emerald-700 font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">verified</span> Doğrulanmış Alıcı
+                  </span>
+</div>
+</div>
+<span class="text-[11px] text-on-surface-variant/70">1 hafta önce</span>
+</div>
+<div class="text-amber-500 text-xs mb-2">★★★★★</div>
+<p class="text-xs text-on-surface-variant leading-relaxed mb-4">
+              "Mektup Atölyesi'nden nişanlıma sürpriz mektup gönderdim. Balmumu mührü ve parşömen kâğıt kalitesi beklediğimden çok daha otantik. Harika bir iş çıkarıyorsunuz!"
+            </p>
+<div class="mt-auto pt-3 border-t border-border-warm/60 flex items-center gap-3">
+<img alt="Müşteri fotoğrafı" class="w-12 h-12 rounded-lg object-cover border border-border-warm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuABU_4qEdJNkQzMiHrWra7XMP9_Wla9gIwwv6xVnpaLSvkZnEertS04RYsCL2KytYG9Q7yoQ0Yq240hs19PTaicq75FwgQq-4vffubaUW2NAela13jx65pkuEmjyH8nejis5MLTPZMse1MPTsGhR-KGp1O-Pl4MvQo0GhezoQ9uBAzfEEc8fv6aHi4rZKJrQLP415xOvn9W7pX3Wko82x6u1m8g5k9VuN-r25rQTFNt">
+<div class="text-[11px]">
+<span class="font-bold text-on-surface block">Mühürlü Mektup Seti</span>
+<span class="text-on-surface-variant">Özel Zarflı Tasarım</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- BRAND STORY HIGHLIGHT -->
+<section class="py-12 bg-white border-y border-border-warm">
+<div class="max-w-4xl mx-auto px-4 text-center">
+<span class="text-xs font-bold text-primary uppercase tracking-widest block mb-2">Hikâyemiz</span>
+<h3 class="text-2xl sm:text-3xl font-extrabold text-on-surface mb-4">
+          "Her anın bir hatırası, her hatıranın bir hikâyesi vardır."
+        </h3>
+<p class="text-sm text-on-surface-variant leading-relaxed mb-6">
+          Anı Defterim, dijital dünyanın hızına karşı duran, dokunmanın, hissetmenin ve hatıraları fiziksel olarak saklamanın değerine inanan bir ekiple kuruldu. El yapımı keten defterlerimizden, özenle seçilmiş fotoğraf kâğıtlarımıza kadar her ürünümüz; en kıymetli anılarınıza ev sahipliği yapmak için sevgiyle tasarlanıyor.
+        </p>
+<div class="flex items-center justify-center gap-8 text-xs font-bold text-on-surface">
+<div><span class="text-primary font-black block text-base">İstanbul</span> Atölye &amp; Üretim</div>
+<div class="w-px h-6 bg-border-warm"></div>
+<div><span class="text-primary font-black block text-base">%100 Yerli</span> El İşçiliği</div>
+<div class="w-px h-6 bg-border-warm"></div>
+<div><span class="text-primary font-black block text-base">FSC Sertifikalı</span> Doğa Dostu Kağıt</div>
+</div>
+</div>
+</section>
+<!-- NEWSLETTER SIGNUP BANNER (50 TL Coupon) -->
+<section class="bg-orange-50 border-b border-border-warm py-8 bg-stone-50">
+<div class="max-w-7xl mx-auto px-4 sm:px-6">
+<div class="bg-gradient-to-r from-primary to-primary-container rounded-3xl p-6 sm:p-10 text-white flex flex-col lg:flex-row items-center justify-between gap-6 shadow-lg shadow-primary/20">
+<div class="max-w-xl text-center lg:text-left">
+<span class="bg-white/20 text-white text-[11px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider inline-block mb-2">
+              🎉 50 TL Hediye Çeki
+            </span>
+<h3 class="text-2xl font-black mb-2">Bültenimize Katıl, İlk Siparişinde 50 TL İndirim Kazan!</h3>
+<p class="text-xs text-white/90">Yeni koleksiyonlar, sezonluk kampanyalar ve kişiselleştirme ipuçları e-postanda.</p>
+</div>
+<form class="flex flex-col sm:flex-row items-center gap-2 w-full lg:w-auto" onsubmit="event.preventDefault(); alert('Kupon kodunuz e-posta adresinize gönderildi!');">
+<input class="w-full sm:w-80 px-4 py-3 rounded-xl text-xs text-on-surface bg-white placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-white" placeholder="E-posta adresinizi yazın..." required="" type="email">
+<button class="w-full sm:w-auto bg-[#211a17] hover:bg-black text-white px-6 py-3 rounded-xl text-xs font-bold shrink-0 transition-colors" type="submit">
+              Kuponu Al
+            </button>
+</form>
+</div>
+</div>
+</section>
+</main>
+<!-- FULL FUNCTIONAL E-COMMERCE FOOTER (Sosyopix Best Practice) -->
+<footer class="pt-12 pb-8 border-t border-border-warm text-on-surface bg-stone-50">
+<div class="max-w-7xl mx-auto px-4 sm:px-6">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-12">
+<!-- Col 1: Brand & Social -->
+<div class="lg:col-span-2">
+<div class="flex items-center gap-2.5 mb-4">
+<div class="w-8 h-8 rounded-lg bg-primary text-white flex items-center justify-center font-bold">
+<span class="material-symbols-outlined text-[20px]">menu_book</span>
+</div>
+<span class="text-lg font-black tracking-tight">Anı Defterim</span>
+</div>
+<p class="text-xs text-on-surface-variant max-w-sm mb-5 leading-relaxed">
+            Kişiselleştirilmiş anı defterleri, matbaa kalitesinde fotoğraf baskıları ve mühürlü mektup setleriyle en güzel hikâyelerinizi ölümsüzleştiriyoruz.
+          </p>
+<div class="flex items-center gap-2 mb-4">
+<a class="w-8 h-8 rounded-full bg-white border border-border-warm flex items-center justify-center text-on-surface hover:text-primary transition-colors text-xs font-bold" href="#" title="Instagram">
+              📸
+            </a>
+<a class="w-8 h-8 rounded-full bg-white border border-border-warm flex items-center justify-center text-on-surface hover:text-primary transition-colors text-xs font-bold" href="#" title="Pinterest">
+              📌
+            </a>
+<a class="w-8 h-8 rounded-full bg-white border border-border-warm flex items-center justify-center text-on-surface hover:text-primary transition-colors text-xs font-bold" href="#" title="WhatsApp">
+              💬
+            </a>
+<a class="w-8 h-8 rounded-full bg-white border border-border-warm flex items-center justify-center text-on-surface hover:text-primary transition-colors text-xs font-bold" href="#" title="E-Posta">
+              ✉️
+            </a>
+</div>
+<p class="text-[11px] text-on-surface-variant">Destek Hattı: <strong>0850 300 00 00</strong> (Pzt-Cum 09:00 - 18:00)</p>
+</div>
+<!-- Col 2: Kategoriler -->
+<div>
+<h4 class="text-xs font-extrabold uppercase tracking-wider text-on-surface mb-3.5">Kategoriler</h4>
+<ul class="space-y-2 text-xs text-on-surface-variant">
+<li><a class="hover:text-primary transition-colors" href="#">Klasik Anı Defterleri</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Retro Polaroid Baskı</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Mühürlü Mektup Setleri</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Bebek &amp; Çocuk Albümleri</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Scrapbook &amp; Aksesuar</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Ahşap Fotoğraf Standı</a></li>
+</ul>
+</div>
+<!-- Col 3: Müşteri Hizmetleri -->
+<div>
+<h4 class="text-xs font-extrabold uppercase tracking-wider text-on-surface mb-3.5">Müşteri Hizmetleri</h4>
+<ul class="space-y-2 text-xs text-on-surface-variant">
+<li><a class="hover:text-primary transition-colors" href="#">Sipariş Takibi</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Kargo ve Teslimat Süreçleri</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">İade &amp; Değişim Koşulları</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Sıkça Sorulan Sorular (SSS)</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Fotoğraf Kalitesi Rehberi</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Bize Ulaşın</a></li>
+</ul>
+</div>
+<!-- Col 4: Kurumsal & Güvenli Alışveriş -->
+<div>
+<h4 class="text-xs font-extrabold uppercase tracking-wider text-on-surface mb-3.5">Kurumsal &amp; Güvenlik</h4>
+<ul class="space-y-2 text-xs text-on-surface-variant">
+<li><a class="hover:text-primary transition-colors" href="#">Hakkımızda &amp; Hikâyemiz</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Kurumsal Hediye &amp; Çözümler</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">KVKK Aydınlatma Metni</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Gizlilik ve Güvenlik Politikası</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Mesafeli Satış Sözleşmesi</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Çerez Tercihleri</a></li>
+</ul>
+</div>
+</div>
+<!-- Payment Gateways & SSL Security Strip -->
+<div class="pt-6 border-t border-border-warm flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-on-surface-variant">
+<div>
+<p>© 2024 Anı Defterim Teknoloji ve Tasarım A.Ş. Tüm hakları saklıdır.</p>
+</div>
+<!-- Payment icons badge row -->
+<div class="flex items-center flex-wrap gap-2">
+<span class="px-2.5 py-1 bg-white border border-border-warm rounded text-[10px] font-bold text-stone-700 shadow-sm">TROY</span>
+<span class="px-2.5 py-1 bg-white border border-border-warm rounded text-[10px] font-bold text-stone-700 shadow-sm">VISA</span>
+<span class="px-2.5 py-1 bg-white border border-border-warm rounded text-[10px] font-bold text-stone-700 shadow-sm">Mastercard</span>
+<span class="px-2.5 py-1 bg-white border border-border-warm rounded text-[10px] font-bold text-stone-700 shadow-sm">BKM Express</span>
+<span class="px-2.5 py-1 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded text-[10px] font-bold flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[13px]">lock</span> 256-Bit SSL Güvenli Ödeme
+          </span>
+</div>
+</div>
+</div>
+</footer>
+
+
+</body></html>

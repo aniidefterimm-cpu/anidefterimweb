@@ -1,0 +1,28 @@
+{
+  "name": "ani-defterim",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "deploy": "node scripts/build.mjs && wrangler deploy",
+    "build:admin": "node scripts/build-admin.mjs",
+    "build:all": "node scripts/build.mjs && node scripts/build-admin.mjs",
+    "deploy:admin": "node scripts/build-admin.mjs && wrangler deploy --config wrangler.admin.jsonc",
+    "backup:run": "node scripts/backup.mjs run",
+    "backup:status": "node scripts/backup.mjs status",
+    "backup:verify": "node scripts/backup.mjs verify",
+    "deploy:backup": "wrangler deploy --config wrangler.backup.jsonc"
+  },
+  "devDependencies": {
+    "cheerio": "^1.1.2",
+    "postcss": "^8.5.34",
+    "tailwindcss": "^3.4.17",
+    "wrangler": "^4.169.0"
+  },
+  "dependencies": {
+    "jose": "^6.2.18"
+  }
+}
