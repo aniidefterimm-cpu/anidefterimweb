@@ -22,9 +22,11 @@ müşteri Worker'ını yayımlar. Testler yerel/geçici veritabanları kullanır
 ## Geliştirme ve yönetim
 
 `codex/` dalları üzerinde çalışılır. Tamamlanan değişiklikler `main` dalına
-birleştirilince müşteri sitesinin üretim build'i başlar. Cloudflare Preview
-build'leri `pnpm exec wrangler versions upload --config wrangler.jsonc` komutuyla
-trafik yönlendirmeyen bir sürüm yükler; mevcut Preview URL'leri kapalıdır.
+birleştirilince müşteri sitesinin üretim build'i başlar. Otomatik Preview
+build'leri ve Preview URL'leri kapalıdır; geliştirme dalları canlıya yayımlanmaz.
+Cloudflare'ın ayrı Preview Worker adı mevcut `wrangler.jsonc` adıyla uyuşmadığı
+için `versions upload` bu Preview akışında kullanılamaz. Ayrı önizleme ortamı
+kurulmadan Preview build'leri açılmamalıdır.
 
 Yönetim paneli `ani-defterim-yonetim` isimli ayrı Worker'dır. Bu Worker için bir
 Git bağlantısı kurulacaksa deploy komutu mutlaka
